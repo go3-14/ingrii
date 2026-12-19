@@ -1,0 +1,319 @@
+{
+  "dataVersion": "2026-12-19.1",
+  "sources": {
+    "additives": {
+      "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Appendix A, version 3 (1 August 2025)",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Appendix%20A(4).pdf",
+      "checked": "2026-12-19",
+      "sha256": "f4d48c941f787fd11035c97eefff34bdb63f21c29359ac9d96c68e9c4e4321b3"
+    },
+    "labelling": {
+      "title": "FSSAI, Food Safety and Standards (Labelling and Display) Regulations, 2020, version IX (4 December 2026)",
+      "url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf",
+      "checked": "2026-12-19",
+      "sha256": "6de313bd4f2a301c046a85d2e1d528b37ca5e24d561f1a9e72e51925c60df667"
+    },
+    "packs": {
+      "title": "Ingredient lists of Indian packs in web/label-test/answers (drafts, not yet confirmed by a person)",
+      "url": "https://github.com/go3-14/ingrii/tree/main/web/label-test",
+      "checked": "2026-12-19"
+    }
+  },
+  "foodGroups": {
+    "1": "Dairy products",
+    "2": "Fats and oils",
+    "3": "Edible ices, such as sorbet",
+    "4": "Fruit and vegetable products, nuts and seeds",
+    "5": "Sweets and chocolate",
+    "6": "Cereal products, such as noodles",
+    "7": "Bread, biscuits and bakery",
+    "8": "Meat products",
+    "9": "Fish products",
+    "10": "Egg products",
+    "11": "Sugar, honey and sweeteners",
+    "12": "Salt, spices, soups, sauces and protein products",
+    "13": "Foods for special diets",
+    "14": "Drinks, excluding dairy",
+    "15": "Ready-to-eat savouries",
+    "16": "Prepared foods"
+  },
+  "classes": {
+    "Acidity regulator": {
+      "pattern": "acidity regulators?",
+      "plain": "Controls how sour or alkaline the food is."
+    },
+    "Anticaking agent": {
+      "pattern": "anti-?\\s?caking agents?",
+      "plain": "Stops powder from clumping."
+    },
+    "Antioxidant": {
+      "pattern": "antioxidants?",
+      "plain": "Helps food last longer by slowing damage from air, such as fat going stale."
+    },
+    "Colour": {
+      "pattern": "colou?rs?",
+      "plain": "Adds or restores colour."
+    },
+    "Emulsifier": {
+      "pattern": "emulsifiers?",
+      "plain": "Helps oil and water stay mixed."
+    },
+    "Emulsifying salt": {
+      "pattern": "emulsifying salts?",
+      "plain": "Stops fat from separating, mainly in processed cheese."
+    },
+    "Flavour enhancer": {
+      "pattern": "flavour enhancers?",
+      "plain": "Makes the taste already in the food stronger."
+    },
+    "Flour treatment agent": {
+      "pattern": "flour treatment agents?|dough conditioners?|improvers?",
+      "plain": "Improves how dough bakes, or the colour of the flour."
+    },
+    "Humectant": {
+      "pattern": "humectants?",
+      "plain": "Keeps food from drying out."
+    },
+    "Preservative": {
+      "pattern": "preservatives?",
+      "plain": "Helps food last longer by slowing the growth of germs."
+    },
+    "Raising agent": {
+      "pattern": "(?:raising|leavening) agents?",
+      "plain": "Releases gas so that dough or batter rises."
+    },
+    "Sequestrant": {
+      "pattern": "sequeste?rants?",
+      "plain": "Binds tiny amounts of metals that would spoil the food."
+    },
+    "Stabilizer": {
+      "pattern": "stabili[sz]ers?",
+      "plain": "Keeps the mixture even, so that it does not separate."
+    },
+    "Sweetener": {
+      "pattern": "sweeteners?",
+      "plain": "Makes food sweet without ordinary sugar."
+    },
+    "Thickener": {
+      "pattern": "thickeners?",
+      "plain": "Makes food thicker."
+    }
+  },
+  "groups": {
+    "SULFITES": ["220", "221", "222", "223", "224", "225", "227", "228", "539"],
+    "PHOSPHATE": ["338", "339", "340", "341", "342", "343", "450", "451", "452"],
+    "RIBOFLAVIN": ["101"],
+    "ASCORBYLESTERS": ["304", "305"],
+    "BENZOATES": ["210", "211", "212", "213"],
+    "CAROTENOID": ["160a", "160e", "160f"],
+    "CHLOROPHYL": ["141"],
+    "HYDROXYBENZOATES": ["214", "218"],
+    "NITRITES": ["249", "250"],
+    "QUILLAIA": ["999"],
+    "STEAROYL": ["481", "482"],
+    "THIODIPROPIONAT": ["388", "389"],
+    "TOCOPHEROLS": ["307a", "307b", "307c"],
+    "SACCHARIN": ["954"],
+    "SORBATES": ["200", "201", "202", "203"],
+    "POLYSORBAT": ["432", "433", "434", "435", "436"],
+    "POLYOXYETHYLEN": ["430", "431"],
+    "IRONOXIDES": ["172"],
+    "FERROCYANID": ["535", "536", "538"],
+    "TARTRAT": ["334", "335", "337"],
+    "ETHYLENEDIAMINE": ["385", "386"],
+    "SORBITANESTERS": ["491", "492", "493", "494", "495"],
+    "SODIUMALUMINIUMPHOSPHATE": ["541"]
+  },
+  "names": {
+    "432": "Polyoxyethylene (20) sorbitan monolaurate",
+    "433": "Polyoxyethylene (20) sorbitan monooleate",
+    "434": "Polyoxyethylene (20) sorbitan monopalmitate",
+    "435": "Polyoxyethylene (20) sorbitan monostearate",
+    "436": "Polyoxyethylene (20) sorbitan tristearate",
+    "100": "Curcumin",
+    "102": "Tartrazine",
+    "110": "Sunset yellow FCF",
+    "122": "Carmoisine",
+    "129": "Allura red AC",
+    "150c": "Caramel III – ammonia caramel",
+    "150d": "Caramel IV – sulfite ammonia caramel",
+    "160a": "Carotenes",
+    "234": "Nisin",
+    "319": "Tertiary butylhydroquinone (TBHQ)",
+    "322": "Lecithins",
+    "385": "Calcium disodium ethylenediaminetetraacetate",
+    "442": "Ammonium salts of phosphatidic acid",
+    "472e": "Diacetyltartaric and fatty acid esters of glycerol",
+    "476": "Polyglycerol esters of interesterified ricinoleic acid",
+    "950": "Acesulfame potassium",
+    "951": "Aspartame",
+    "955": "Sucralose (Trichlorogalactosucrose)",
+    "960": "Steviol glycosides",
+    "961": "Neotame",
+    "962": "Aspartame-acesulfame salt",
+    "954": "Saccharins",
+    "331": "Sodium citrates",
+    "339": "Sodium phosphates",
+    "450": "Diphosphates",
+    "451": "Triphosphates",
+    "452": "Polyphosphates",
+    "470": "Salts of fatty acids",
+    "500": "Sodium carbonates",
+    "501": "Potassium carbonates",
+    "503": "Ammonium carbonates",
+    "1101": "Proteases",
+    "170": "Calcium carbonate",
+    "160f": "beta-apo-8’-Carotenoic acid, ethyl ester",
+    "492": "Sorbitan tristearate",
+    "101": "Riboflavins",
+    "141": "Chlorophylls and chlorophyllins, copper complexes",
+    "160d": "Lycopenes",
+    "172": "Iron oxides",
+    "332": "Potassium citrates",
+    "340": "Potassium phosphates",
+    "341": "Calcium phosphates",
+    "342": "Ammonium phosphates",
+    "343": "Magnesium phosphates",
+    "350": "Sodium malates",
+    "420": "Sorbitol",
+    "460": "Celluloses",
+    "504": "Magnesium carbonates",
+    "514": "Sodium sulfates",
+    "515": "Potassium sulfates",
+    "541": "Sodium aluminium phosphates",
+    "553": "Magnesium silicates",
+    "965": "Maltitols",
+    "999": "Quillaia extracts",
+    "1100": "Amylases",
+    "1504": "Cyclotetraglucose"
+  },
+  "warnings": {
+    "950": [
+      {
+        "text": "Not recommended for children; pregnant and lactating mothers",
+        "when": "When this sweetener is added",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 1(iii)"
+      },
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "951": [
+      {
+        "text": "Not recommended for phenylketonurics; for children suffering from seizure disorders; pregnant and lactating mothers",
+        "when": "When this sweetener is added",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 1(ii)"
+      },
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "962": [
+      {
+        "text": "Not recommended for phenylketonurics; for children; pregnant and lactating mothers",
+        "when": "When this sweetener is added",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 1(iv)"
+      },
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "954": [
+      {
+        "text": "Not recommended for children",
+        "when": "When this sweetener is added",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 1(v)"
+      },
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "955": [
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "960": [
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "961": [
+      {
+        "text": "CONTAIN NON-CALORIC SWEETENER",
+        "when": "On every pack permitted to contain a non-caloric sweetener",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 3"
+      }
+    ],
+    "621": [
+      {
+        "text": "This package of (name of the food) contains added MONOSODIUM GLUTAMATE. NOT RECOMMENDED FOR INFANTS BELOW -12 MONTHS AND PREGNANT WOMEN",
+        "when": "When monosodium glutamate is added",
+        "source": "labelling",
+        "ref": "Schedule II, 1(4), item 4"
+      }
+    ]
+  },
+  "packFoods": {
+    "8901058023800": "instant noodles",
+    "8901058851328": "instant noodles",
+    "8901725005887": "instant noodles",
+    "8901030902369": "soup",
+    "8901491503020": "chips and savoury snacks",
+    "8901491361026": "chips and savoury snacks",
+    "8901725013677": "chips and savoury snacks",
+    "8901491003162": "chips and savoury snacks",
+    "8904004400687": "chips and savoury snacks",
+    "8904004403732": "chips and savoury snacks",
+    "8901719134845": "biscuits",
+    "8901063092822": "biscuits",
+    "7622202225512": "biscuits",
+    "8901063162648": "biscuits",
+    "8901719117183": "biscuits",
+    "8901764022913": "soft drinks",
+    "8901764042911": "soft drinks",
+    "8901764032912": "soft drinks",
+    "8901764092206": "fruit drinks",
+    "8901888005748": "fruit drinks",
+    "8902080000227": "energy drinks",
+    "7622202818332": "chocolate",
+    "8901058903164": "chocolate",
+    "7622202318078": "chocolate",
+    "8901030831690": "jam",
+    "8901030921667": "sauces",
+    "8901262020039": "cheese",
+    "8901262010016": "butter",
+    "8901262152211": "flavoured milk",
+    "8906059636936": "yogurt",
+    "7622202303968": "malt drink powders",
+    "8909106018280": "malt drink powders",
+    "8901499009043": "breakfast cereal",
+    "8901088068758": "oats",
+    "8901491103794": "oats",
+    "8906007280037": "cooking oil",
+    "8904004405934": "Indian sweets"
+  }
+}

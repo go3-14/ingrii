@@ -1,0 +1,5578 @@
+{
+ "schemaVersion": 1,
+ "dataVersion": "2026-12-19.1",
+ "sources": {
+  "additives": {
+   "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Appendix A, version 3 (1 August 2025)",
+   "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Appendix%20A(4).pdf",
+   "checked": "2026-12-19",
+   "sha256": "f4d48c941f787fd11035c97eefff34bdb63f21c29359ac9d96c68e9c4e4321b3"
+  },
+  "labelling": {
+   "title": "FSSAI, Food Safety and Standards (Labelling and Display) Regulations, 2020, version IX (4 December 2026)",
+   "url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf",
+   "checked": "2026-12-19",
+   "sha256": "6de313bd4f2a301c046a85d2e1d528b37ca5e24d561f1a9e72e51925c60df667"
+  },
+  "packs": {
+   "title": "Ingredient lists of Indian packs in web/label-test/answers (drafts, not yet confirmed by a person)",
+   "url": "https://github.com/go3-14/ingrii/tree/main/web/label-test",
+   "checked": "2026-12-19"
+  }
+ },
+ "packsChecked": 34,
+ "foodGroups": {
+  "1": "Dairy products",
+  "2": "Fats and oils",
+  "3": "Edible ices, such as sorbet",
+  "4": "Fruit and vegetable products, nuts and seeds",
+  "5": "Sweets and chocolate",
+  "6": "Cereal products, such as noodles",
+  "7": "Bread, biscuits and bakery",
+  "8": "Meat products",
+  "9": "Fish products",
+  "10": "Egg products",
+  "11": "Sugar, honey and sweeteners",
+  "12": "Salt, spices, soups, sauces and protein products",
+  "13": "Foods for special diets",
+  "14": "Drinks, excluding dairy",
+  "15": "Ready-to-eat savouries",
+  "16": "Prepared foods"
+ },
+ "jobs": {
+  "Acidity regulator": "Controls how sour or alkaline the food is.",
+  "Anticaking agent": "Stops powder from clumping.",
+  "Antioxidant": "Helps food last longer by slowing damage from air, such as fat going stale.",
+  "Colour": "Adds or restores colour.",
+  "Emulsifier": "Helps oil and water stay mixed.",
+  "Emulsifying salt": "Stops fat from separating, mainly in processed cheese.",
+  "Flavour enhancer": "Makes the taste already in the food stronger.",
+  "Flour treatment agent": "Improves how dough bakes, or the colour of the flour.",
+  "Humectant": "Keeps food from drying out.",
+  "Preservative": "Helps food last longer by slowing the growth of germs.",
+  "Raising agent": "Releases gas so that dough or batter rises.",
+  "Sequestrant": "Binds tiny amounts of metals that would spoil the food.",
+  "Stabilizer": "Keeps the mixture even, so that it does not separate.",
+  "Sweetener": "Makes food sweet without ordinary sugar.",
+  "Thickener": "Makes food thicker."
+ },
+ "additives": [
+  {
+   "code": "E100",
+   "ins": "100",
+   "name": "Curcumin",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "oats"
+    ]
+   }
+  },
+  {
+   "code": "E101",
+   "ins": "101",
+   "name": "Riboflavins",
+   "variants": [
+    {
+     "ins": "101(i)",
+     "name": "Riboflavin, synthetic"
+    },
+    {
+     "ins": "101(ii)",
+     "name": "Riboflavin 5’-phosphate sodium"
+    },
+    {
+     "ins": "101(iii)",
+     "name": "Riboflavin (Bacillus subtilis)"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E102",
+   "ins": "102",
+   "name": "Tartrazine",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "flavoured milk",
+     "yogurt"
+    ]
+   }
+  },
+  {
+   "code": "E110",
+   "ins": "110",
+   "name": "Sunset yellow FCF",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "flavoured milk",
+     "fruit drinks",
+     "yogurt"
+    ]
+   }
+  },
+  {
+   "code": "E122",
+   "ins": "122",
+   "name": "Carmoisine",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "jam"
+    ]
+   }
+  },
+  {
+   "code": "E129",
+   "ins": "129",
+   "name": "Allura red AC",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "energy drinks"
+    ]
+   }
+  },
+  {
+   "code": "E140",
+   "ins": "140",
+   "name": "Chlorophylls",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E141",
+   "ins": "141",
+   "name": "Chlorophylls and chlorophyllins, copper complexes",
+   "variants": [
+    {
+     "ins": "141(i)",
+     "name": "Chlorophylls, copper complexes"
+    },
+    {
+     "ins": "141(ii)",
+     "name": "Chlorophyllin copper complexes, sodium"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E150a",
+   "ins": "150a",
+   "name": "Caramel I – plain caramel",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "breakfast cereal"
+    ]
+   }
+  },
+  {
+   "code": "E150c",
+   "ins": "150c",
+   "name": "Caramel III – ammonia caramel",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "malt drink powders"
+    ]
+   }
+  },
+  {
+   "code": "E150d",
+   "ins": "150d",
+   "name": "Caramel IV – sulfite ammonia caramel",
+   "variants": [],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 5,
+    "foods": [
+     "biscuits",
+     "breakfast cereal",
+     "chips and savoury snacks",
+     "instant noodles",
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E160a",
+   "ins": "160a",
+   "name": "Carotenes",
+   "variants": [
+    {
+     "ins": "160a(i)",
+     "name": "beta-Carotenes (synthetic)"
+    },
+    {
+     "ins": "160a(iii)",
+     "name": "beta-Carotenes (Blakeslea trispora)"
+    }
+   ],
+   "jobs": [
+    "Colour"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "fruit drinks"
+    ]
+   }
+  },
+  {
+   "code": "E160d",
+   "ins": "160d",
+   "name": "Lycopenes",
+   "variants": [
+    {
+     "ins": "160d(i)",
+     "name": "Lycopene, synthetic"
+    },
+    {
+     "ins": "160d(ii)",
+     "name": "Lycopene, tomato"
+    },
+    {
+     "ins": "160d(iii)",
+     "name": "Lycopene, Blakeslea trispora"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E160e",
+   "ins": "160e",
+   "name": "beta-apo-8’-Carotenal",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E160f",
+   "ins": "160f",
+   "name": "beta-apo-8’-Carotenoic acid, ethyl ester",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E162",
+   "ins": "162",
+   "name": "Beet red",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E170",
+   "ins": "170",
+   "name": "Calcium carbonate",
+   "variants": [
+    {
+     "ins": "170(i)",
+     "name": "Calcium carbonate"
+    }
+   ],
+   "jobs": [
+    "Acidity regulator",
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6",
+     "9",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E171",
+   "ins": "171",
+   "name": "Titanium dioxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E172",
+   "ins": "172",
+   "name": "Iron oxides",
+   "variants": [
+    {
+     "ins": "172(i)",
+     "name": "Iron oxide, black"
+    },
+    {
+     "ins": "172(ii)",
+     "name": "Iron oxide, red"
+    },
+    {
+     "ins": "172(iii)",
+     "name": "Iron oxide, yellow"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E200",
+   "ins": "200",
+   "name": "Sorbic acid",
+   "variants": [],
+   "jobs": [
+    "Preservative"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "cheese"
+    ]
+   }
+  },
+  {
+   "code": "E201",
+   "ins": "201",
+   "name": "Sodium sorbate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E202",
+   "ins": "202",
+   "name": "Potassium sorbate",
+   "variants": [],
+   "jobs": [
+    "Preservative"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "energy drinks",
+     "fruit drinks",
+     "jam"
+    ]
+   }
+  },
+  {
+   "code": "E203",
+   "ins": "203",
+   "name": "Calcium sorbate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E210",
+   "ins": "210",
+   "name": "Benzoic acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E211",
+   "ins": "211",
+   "name": "Sodium benzoate",
+   "variants": [],
+   "jobs": [
+    "Preservative"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "energy drinks",
+     "sauces",
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E212",
+   "ins": "212",
+   "name": "Potassium benzoate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E213",
+   "ins": "213",
+   "name": "Calcium benzoate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E214",
+   "ins": "214",
+   "name": "Ethyl para-hydroxybenzoate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "7",
+     "8",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E218",
+   "ins": "218",
+   "name": "Methyl para-hydroxybenzoate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "7",
+     "8",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E220",
+   "ins": "220",
+   "name": "Sulfur dioxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E221",
+   "ins": "221",
+   "name": "Sodium sulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E222",
+   "ins": "222",
+   "name": "Sodium hydrogen sulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E223",
+   "ins": "223",
+   "name": "Sodium disulfite",
+   "variants": [],
+   "jobs": [
+    "Flour treatment agent"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "biscuits"
+    ]
+   }
+  },
+  {
+   "code": "E224",
+   "ins": "224",
+   "name": "Potassium metabisulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E225",
+   "ins": "225",
+   "name": "Potassium sulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E227",
+   "ins": "227",
+   "name": "Calcium hydrogen sulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E228",
+   "ins": "228",
+   "name": "Potassium hydrogen sulfite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E234",
+   "ins": "234",
+   "name": "Nisin",
+   "variants": [],
+   "jobs": [
+    "Preservative"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "6",
+     "7",
+     "8",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "cheese"
+    ]
+   }
+  },
+  {
+   "code": "E249",
+   "ins": "249",
+   "name": "Potassium nitrite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "8"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E250",
+   "ins": "250",
+   "name": "Sodium nitrite",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "8"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E260",
+   "ins": "260",
+   "name": "Acetic acid, glacial",
+   "variants": [],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "10",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "sauces"
+    ]
+   }
+  },
+  {
+   "code": "E261",
+   "ins": "261",
+   "name": "Potassium acetates",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E262",
+   "ins": "262",
+   "name": "Sodium acetate",
+   "variants": [
+    {
+     "ins": "262(i)",
+     "name": "Sodium acetate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E263",
+   "ins": "263",
+   "name": "Calcium acetate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "11"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E270",
+   "ins": "270",
+   "name": "Lactic acid, L-, D- and DL-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E280",
+   "ins": "280",
+   "name": "Propionic acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E281",
+   "ins": "281",
+   "name": "Sodium propionate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E282",
+   "ins": "282",
+   "name": "Calcium propionate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E283",
+   "ins": "283",
+   "name": "Potassium propionate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E290",
+   "ins": "290",
+   "name": "Carbon dioxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E296",
+   "ins": "296",
+   "name": "Malic acid, DL-",
+   "variants": [],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6",
+     "9",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "chips and savoury snacks"
+    ]
+   }
+  },
+  {
+   "code": "E297",
+   "ins": "297",
+   "name": "Fumaric acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "9",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E300",
+   "ins": "300",
+   "name": "Ascorbic acid, L-",
+   "variants": [],
+   "jobs": [
+    "Antioxidant"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "2",
+     "4",
+     "6",
+     "9",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "fruit drinks"
+    ]
+   }
+  },
+  {
+   "code": "E301",
+   "ins": "301",
+   "name": "Sodium ascorbate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "4",
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E302",
+   "ins": "302",
+   "name": "Calcium ascorbate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "4",
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E303",
+   "ins": "303",
+   "name": "Potassium ascorbate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "4"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E304",
+   "ins": "304",
+   "name": "Ascorbyl palmitate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E305",
+   "ins": "305",
+   "name": "Ascorbyl stearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E307a",
+   "ins": "307a",
+   "name": "d-alpha-Tocopherol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E307b",
+   "ins": "307b",
+   "name": "Tocopherol concentrate, mixed",
+   "variants": [],
+   "jobs": [
+    "Antioxidant"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "breakfast cereal"
+    ]
+   }
+  },
+  {
+   "code": "E307c",
+   "ins": "307c",
+   "name": "dl-alpha-Tocopherol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E315",
+   "ins": "315",
+   "name": "Erythorbic acid (Isoascorbic acid)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E316",
+   "ins": "316",
+   "name": "Sodium erythorbate (Sodium isoascorbate)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E319",
+   "ins": "319",
+   "name": "Tertiary butylhydroquinone (TBHQ)",
+   "variants": [],
+   "jobs": [
+    "Antioxidant"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "12",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "cooking oil"
+    ]
+   }
+  },
+  {
+   "code": "E322",
+   "ins": "322",
+   "name": "Lecithins",
+   "variants": [],
+   "jobs": [
+    "Emulsifier"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "5",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "biscuits",
+     "malt drink powders"
+    ]
+   }
+  },
+  {
+   "code": "E325",
+   "ins": "325",
+   "name": "Sodium lactate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "10",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E326",
+   "ins": "326",
+   "name": "Potassium lactate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E327",
+   "ins": "327",
+   "name": "Calcium lactate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E329",
+   "ins": "329",
+   "name": "Magnesium lactate, DL-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E330",
+   "ins": "330",
+   "name": "Citric acid",
+   "variants": [],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "6",
+     "9",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 10,
+    "foods": [
+     "chips and savoury snacks",
+     "energy drinks",
+     "fruit drinks",
+     "instant noodles",
+     "jam",
+     "oats",
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E331",
+   "ins": "331",
+   "name": "Sodium citrates",
+   "variants": [
+    {
+     "ins": "331(i)",
+     "name": "Sodium dihydrogen citrate"
+    },
+    {
+     "ins": "331(iii)",
+     "name": "Trisodium citrate"
+    }
+   ],
+   "jobs": [
+    "Acidity regulator",
+    "Emulsifying salt"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "6",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "cheese",
+     "energy drinks",
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E332",
+   "ins": "332",
+   "name": "Potassium citrates",
+   "variants": [
+    {
+     "ins": "332(i)",
+     "name": "Potassium dihydrogen citrate"
+    },
+    {
+     "ins": "332(ii)",
+     "name": "Tripotassium citrate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E333",
+   "ins": "333",
+   "name": "Tricalcium citrate",
+   "variants": [
+    {
+     "ins": "333(iii)",
+     "name": "Tricalcium citrate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E334",
+   "ins": "334",
+   "name": "L(+)-Tartaric acid",
+   "variants": [],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "chips and savoury snacks"
+    ]
+   }
+  },
+  {
+   "code": "E335",
+   "ins": "335",
+   "name": "Sodium L(+)-tartrate",
+   "variants": [
+    {
+     "ins": "335(ii)",
+     "name": "Sodium L(+)-tartrate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "5",
+     "7",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E337",
+   "ins": "337",
+   "name": "Potassium sodium L(+)-tartrate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "5",
+     "7",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E338",
+   "ins": "338",
+   "name": "Phosphoric acid",
+   "variants": [],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E339",
+   "ins": "339",
+   "name": "Sodium phosphates",
+   "variants": [
+    {
+     "ins": "339(i)",
+     "name": "Sodium hydrogen phosphate"
+    },
+    {
+     "ins": "339(ii)",
+     "name": "Disodium hydrogen phosphate"
+    },
+    {
+     "ins": "339(iii)",
+     "name": "Trisodium orthophosphate"
+    }
+   ],
+   "jobs": [
+    "Emulsifying salt",
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "cheese",
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E340",
+   "ins": "340",
+   "name": "Potassium phosphates",
+   "variants": [
+    {
+     "ins": "340(i)",
+     "name": "Potassium dihydrogen phosphate"
+    },
+    {
+     "ins": "340(ii)",
+     "name": "Dipotassium hydrogen phosphate"
+    },
+    {
+     "ins": "340(iii)",
+     "name": "Tripotassium ydrogen phosphate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E341",
+   "ins": "341",
+   "name": "Calcium phosphates",
+   "variants": [
+    {
+     "ins": "341(i)",
+     "name": "Monocalcium orthophosphate"
+    },
+    {
+     "ins": "341(ii)",
+     "name": "Calcium hydrogen phosphate"
+    },
+    {
+     "ins": "341(iii)",
+     "name": "Tricalcium phosphate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E342",
+   "ins": "342",
+   "name": "Ammonium phosphates",
+   "variants": [
+    {
+     "ins": "342(i)",
+     "name": "Ammonium dihydrogen phosphate"
+    },
+    {
+     "ins": "342(ii)",
+     "name": "Diammonium Hydrogen phosphate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E343",
+   "ins": "343",
+   "name": "Magnesium phosphates",
+   "variants": [
+    {
+     "ins": "343(i)",
+     "name": "Magnesium phosphate"
+    },
+    {
+     "ins": "343(ii)",
+     "name": "Dimagnesium hydrogen phosphate"
+    },
+    {
+     "ins": "343(iii)",
+     "name": "Trimagnesium phosphate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E350",
+   "ins": "350",
+   "name": "Sodium malates",
+   "variants": [
+    {
+     "ins": "350(i)",
+     "name": "Sodium hydrogen DL-malate"
+    },
+    {
+     "ins": "350(ii)",
+     "name": "Sodium DL-malate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E351",
+   "ins": "351",
+   "name": "Potassium malate",
+   "variants": [
+    {
+     "ins": "351(ii)",
+     "name": "Potassium malate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E352",
+   "ins": "352",
+   "name": "Calcium malate, DL-",
+   "variants": [
+    {
+     "ins": "352(ii)",
+     "name": "Calcium malate, DL-"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E365",
+   "ins": "365",
+   "name": "Sodium fumarates",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "9",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E380",
+   "ins": "380",
+   "name": "Triammonium citrate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E385",
+   "ins": "385",
+   "name": "Calcium disodium ethylenediaminetetraacetate",
+   "variants": [],
+   "jobs": [
+    "Sequestrant"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "6",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "energy drinks"
+    ]
+   }
+  },
+  {
+   "code": "E386",
+   "ins": "386",
+   "name": "Disodium ethylenediaminetetraacetate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "6",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E388",
+   "ins": "388",
+   "name": "Thiodipropionic acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "9",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E389",
+   "ins": "389",
+   "name": "Dilauryl thiodipropionate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "9",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E400",
+   "ins": "400",
+   "name": "Alginic acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E401",
+   "ins": "401",
+   "name": "Sodium alginate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E402",
+   "ins": "402",
+   "name": "Potassium alginate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E403",
+   "ins": "403",
+   "name": "Ammonium alginate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "11"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E404",
+   "ins": "404",
+   "name": "Calcium alginate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E406",
+   "ins": "406",
+   "name": "Agar",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E407",
+   "ins": "407",
+   "name": "Carrageenan",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E407a",
+   "ins": "407a",
+   "name": "Processed eucheuma seaweed",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E410",
+   "ins": "410",
+   "name": "Carob bean gum",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E412",
+   "ins": "412",
+   "name": "Guar gum",
+   "variants": [],
+   "jobs": [
+    "Thickener"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E413",
+   "ins": "413",
+   "name": "Tragacanth gum",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E414",
+   "ins": "414",
+   "name": "Gum arabic (Acacia gum)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E415",
+   "ins": "415",
+   "name": "Xanthan gum",
+   "variants": [],
+   "jobs": [
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "sauces"
+    ]
+   }
+  },
+  {
+   "code": "E416",
+   "ins": "416",
+   "name": "Karaya gum",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E417",
+   "ins": "417",
+   "name": "Tara gum",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E418",
+   "ins": "418",
+   "name": "Gellan gum",
+   "variants": [],
+   "jobs": [
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "fruit drinks"
+    ]
+   }
+  },
+  {
+   "code": "E420",
+   "ins": "420",
+   "name": "Sorbitol",
+   "variants": [
+    {
+     "ins": "420(i)",
+     "name": "Sorbitol"
+    },
+    {
+     "ins": "420(ii)",
+     "name": "Sorbitol syrup"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E421",
+   "ins": "421",
+   "name": "Mannitol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E422",
+   "ins": "422",
+   "name": "Glycerol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E424",
+   "ins": "424",
+   "name": "Curdlan",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E425",
+   "ins": "425",
+   "name": "Konjac flour",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E427",
+   "ins": "427",
+   "name": "Cassia gum",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E430",
+   "ins": "430",
+   "name": "Polyoxyethylene (8) stearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E431",
+   "ins": "431",
+   "name": "Polyoxyethylene (40) stearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E432",
+   "ins": "432",
+   "name": "Polyoxyethylene (20) sorbitan monolaurate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E433",
+   "ins": "433",
+   "name": "Polyoxyethylene (20) sorbitan monooleate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E434",
+   "ins": "434",
+   "name": "Polyoxyethylene (20) sorbitan monopalmitate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E435",
+   "ins": "435",
+   "name": "Polyoxyethylene (20) sorbitan monostearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E436",
+   "ins": "436",
+   "name": "Polyoxyethylene (20) sorbitan tristearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E440",
+   "ins": "440",
+   "name": "Pectins",
+   "variants": [],
+   "jobs": [
+    "Stabilizer",
+    "Thickener"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "fruit drinks",
+     "jam",
+     "yogurt"
+    ]
+   }
+  },
+  {
+   "code": "E442",
+   "ins": "442",
+   "name": "Ammonium salts of phosphatidic acid",
+   "variants": [],
+   "jobs": [
+    "Emulsifier"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "5"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "chocolate"
+    ]
+   }
+  },
+  {
+   "code": "E450",
+   "ins": "450",
+   "name": "Diphosphates",
+   "variants": [
+    {
+     "ins": "450(i)",
+     "name": "Disodium diphosphate"
+    },
+    {
+     "ins": "450(ii)",
+     "name": "Trisodium diphosphate"
+    },
+    {
+     "ins": "450(iii)",
+     "name": "Tetrasodium diphosphate"
+    },
+    {
+     "ins": "450(ix)",
+     "name": "Magnesium dihydrogen diphosphate"
+    },
+    {
+     "ins": "450(v)",
+     "name": "Tetrapotassium diphosphate"
+    },
+    {
+     "ins": "450(vi)",
+     "name": "Dicalcium diphosphate"
+    },
+    {
+     "ins": "450(vii)",
+     "name": "Calcium dihydrogen diphosphate"
+    }
+   ],
+   "jobs": [
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E451",
+   "ins": "451",
+   "name": "Triphosphates",
+   "variants": [
+    {
+     "ins": "451(i)",
+     "name": "Pentasodium triphosphate"
+    },
+    {
+     "ins": "451(ii)",
+     "name": "Pentapotassium triphosphate"
+    }
+   ],
+   "jobs": [
+    "Humectant"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E452",
+   "ins": "452",
+   "name": "Polyphosphates",
+   "variants": [
+    {
+     "ins": "452(i)",
+     "name": "Sodium polyphosphate"
+    },
+    {
+     "ins": "452(ii)",
+     "name": "Potassium polyphosphate"
+    },
+    {
+     "ins": "452(iii)",
+     "name": "Sodium calcium polyphosphate"
+    },
+    {
+     "ins": "452(iv)",
+     "name": "Calcium polyphosphate"
+    },
+    {
+     "ins": "452(v)",
+     "name": "Ammonium polyphosphate"
+    }
+   ],
+   "jobs": [
+    "Emulsifying salt",
+    "Stabilizer",
+    "Sequestrant"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "cheese",
+     "energy drinks",
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E457",
+   "ins": "457",
+   "name": "Cyclodextrin, alpha-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E458",
+   "ins": "458",
+   "name": "Cyclodextrin, gamma-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E460",
+   "ins": "460",
+   "name": "Celluloses",
+   "variants": [
+    {
+     "ins": "460(i)",
+     "name": "Microcrystalline cellulose (Cellulose gel)"
+    },
+    {
+     "ins": "460(ii)",
+     "name": "Powdered cellulose"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E461",
+   "ins": "461",
+   "name": "Methyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E462",
+   "ins": "462",
+   "name": "Ethyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E463",
+   "ins": "463",
+   "name": "Hydroxypropyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E464",
+   "ins": "464",
+   "name": "Hydroxypropyl methyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E465",
+   "ins": "465",
+   "name": "Methyl ethyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E466",
+   "ins": "466",
+   "name": "Carboxymethyl cellulose",
+   "variants": [],
+   "jobs": [
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "fruit drinks"
+    ]
+   }
+  },
+  {
+   "code": "E467",
+   "ins": "467",
+   "name": "Ethyl hydroxyethyl cellulose",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E468",
+   "ins": "468",
+   "name": "Cross-linked sodium carboxymethyl cellulose (Cross-linked- cellulose gum)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E469",
+   "ins": "469",
+   "name": "Sodium carboxymethyl cellulose, enzymatically hydrolysed (Cellulose gum, enzymatically hydrolyzed)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E470",
+   "ins": "470",
+   "name": "Salts of fatty acids",
+   "variants": [
+    {
+     "ins": "470(i)",
+     "name": "Salts of myristic, palmitic and stearic acids with ammonia, calcium, potassium and sodium"
+    },
+    {
+     "ins": "470(ii)",
+     "name": "Salts of oleic acid with calcium, potassium and sodium"
+    }
+   ],
+   "jobs": [
+    "Anticaking agent"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "chips and savoury snacks"
+    ]
+   }
+  },
+  {
+   "code": "E471",
+   "ins": "471",
+   "name": "Mono- and di-glycerides of fatty acids",
+   "variants": [],
+   "jobs": [
+    "Emulsifier"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "5",
+     "6",
+     "10",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "chocolate",
+     "malt drink powders"
+    ]
+   }
+  },
+  {
+   "code": "E472a",
+   "ins": "472a",
+   "name": "Acetic and fatty acid esters of glycerol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E472b",
+   "ins": "472b",
+   "name": "Lactic and fatty acid esters of glycerol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E472c",
+   "ins": "472c",
+   "name": "Citric and fatty acid esters of glycerol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E472e",
+   "ins": "472e",
+   "name": "Diacetyltartaric and fatty acid esters of glycerol",
+   "variants": [],
+   "jobs": [
+    "Emulsifier"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "10",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 4,
+    "foods": [
+     "biscuits"
+    ]
+   }
+  },
+  {
+   "code": "E476",
+   "ins": "476",
+   "name": "Polyglycerol esters of interesterified ricinoleic acid",
+   "variants": [],
+   "jobs": [
+    "Emulsifier"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "chocolate"
+    ]
+   }
+  },
+  {
+   "code": "E481",
+   "ins": "481",
+   "name": "Sodium stearoyl lactylate",
+   "variants": [
+    {
+     "ins": "481(i)",
+     "name": "Sodium stearoyl lactylate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E482",
+   "ins": "482",
+   "name": "Calcium stearoyl lactylate",
+   "variants": [
+    {
+     "ins": "482(i)",
+     "name": "Calcium stearoyl lactylate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E491",
+   "ins": "491",
+   "name": "Sorbitan monostearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "7",
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E492",
+   "ins": "492",
+   "name": "Sorbitan tristearate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E493",
+   "ins": "493",
+   "name": "Sorbitan monolaurate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E494",
+   "ins": "494",
+   "name": "Sorbitan monooleate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E495",
+   "ins": "495",
+   "name": "Sorbitan monopalmitate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "2",
+     "4",
+     "5",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E500",
+   "ins": "500",
+   "name": "Sodium carbonates",
+   "variants": [
+    {
+     "ins": "500(i)",
+     "name": "Sodium carbonate"
+    },
+    {
+     "ins": "500(ii)",
+     "name": "Sodium hydrogen carbonate"
+    },
+    {
+     "ins": "500(iii)",
+     "name": "Sodium sesquicarbonate"
+    }
+   ],
+   "jobs": [
+    "Raising agent",
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "6",
+     "9",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 10,
+    "foods": [
+     "biscuits",
+     "chocolate",
+     "instant noodles",
+     "malt drink powders"
+    ]
+   }
+  },
+  {
+   "code": "E501",
+   "ins": "501",
+   "name": "Potassium carbonates",
+   "variants": [
+    {
+     "ins": "501(i)",
+     "name": "Potassium carbonate"
+    },
+    {
+     "ins": "501(ii)",
+     "name": "Potassium hydrogen carbonate"
+    }
+   ],
+   "jobs": [
+    "Acidity regulator"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6",
+     "9",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "instant noodles",
+     "malt drink powders"
+    ]
+   }
+  },
+  {
+   "code": "E503",
+   "ins": "503",
+   "name": "Ammonium carbonates",
+   "variants": [
+    {
+     "ins": "503(i)",
+     "name": "Ammonium carbonate"
+    },
+    {
+     "ins": "503(ii)",
+     "name": "Ammonium hydrogen carbonate"
+    }
+   ],
+   "jobs": [
+    "Raising agent"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "9"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 4,
+    "foods": [
+     "biscuits"
+    ]
+   }
+  },
+  {
+   "code": "E504",
+   "ins": "504",
+   "name": "Magnesium carbonates",
+   "variants": [
+    {
+     "ins": "504(i)",
+     "name": "Magnesium carbonate"
+    },
+    {
+     "ins": "504(ii)",
+     "name": "Magnesium hydroxide carbonate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E507",
+   "ins": "507",
+   "name": "Hydrochloric acid",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E508",
+   "ins": "508",
+   "name": "Potassium chloride",
+   "variants": [],
+   "jobs": [
+    "Thickener",
+    "Flavour enhancer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 3,
+    "foods": [
+     "chips and savoury snacks",
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E509",
+   "ins": "509",
+   "name": "Calcium chloride",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E510",
+   "ins": "510",
+   "name": "Ammonium chloride",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E511",
+   "ins": "511",
+   "name": "Magnesium chloride",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E514",
+   "ins": "514",
+   "name": "Sodium sulfates",
+   "variants": [
+    {
+     "ins": "514(i)",
+     "name": "Sodium sulfate"
+    },
+    {
+     "ins": "514(ii)",
+     "name": "Sodium hydrogen sulfate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E515",
+   "ins": "515",
+   "name": "Potassium sulfates",
+   "variants": [
+    {
+     "ins": "515(i)",
+     "name": "Potassium sulfate"
+    },
+    {
+     "ins": "515(ii)",
+     "name": "Potassium hydrogen sulfate"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E516",
+   "ins": "516",
+   "name": "Calcium sulfate",
+   "variants": [],
+   "jobs": [
+    "Flour treatment agent"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "chocolate"
+    ]
+   }
+  },
+  {
+   "code": "E518",
+   "ins": "518",
+   "name": "Magnesium sulfate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E524",
+   "ins": "524",
+   "name": "Sodium hydroxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E525",
+   "ins": "525",
+   "name": "Potassium hydroxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E526",
+   "ins": "526",
+   "name": "Calcium hydroxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E527",
+   "ins": "527",
+   "name": "Ammonium hydroxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E528",
+   "ins": "528",
+   "name": "Magnesium hydroxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E529",
+   "ins": "529",
+   "name": "Calcium oxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E530",
+   "ins": "530",
+   "name": "Magnesium oxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E535",
+   "ins": "535",
+   "name": "Sodium ferrocyanide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E536",
+   "ins": "536",
+   "name": "Potassium ferrocyanide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E538",
+   "ins": "538",
+   "name": "Calcium ferrocyanide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E539",
+   "ins": "539",
+   "name": "Sodium thiosulfate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E541",
+   "ins": "541",
+   "name": "Sodium aluminium phosphates",
+   "variants": [
+    {
+     "ins": "541(i)",
+     "name": "Sodium aluminium phosphate, acidic"
+    },
+    {
+     "ins": "541(ii)",
+     "name": "Sodium aluminium phosphate, basic"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "6",
+     "7"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E551",
+   "ins": "551",
+   "name": "Silicon dioxide, amorphous",
+   "variants": [],
+   "jobs": [
+    "Anticaking agent"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "2",
+     "11",
+     "12",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "chips and savoury snacks",
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E552",
+   "ins": "552",
+   "name": "Calcium silicate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "11",
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E553",
+   "ins": "553",
+   "name": "Magnesium silicates",
+   "variants": [
+    {
+     "ins": "553(i)",
+     "name": "Magnesium silicate, synthetic"
+    },
+    {
+     "ins": "553(iii)",
+     "name": "Talc"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "11",
+     "12"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E575",
+   "ins": "575",
+   "name": "Glucono delta-lactone",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E576",
+   "ins": "576",
+   "name": "Sodium gluconate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E577",
+   "ins": "577",
+   "name": "Potassium gluconate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E578",
+   "ins": "578",
+   "name": "Calcium gluconate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "4"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E580",
+   "ins": "580",
+   "name": "Magnesium gluconate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E620",
+   "ins": "620",
+   "name": "Glutamic acid, L(+)-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E621",
+   "ins": "621",
+   "name": "Monosodium L-glutamate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "This package of (name of the food) contains added MONOSODIUM GLUTAMATE. NOT RECOMMENDED FOR INFANTS BELOW -12 MONTHS AND PREGNANT WOMEN",
+     "when": "When monosodium glutamate is added",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 4"
+    }
+   ],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E622",
+   "ins": "622",
+   "name": "Monopotassium L-glutamate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E623",
+   "ins": "623",
+   "name": "Calcium di-L-glutamate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E624",
+   "ins": "624",
+   "name": "Monoammonium L-glutamate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E625",
+   "ins": "625",
+   "name": "Magnesium di-L-glutamate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E626",
+   "ins": "626",
+   "name": "Guanylic acid, 5'-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E627",
+   "ins": "627",
+   "name": "Disodium 5'-guanylate",
+   "variants": [],
+   "jobs": [
+    "Flavour enhancer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 4,
+    "foods": [
+     "chips and savoury snacks",
+     "instant noodles",
+     "oats"
+    ]
+   }
+  },
+  {
+   "code": "E628",
+   "ins": "628",
+   "name": "Dipotassium 5'-guanylate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E629",
+   "ins": "629",
+   "name": "Calcium 5'-guanylate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E630",
+   "ins": "630",
+   "name": "Inosinic acid, 5'-",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E631",
+   "ins": "631",
+   "name": "Disodium 5'-inosinate",
+   "variants": [],
+   "jobs": [
+    "Flavour enhancer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 4,
+    "foods": [
+     "chips and savoury snacks",
+     "instant noodles",
+     "oats"
+    ]
+   }
+  },
+  {
+   "code": "E632",
+   "ins": "632",
+   "name": "Potassium 5’-inosinate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E633",
+   "ins": "633",
+   "name": "Calcium 5'-inosinate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E634",
+   "ins": "634",
+   "name": "Calcium 5'-ribonucleotides",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "4",
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E635",
+   "ins": "635",
+   "name": "Disodium 5'-ribonucleotides",
+   "variants": [],
+   "jobs": [
+    "Flavour enhancer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "chips and savoury snacks",
+     "instant noodles"
+    ]
+   }
+  },
+  {
+   "code": "E941",
+   "ins": "941",
+   "name": "Nitrogen",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E942",
+   "ins": "942",
+   "name": "Nitrous oxide",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "4",
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E944",
+   "ins": "944",
+   "name": "Propane",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E950",
+   "ins": "950",
+   "name": "Acesulfame potassium",
+   "variants": [],
+   "jobs": [
+    "Sweetener"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "Not recommended for children; pregnant and lactating mothers",
+     "when": "When this sweetener is added",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 1(iii)"
+    },
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "energy drinks"
+    ]
+   }
+  },
+  {
+   "code": "E951",
+   "ins": "951",
+   "name": "Aspartame",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "Not recommended for phenylketonurics; for children suffering from seizure disorders; pregnant and lactating mothers",
+     "when": "When this sweetener is added",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 1(ii)"
+    },
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E953",
+   "ins": "953",
+   "name": "Isomalt (Hydrogenated isomaltulose)",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E954",
+   "ins": "954",
+   "name": "Saccharins",
+   "variants": [
+    {
+     "ins": "954(i)",
+     "name": "Saccharin"
+    },
+    {
+     "ins": "954(ii)",
+     "name": "Calcium saccharin"
+    },
+    {
+     "ins": "954(iii)",
+     "name": "Potassium saccharin"
+    },
+    {
+     "ins": "954(iv)",
+     "name": "Sodium saccharin"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "Not recommended for children",
+     "when": "When this sweetener is added",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 1(v)"
+    },
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E955",
+   "ins": "955",
+   "name": "Sucralose (Trichlorogalactosucrose)",
+   "variants": [],
+   "jobs": [
+    "Sweetener"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "energy drinks"
+    ]
+   }
+  },
+  {
+   "code": "E957",
+   "ins": "957",
+   "name": "Thaumatin",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E960",
+   "ins": "960",
+   "name": "Steviol glycosides",
+   "variants": [],
+   "jobs": [
+    "Sweetener"
+   ],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "3",
+     "4",
+     "5",
+     "6",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "soft drinks"
+    ]
+   }
+  },
+  {
+   "code": "E961",
+   "ins": "961",
+   "name": "Neotame",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E962",
+   "ins": "962",
+   "name": "Aspartame-acesulfame salt",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "7",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [
+    {
+     "text": "Not recommended for phenylketonurics; for children; pregnant and lactating mothers",
+     "when": "When this sweetener is added",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 1(iv)"
+    },
+    {
+     "text": "CONTAIN NON-CALORIC SWEETENER",
+     "when": "On every pack permitted to contain a non-caloric sweetener",
+     "source": "labelling",
+     "ref": "Schedule II, 1(4), item 3"
+    }
+   ],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E964",
+   "ins": "964",
+   "name": "Polyglycitol syrup",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E965",
+   "ins": "965",
+   "name": "Maltitols",
+   "variants": [
+    {
+     "ins": "965(i)",
+     "name": "Maltitol"
+    },
+    {
+     "ins": "965(ii)",
+     "name": "Maltitol syrup"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E966",
+   "ins": "966",
+   "name": "Lactitol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E967",
+   "ins": "967",
+   "name": "Xylitol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E968",
+   "ins": "968",
+   "name": "Erythritol",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E999",
+   "ins": "999",
+   "name": "Quillaia extracts",
+   "variants": [
+    {
+     "ins": "999(i)",
+     "name": "Quillaia extract type I"
+    },
+    {
+     "ins": "999(ii)",
+     "name": "Quillaia extract type 2"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": false,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1100",
+   "ins": "1100",
+   "name": "Amylases",
+   "variants": [
+    {
+     "ins": "1100(i)",
+     "name": "alpha-Amylase from Aspergillus oryzae var."
+    },
+    {
+     "ins": "1100(ii)",
+     "name": "alpha-Amylase from Bacillus stearothermophilus"
+    },
+    {
+     "ins": "1100(iii)",
+     "name": "alpha-Amylase from Bacillus subtilis"
+    },
+    {
+     "ins": "1100(iv)",
+     "name": "alpha-Amylase from Bacillus megaterium expressed in Bacillus subtilis"
+    },
+    {
+     "ins": "1100(v)",
+     "name": "alpha-Amylase from Bacillus stearothermophilus expressed in Bacillus subtilis"
+    },
+    {
+     "ins": "1100(vi)",
+     "name": "Carbohydrase from Bacillus licheniformis"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1101",
+   "ins": "1101",
+   "name": "Proteases",
+   "variants": [
+    {
+     "ins": "1101(i)",
+     "name": "Protease"
+    },
+    {
+     "ins": "1101(ii)",
+     "name": "Papain"
+    },
+    {
+     "ins": "1101(iii)",
+     "name": "Bromelain"
+    }
+   ],
+   "jobs": [
+    "Flour treatment agent"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 2,
+    "foods": [
+     "biscuits"
+    ]
+   }
+  },
+  {
+   "code": "E1102",
+   "ins": "1102",
+   "name": "Glucose oxidase",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1104",
+   "ins": "1104",
+   "name": "Lipases",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1200",
+   "ins": "1200",
+   "name": "Polydextroses",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "10",
+     "11"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1202",
+   "ins": "1202",
+   "name": "Polyvinylpyrrolidone, insoluble",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1204",
+   "ins": "1204",
+   "name": "Pullulan",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "6",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1400",
+   "ins": "1400",
+   "name": "Dextrins, roasted starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1401",
+   "ins": "1401",
+   "name": "Acid-treated starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1402",
+   "ins": "1402",
+   "name": "Alkaline treated starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1403",
+   "ins": "1403",
+   "name": "Bleached starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1404",
+   "ins": "1404",
+   "name": "Oxidized starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1405",
+   "ins": "1405",
+   "name": "Starches, enzyme treated",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1410",
+   "ins": "1410",
+   "name": "Monostarch phosphate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1412",
+   "ins": "1412",
+   "name": "Distarch phosphate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1413",
+   "ins": "1413",
+   "name": "Phosphated distarch phosphate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "6",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1414",
+   "ins": "1414",
+   "name": "Acetylated distarch phosphate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1420",
+   "ins": "1420",
+   "name": "Starch acetate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1422",
+   "ins": "1422",
+   "name": "Acetylated distarch adipate",
+   "variants": [],
+   "jobs": [
+    "Stabilizer"
+   ],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "sauces"
+    ]
+   }
+  },
+  {
+   "code": "E1440",
+   "ins": "1440",
+   "name": "Hydroxypropyl starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1442",
+   "ins": "1442",
+   "name": "Hydroxypropyl distarch phosphate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "9",
+     "11",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1450",
+   "ins": "1450",
+   "name": "Starch sodium octenyl succinate",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": [
+     "1",
+     "14"
+    ]
+   },
+   "labelWarnings": [],
+   "seenOnPacks": {
+    "count": 1,
+    "foods": [
+     "chips and savoury snacks"
+    ]
+   }
+  },
+  {
+   "code": "E1451",
+   "ins": "1451",
+   "name": "Acetylated oxidized starch",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1504",
+   "ins": "1504",
+   "name": "Cyclotetraglucose",
+   "variants": [
+    {
+     "ins": "1504(i)",
+     "name": "Cyclotetraglucose"
+    },
+    {
+     "ins": "1504(ii)",
+     "name": "Cyclotetraglucose syrup"
+    }
+   ],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  },
+  {
+   "code": "E1518",
+   "ins": "1518",
+   "name": "Triacetin",
+   "variants": [],
+   "jobs": [],
+   "fssai": {
+    "generalUse": true,
+    "foodGroups": []
+   },
+   "labelWarnings": [],
+   "seenOnPacks": null
+  }
+ ]
+}
