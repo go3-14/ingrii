@@ -3,9 +3,12 @@ import { AppProvider } from './state/app';
 import { CheckPage } from './pages/CheckPage';
 import { DetailPage } from './pages/DetailPage';
 import { HistoryPage } from './pages/HistoryPage';
+import { LearnPage } from './pages/LearnPage';
+import { LessonPage } from './pages/LessonPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ResultsPage } from './pages/ResultsPage';
 import { SamplesPage } from './pages/SamplesPage';
+import { SamplePackPage } from './pages/SamplePackPage';
 import { ScanPage } from './pages/ScanPage';
 import { Shell } from './ui/Shell';
 
@@ -22,6 +25,9 @@ export default function App() {
               <Route path=":code" element={<DetailPage />} />
             </Route>
             <Route path="additive/:code" element={<DetailPage />} />
+            <Route path="learn" element={<LearnPage />} />
+            <Route path="learn/sample" element={<SamplePackPage />} />
+            <Route path="learn/:id" element={<LessonPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="*" element={<div className="center">Page not found</div>} />

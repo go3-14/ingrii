@@ -966,3 +966,55 @@ textarea {
     transition: width 0.2s;
   }
 }
+
+/* Lessons */
+.lesson {
+  padding: 4px 16px;
+}
+.lesson-point + .lesson-point {
+  border-top: 1px solid var(--line);
+}
+.lesson p {
+  padding: 10px 0 4px;
+}
+.lesson details {
+  padding-bottom: 10px;
+}
+.lesson summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.lesson details .note {
+  padding: 0 0 4px;
+}
+.samplepack {
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.samplepack .h2 {
+  padding: 0 0 4px;
+}
+.packline {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.packline.on {
+  border: 1.5px solid var(--saffron);
+  background: #fff8ea;
+}
