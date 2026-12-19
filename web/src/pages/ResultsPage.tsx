@@ -7,6 +7,7 @@ import { findAdditives } from '../matcher/matcher';
 import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { saveScan } from '../state/history';
+import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
 import { Tag } from '../ui/Tag';
@@ -165,6 +166,7 @@ export function ResultsPage() {
             ))}
           </div>
 
+          <ClaimCheck scan={scan} />
           {result.unknownCodes.length > 0 && (
             <p className="note">
               Not in our data yet: {result.unknownCodes.join(', ')}. Check the spelling or search for it.
