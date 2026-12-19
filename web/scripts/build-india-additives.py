@@ -3,8 +3,9 @@
 Usage: python3 -I scripts/build-india-additives.py <Appendix A pdf>     (needs pdftotext, from poppler)
 
 Only mechanical work happens here: nothing is guessed, and anything that does not read cleanly is left
-out. The one hand-written part is scripts/india-additives-notes.json (mandatory label wording and the
-names that Appendix A prints only inside its tables), copied from the documents named there.
+out. The one hand-written part is scripts/india-additives-notes.json: mandatory label wording, the names
+that Appendix A prints only inside its tables, and one line on what each additive is. Each of those lines
+has an "evidence" field with the exact words of the source it relies on.
 """
 import collections, hashlib, html, json, pathlib, re, subprocess, sys
 
@@ -173,6 +174,7 @@ for code in sorted(set(names) | set(hand) | set(seen), key=lambda c: (int(re.mat
         'ins': code,
         'name': name,
         'variants': [v for v in variants if v['ins'] != code],
+        'about': {k: v for k, v in notes['about'][code].items() if k != 'evidence'} if code in notes['about'] else None,
         'jobs': [j for j, _ in s['jobs'].most_common()] if s else [],
         'fssai': {'generalUse': code in general, 'foodGroups': sorted(listed.get(code, ()), key=int)},
         'labelWarnings': notes['warnings'].get(code, []),
@@ -185,6 +187,8 @@ out = {
     'packsChecked': pack_count,
     'foodGroups': notes['foodGroups'],
     'jobs': {k: c['plain'] for k, c in CLASSES.items()},
+    'madeFrom': notes['madeFrom'],
+    'vegMark': notes['vegMark'],
     'additives': additives,
 }
 (WEB / 'public/data/additives-india.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')

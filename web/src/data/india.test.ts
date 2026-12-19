@@ -57,8 +57,28 @@ describe('additives-india.json', () => {
     for (const ins of ['950', '951', '954', '955', '960', '961', '962', '621'])
       expect(byIns.get(ins)?.labelWarnings.length, ins).toBeGreaterThan(0);
   });
+  it('says what every additive on the test packs is, with a source', () => {
+    for (const a of data.additives) {
+      if (a.seenOnPacks) expect(a.about, a.ins).not.toBeNull();
+      if (!a.about) continue;
+      expect(a.about.text.trim(), a.ins).not.toBe('');
+      expect(data.sources[a.about.source], a.ins).toBeTruthy();
+      expect(a.about.ref, a.ins).not.toBe('');
+      if (a.about.madeFrom !== null) expect(data.madeFrom[a.about.madeFrom], a.ins).toBeTruthy();
+    }
+  });
+  it('says when an additive can come from animals, and what settles it', () => {
+    expect(byIns.get('322')?.about?.madeFrom).toBe('plant-or-animal');
+    expect(byIns.get('471')?.about?.madeFrom).toBe('fats-or-oils');
+    expect(byIns.get('631')?.about?.madeFrom).toBeNull();
+    expect(data.vegMark.text).toContain('brown');
+  });
   it('makes no health or halal claims', () => {
-    const own = JSON.stringify([data.jobs, data.foodGroups, data.additives.map((a) => [a.name, a.jobs])]);
+    const own = JSON.stringify([
+      data.jobs,
+      data.foodGroups,
+      data.additives.map((a) => [a.name, a.jobs, a.about?.text]),
+    ]);
     expect(own).not.toMatch(/\b(?:safe|unsafe|toxic|dangerous|harmful|halal|banned)\b/i);
   });
 });
