@@ -1,0 +1,116 @@
+// Reads every test pack with one reader, scores it against label-test/answers/, and saves the result.
+// Usage: node label-test/run.mjs device
+//        node label-test/run.mjs claude-haiku-5-5     (sends the photos to the Claude API and costs money)
+import fs from 'node:fs';
+import path from 'node:path';
+import { createServer } from 'vite';
+import { createAiReader, createDeviceReader } from './readers.mjs';
+
+const here = import.meta.dirname;
+const readerName = process.argv[2];
+if (!readerName) {
+  console.error('usage: node label-test/run.mjs <device | claude model id>');
+  process.exit(1);
+}
+
+// Vite loads the app's own TypeScript, so the test uses exactly the code the app ships.
+const vite = await createServer({
+  root: path.join(here, '..'),
+  configFile: false,
+  server: { middlewareMode: true, ws: false, watch: null },
+  appType: 'custom',
+  logLevel: 'error',
+});
+const load = (file) => vite.ssrLoadModule(file);
+const [{ findAdditives }, { buildIndex }, { enhancePixels }, { parseNutrition }, types, scoring] = await Promise.all([
+  load('/src/matcher/matcher.ts'),
+  load('/src/data/index.ts'),
+  load('/src/ocr/image.ts'),
+  load('/src/nutrition/parse.ts'),
+  load('/src/nutrition/types.ts'),
+  load('/label-test/score.ts'),
+]);
+const index = buildIndex(JSON.parse(fs.readFileSync(path.join(here, '../public/data/additives.json'), 'utf8')));
+const packs = JSON.parse(fs.readFileSync(path.join(here, 'packs.json'), 'utf8'));
+
+const codesIn = (text) => {
+  const found = findAdditives(text, index);
+  return [
+    ...new Set([...found.matches.filter((m) => m.via === 'code').map((m) => m.additive.code), ...found.unknownCodes]),
+  ];
+};
+
+const reader =
+  readerName === 'device'
+    ? await createDeviceReader({ enhancePixels, parseNutrition })
+    : createAiReader(readerName, types.NUTRIENTS);
+
+const rows = [];
+const failures = [];
+async function readPack(pack) {
+  const answerFile = path.join(here, 'answers', `${pack.code}.json`);
+  if (!fs.existsSync(answerFile)) return;
+  const answer = JSON.parse(fs.readFileSync(answerFile, 'utf8'));
+  const photo = (kind) => path.join(here, 'photos', `${pack.code}-${kind}.jpg`);
+  const started = performance.now();
+  try {
+    const { costUsd = 0, ...read } = await reader.read(photo('ingredients'), photo('nutrition'));
+    const reading = { ...read, additiveCodes: codesIn(read.ingredientsText) };
+    const seconds = (performance.now() - started) / 1000;
+    rows.push({
+      code: pack.code,
+      name: pack.name,
+      answerStatus: answer.status,
+      seconds,
+      costUsd,
+      score: scoring.scoreReading(answer, reading),
+      reading,
+    });
+  } catch (e) {
+    failures.push({ code: pack.code, name: pack.name, error: String(e?.message ?? e) });
+  }
+}
+const queue = [...packs];
+await Promise.all(
+  Array.from({ length: reader.parallel }, async () => {
+    for (let p = queue.shift(); p; p = queue.shift()) await readPack(p);
+  }),
+);
+await reader.close?.();
+await vite.close();
+
+if (rows.length === 0) {
+  console.error('nothing was scored', failures);
+  process.exit(1);
+}
+rows.sort((a, b) => a.code.localeCompare(b.code));
+const total = scoring.addScores(rows.map((r) => r.score));
+const mean = (f) => rows.reduce((s, r) => s + f(r), 0) / rows.length;
+const summary = {
+  reader: readerName,
+  packs: rows.length,
+  failed: failures.length,
+  answersChecked: rows.filter((r) => r.answerStatus === 'checked').length,
+  secondsPerPack: Number(mean((r) => r.seconds).toFixed(1)),
+  usdPerPack: Number(mean((r) => r.costUsd).toFixed(5)),
+  total,
+};
+fs.mkdirSync(path.join(here, 'results'), { recursive: true });
+fs.writeFileSync(
+  path.join(here, 'results', `${readerName}.json`),
+  JSON.stringify({ summary, failures, rows }, null, 1) + '\n',
+);
+
+const pct = (t) => `${(scoring.accuracy(t) * 100).toFixed(0)}%`.padStart(4);
+for (const r of rows) {
+  const { nutrition: n, codes: c, names: i } = r.score;
+  console.log(`${r.name.slice(0, 34).padEnd(35)} numbers ${pct(n)}  codes ${pct(c)}  names ${pct(i)}`);
+}
+for (const [part, t] of Object.entries(total)) {
+  console.log(
+    `${part.padEnd(10)}${pct(t)} right | ${t.right} right, ${t.wrong} wrong, ${t.missed} missed, ${t.invented} invented`,
+  );
+}
+console.log(JSON.stringify({ ...summary, total: undefined }));
+for (const f of failures) console.error(`failed: ${f.name}: ${f.error}`);
+process.exitCode = failures.length ? 1 : 0;
