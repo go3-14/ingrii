@@ -1,5 +1,5 @@
 {
-  "dataVersion": "2026-12-19.1",
+  "dataVersion": "2026-12-19.2",
   "sources": {
     "additives": {
       "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Appendix A, version 3 (1 August 2025)",
@@ -16,6 +16,21 @@
     "packs": {
       "title": "Ingredient lists of Indian packs in web/label-test/answers (drafts, not yet confirmed by a person)",
       "url": "https://github.com/go3-14/ingrii/tree/main/web/label-test",
+      "checked": "2026-12-19"
+    },
+    "standards": {
+      "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Chapter 3, version 4 (1 August 2025)",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Chapter%203_Substances%20added%20to%20food(1).pdf",
+      "checked": "2026-12-19"
+    },
+    "euSpecifications": {
+      "title": "Commission Regulation (EU) No 231/2012, specifications for food additives, as first published",
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/231/oj",
+      "checked": "2026-12-19"
+    },
+    "fao": {
+      "title": "FAO, specifications for food additives by the Joint FAO/WHO Expert Committee (JECFA)",
+      "url": "https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/en/",
       "checked": "2026-12-19"
     }
   },
@@ -315,5 +330,414 @@
     "8901491103794": "oats",
     "8906007280037": "cooking oil",
     "8904004405934": "Indian sweets"
+  },
+  "madeFrom": {
+    "plant": "Plants",
+    "plant-or-animal": "Plants or animals",
+    "plant-or-microbes": "Plants, or fermentation by microbes",
+    "fats-or-oils": "Food fats or oils (the source does not say plant or animal)",
+    "sugars": "Sugars and other carbohydrates",
+    "microbes": "Fermentation by microbes",
+    "mineral": "Minerals",
+    "synthetic": "A chemical process"
+  },
+  "vegMark": {
+    "text": "A pack that contains any additive of animal origin must carry the brown non-vegetarian mark.",
+    "source": "labelling",
+    "ref": "Regulation 5(4)(a)"
+  },
+  "about": {
+    "100": {
+      "text": "The yellow colour taken out of turmeric root.",
+      "madeFrom": "plant",
+      "source": "euSpecifications",
+      "ref": "E 100",
+      "evidence": "obtained by solvent extraction of turmeric"
+    },
+    "102": {
+      "text": "A yellow dye made by a chemical process.",
+      "madeFrom": "synthetic",
+      "source": "euSpecifications",
+      "ref": "E 102",
+      "evidence": "The diazo compound is then coupled with"
+    },
+    "110": {
+      "text": "An orange-yellow dye made by a chemical process.",
+      "madeFrom": "synthetic",
+      "source": "euSpecifications",
+      "ref": "E 110",
+      "evidence": "Sunset Yellow FCF is manufactured by diazotizing"
+    },
+    "122": {
+      "text": "A red dye, also called azorubine.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 122",
+      "evidence": "AZORUBINE, CARMOISINE"
+    },
+    "129": {
+      "text": "A red dye made by a chemical process.",
+      "madeFrom": "synthetic",
+      "source": "euSpecifications",
+      "ref": "E 129",
+      "evidence": "Allura Red AC is manufactured by coupling diazotized"
+    },
+    "150a": {
+      "text": "A brown colour made by heating sugars.",
+      "madeFrom": "sugars",
+      "source": "standards",
+      "ref": "3.2.1, Caramel, type I",
+      "evidence": "It shall be prepared by heating carbohydrates with or without acids or alkalis, or their salts"
+    },
+    "150c": {
+      "text": "A brown colour made by heating sugars with ammonium compounds.",
+      "madeFrom": "sugars",
+      "source": "standards",
+      "ref": "3.2.1, Caramel, type III",
+      "evidence": "carbohydrates with or without acids or alkalis or their salts in the presence of ammonium compounds"
+    },
+    "150d": {
+      "text": "A brown colour made by heating sugars with sulphite and ammonium compounds.",
+      "madeFrom": "sugars",
+      "source": "standards",
+      "ref": "3.2.1, Caramel, type IV",
+      "evidence": "in the presence of both sulphite and ammonium compounds"
+    },
+    "160a": {
+      "text": "Orange-yellow colours called carotenes. Depending on the type, they come from plants such as carrots, or from a fungus or algae.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 160a (i) to (iv)",
+      "evidence": "Plant carotenes are obtained by solvent extraction of strains of edible plants, carrots, vegetable oils"
+    },
+    "170": {
+      "text": "Ground limestone, or the same substance made by a chemical process.",
+      "madeFrom": "mineral",
+      "source": "euSpecifications",
+      "ref": "E 170",
+      "evidence": "the product obtained from ground limestone or by the precipitation of calcium ions with carbonate ions"
+    },
+    "200": {
+      "text": "An acid used to preserve food.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 200",
+      "evidence": "Sorbic acid; trans , trans -2,4-Hexadienoic acid"
+    },
+    "202": {
+      "text": "The potassium salt of sorbic acid (200).",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 202",
+      "evidence": "Potassium salt of trans , trans 2,4-hexadienoic acid"
+    },
+    "211": {
+      "text": "The sodium salt of benzoic acid.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 211",
+      "evidence": "Sodium salt of benzenecarboxylic acid"
+    },
+    "223": {
+      "text": "A salt that contains sulphur, also called sodium metabisulphite.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 223",
+      "evidence": "SODIUM METABISULPHITE"
+    },
+    "234": {
+      "text": "Small proteins made by bacteria called Lactococcus lactis.",
+      "madeFrom": "microbes",
+      "source": "euSpecifications",
+      "ref": "E 234",
+      "evidence": "closely related polypeptides produced by strains of Lactococcus lactis"
+    },
+    "260": {
+      "text": "Acetic acid: a clear acid with a sharp smell.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 260",
+      "evidence": "Clear, colourless liquid having a pungent, characteristic odour"
+    },
+    "296": {
+      "text": "An acid with a strong sour taste.",
+      "madeFrom": null,
+      "source": "standards",
+      "ref": "3.2.10 (8)",
+      "evidence": "Malic acid shall be a white to nearly white crystalline powder or granules having a strong acid taste"
+    },
+    "300": {
+      "text": "Ascorbic acid, which is vitamin C.",
+      "madeFrom": null,
+      "source": "fao",
+      "ref": "Ascorbic acid",
+      "urls": ["https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-043.pdf"],
+      "evidence": "Vitamin C"
+    },
+    "307b": {
+      "text": "A form of vitamin E, taken from vegetable oils.",
+      "madeFrom": "plant",
+      "source": "fao",
+      "ref": "Tocopherol concentrate, mixed",
+      "urls": ["https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/additive-469-m1.pdf"],
+      "evidence": "A form of Vitamin E obtained by the vacuum steam distillation of edible vegetable oil products"
+    },
+    "319": {
+      "text": "An antioxidant known as TBHQ.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 319",
+      "evidence": "TERTIARY-BUTYLHYDROQUINONE (TBHQ)"
+    },
+    "322": {
+      "text": "Fatty substances taken from foods. They can come from plants or animals.",
+      "madeFrom": "plant-or-animal",
+      "source": "euSpecifications",
+      "ref": "E 322",
+      "evidence": "obtained by physical procedures from animal or vegetable foodstuffs"
+    },
+    "330": {
+      "text": "The acid found in lemons. It is made from lemon or pineapple juice, or by fermenting sugars.",
+      "madeFrom": "plant-or-microbes",
+      "source": "euSpecifications",
+      "ref": "E 330",
+      "evidence": "Citric acid is produced from lemon or pineapple juice, by fermentation of carbohydrate solutions"
+    },
+    "331": {
+      "text": "Sodium salts of citric acid (330).",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 331",
+      "evidence": "Trisodium salt of citric acid"
+    },
+    "334": {
+      "text": "An acid with a sour taste.",
+      "madeFrom": null,
+      "source": "standards",
+      "ref": "3.2.10 (4)",
+      "evidence": "acidic in taste and stable in air"
+    },
+    "338": {
+      "text": "A clear acid that contains phosphorus.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 338",
+      "evidence": "Orthophosphoric acid; Monophosphoric acid"
+    },
+    "339": {
+      "text": "Sodium salts of phosphoric acid (338).",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 339",
+      "evidence": "Disodium hydrogen monophosphate"
+    },
+    "385": {
+      "text": "A salt known as calcium disodium EDTA.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 385",
+      "evidence": "Calcium disodium EDTA"
+    },
+    "412": {
+      "text": "Ground guar seeds.",
+      "madeFrom": "plant",
+      "source": "euSpecifications",
+      "ref": "E 412",
+      "evidence": "Guar gum is the ground endosperm of the seeds of strains of the guar plant"
+    },
+    "415": {
+      "text": "A gum made by fermenting sugars with bacteria.",
+      "madeFrom": "microbes",
+      "source": "euSpecifications",
+      "ref": "E 415",
+      "evidence": "produced by a pure-culture fermentation of a carbohydrate with strains of Xanthomonas campestris"
+    },
+    "418": {
+      "text": "A gum made by fermenting sugars with bacteria.",
+      "madeFrom": "microbes",
+      "source": "euSpecifications",
+      "ref": "E 418",
+      "evidence": "produced by a pure culture fermentation of a carbohydrate by strains of Pseudomonas elodea"
+    },
+    "440": {
+      "text": "A gelling substance taken from plants, usually citrus fruit or apples.",
+      "madeFrom": "plant",
+      "source": "euSpecifications",
+      "ref": "E 440",
+      "evidence": "edible plant material, usually citrus fruits or apples"
+    },
+    "442": {
+      "text": "Ammonium compounds made from edible fats and oils.",
+      "madeFrom": "fats-or-oils",
+      "source": "euSpecifications",
+      "ref": "E 442",
+      "evidence": "derived from edible fat and oil"
+    },
+    "450": {
+      "text": "Salts that contain phosphorus, also called pyrophosphates.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 450",
+      "evidence": "Sodium acid pyrophosphate"
+    },
+    "451": {
+      "text": "Salts that contain phosphorus, also called tripolyphosphates.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 451",
+      "evidence": "Sodium tripolyphosphate"
+    },
+    "452": {
+      "text": "Salts made of long chains of phosphates.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 452",
+      "evidence": "water-soluble polyphosphates composed of linear chains of metaphosphate units"
+    },
+    "466": {
+      "text": "Cellulose from plant fibre, changed by a chemical process. Also called CMC.",
+      "madeFrom": "plant",
+      "source": "euSpecifications",
+      "ref": "E 466",
+      "evidence": "the cellulose being obtained directly from strains of fibrous plant material"
+    },
+    "470": {
+      "text": "Salts of the fatty acids found in food fats and oils.",
+      "madeFrom": "fats-or-oils",
+      "source": "euSpecifications",
+      "ref": "E 470a and E 470b",
+      "evidence": "these salts being obtained either from edible fats and oils or from distilled food fatty acids"
+    },
+    "471": {
+      "text": "Glycerol joined to the fatty acids found in food fats and oils.",
+      "madeFrom": "fats-or-oils",
+      "source": "euSpecifications",
+      "ref": "E 471",
+      "evidence": "glycerol mono-, di- and triesters of fatty acids occurring in food oils and fats"
+    },
+    "472e": {
+      "text": "Made from fatty acids found in food fats and oils, glycerol and tartaric acid.",
+      "madeFrom": "fats-or-oils",
+      "source": "euSpecifications",
+      "ref": "E 472e",
+      "evidence": "(obtained from tartaric acid) and fatty acids occurring in food fats and oils"
+    },
+    "476": {
+      "text": "Made from castor oil.",
+      "madeFrom": "plant",
+      "source": "euSpecifications",
+      "ref": "E 476",
+      "evidence": "prepared by the esterification of polyglycerol with condensed castor oil fatty acids"
+    },
+    "500": {
+      "text": "A family of sodium salts. Baking soda is 500(ii).",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 500",
+      "evidence": "Bicarbonate of soda; Baking soda"
+    },
+    "501": {
+      "text": "Potassium salts, such as potassium bicarbonate.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 501",
+      "evidence": "Potassium bicarbonate; Acid potassium carbonate"
+    },
+    "503": {
+      "text": "Ammonium salts, such as ammonium bicarbonate.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 503",
+      "evidence": "Ammonium bicarbonate"
+    },
+    "508": {
+      "text": "A salt made of potassium and chloride.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 508",
+      "evidence": "Potassium chloride"
+    },
+    "516": {
+      "text": "The mineral gypsum, or calcium sulphate.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 516",
+      "evidence": "Gypsum; Selenite; Anhydrite"
+    },
+    "551": {
+      "text": "Silica made by a chemical process.",
+      "madeFrom": "synthetic",
+      "source": "euSpecifications",
+      "ref": "E 551",
+      "evidence": "Silicon dioxide is an amorphous substance, which is produced synthetically"
+    },
+    "627": {
+      "text": "The sodium salt of guanylic acid.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 627",
+      "evidence": "Disodium guanosine-5'-monophosphate"
+    },
+    "631": {
+      "text": "The sodium salt of inosinic acid.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 631",
+      "evidence": "Disodium inosine-5'-monophosphate"
+    },
+    "635": {
+      "text": "A mixture of the flavour enhancers 627 and 631.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 635",
+      "evidence": "essentially a mixture of disodium inosine-5'-monophosphate and disodium guanosine-5'-monophosphate"
+    },
+    "950": {
+      "text": "A sweetener, also called acesulfame K.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 950",
+      "evidence": "ACESULFAME K"
+    },
+    "955": {
+      "text": "A sweetener with a structure related to sugar that contains chlorine.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 955",
+      "evidence": "Trichlorogalactosucrose"
+    },
+    "960": {
+      "text": "A sweetener taken from the leaves of the stevia plant.",
+      "madeFrom": "plant",
+      "source": "standards",
+      "ref": "3.2, Steviol glycosides",
+      "evidence": "The product is obtained from the leaves of Stevia rebaudiana Bertoni"
+    },
+    "1101": {
+      "text": "Enzymes that break down protein. Type (i) is made by a fungus, type (ii) is from papaya and type (iii) is from pineapple plants.",
+      "madeFrom": null,
+      "source": "fao",
+      "ref": "Proteases, papain and bromelain",
+      "urls": [
+        "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-363.pdf",
+        "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-302.pdf",
+        "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-060.pdf"
+      ],
+      "evidence": "Produced by the controlled fermentation of non-toxicogenic and non- pathogenic strains of Aspergillus oryzae"
+    },
+    "1422": {
+      "text": "Starch changed by a chemical process.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 1422",
+      "evidence": "starch cross-linked with adipic anhydride and esterified with acetic anhydride"
+    },
+    "1450": {
+      "text": "Starch changed by a chemical process.",
+      "madeFrom": null,
+      "source": "euSpecifications",
+      "ref": "E 1450",
+      "evidence": "starch esterified with octenylsuccinic anhydride"
+    }
   }
 }

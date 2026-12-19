@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "dataVersion": "2026-12-19.1",
+ "dataVersion": "2026-12-19.2",
  "sources": {
   "additives": {
    "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Appendix A, version 3 (1 August 2025)",
@@ -17,6 +17,21 @@
   "packs": {
    "title": "Ingredient lists of Indian packs in web/label-test/answers (drafts, not yet confirmed by a person)",
    "url": "https://github.com/go3-14/ingrii/tree/main/web/label-test",
+   "checked": "2026-12-19"
+  },
+  "standards": {
+   "title": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, Chapter 3, version 4 (1 August 2025)",
+   "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Chapter%203_Substances%20added%20to%20food(1).pdf",
+   "checked": "2026-12-19"
+  },
+  "euSpecifications": {
+   "title": "Commission Regulation (EU) No 231/2012, specifications for food additives, as first published",
+   "url": "https://eur-lex.europa.eu/eli/reg/2012/231/oj",
+   "checked": "2026-12-19"
+  },
+  "fao": {
+   "title": "FAO, specifications for food additives by the Joint FAO/WHO Expert Committee (JECFA)",
+   "url": "https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/en/",
    "checked": "2026-12-19"
   }
  },
@@ -56,12 +71,33 @@
   "Sweetener": "Makes food sweet without ordinary sugar.",
   "Thickener": "Makes food thicker."
  },
+ "madeFrom": {
+  "plant": "Plants",
+  "plant-or-animal": "Plants or animals",
+  "plant-or-microbes": "Plants, or fermentation by microbes",
+  "fats-or-oils": "Food fats or oils (the source does not say plant or animal)",
+  "sugars": "Sugars and other carbohydrates",
+  "microbes": "Fermentation by microbes",
+  "mineral": "Minerals",
+  "synthetic": "A chemical process"
+ },
+ "vegMark": {
+  "text": "A pack that contains any additive of animal origin must carry the brown non-vegetarian mark.",
+  "source": "labelling",
+  "ref": "Regulation 5(4)(a)"
+ },
  "additives": [
   {
    "code": "E100",
    "ins": "100",
    "name": "Curcumin",
    "variants": [],
+   "about": {
+    "text": "The yellow colour taken out of turmeric root.",
+    "madeFrom": "plant",
+    "source": "euSpecifications",
+    "ref": "E 100"
+   },
    "jobs": [
     "Colour"
    ],
@@ -106,6 +142,7 @@
      "name": "Riboflavin (Bacillus subtilis)"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -134,6 +171,12 @@
    "ins": "102",
    "name": "Tartrazine",
    "variants": [],
+   "about": {
+    "text": "A yellow dye made by a chemical process.",
+    "madeFrom": "synthetic",
+    "source": "euSpecifications",
+    "ref": "E 102"
+   },
    "jobs": [
     "Colour"
    ],
@@ -163,6 +206,12 @@
    "ins": "110",
    "name": "Sunset yellow FCF",
    "variants": [],
+   "about": {
+    "text": "An orange-yellow dye made by a chemical process.",
+    "madeFrom": "synthetic",
+    "source": "euSpecifications",
+    "ref": "E 110"
+   },
    "jobs": [
     "Colour"
    ],
@@ -199,6 +248,12 @@
    "ins": "122",
    "name": "Carmoisine",
    "variants": [],
+   "about": {
+    "text": "A red dye, also called azorubine.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 122"
+   },
    "jobs": [
     "Colour"
    ],
@@ -227,6 +282,12 @@
    "ins": "129",
    "name": "Allura red AC",
    "variants": [],
+   "about": {
+    "text": "A red dye made by a chemical process.",
+    "madeFrom": "synthetic",
+    "source": "euSpecifications",
+    "ref": "E 129"
+   },
    "jobs": [
     "Colour"
    ],
@@ -261,6 +322,7 @@
    "ins": "140",
    "name": "Chlorophylls",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -286,6 +348,7 @@
      "name": "Chlorophyllin copper complexes, sodium"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -313,6 +376,12 @@
    "ins": "150a",
    "name": "Caramel I – plain caramel",
    "variants": [],
+   "about": {
+    "text": "A brown colour made by heating sugars.",
+    "madeFrom": "sugars",
+    "source": "standards",
+    "ref": "3.2.1, Caramel, type I"
+   },
    "jobs": [
     "Colour"
    ],
@@ -336,6 +405,12 @@
    "ins": "150c",
    "name": "Caramel III – ammonia caramel",
    "variants": [],
+   "about": {
+    "text": "A brown colour made by heating sugars with ammonium compounds.",
+    "madeFrom": "sugars",
+    "source": "standards",
+    "ref": "3.2.1, Caramel, type III"
+   },
    "jobs": [
     "Colour"
    ],
@@ -370,6 +445,12 @@
    "ins": "150d",
    "name": "Caramel IV – sulfite ammonia caramel",
    "variants": [],
+   "about": {
+    "text": "A brown colour made by heating sugars with sulphite and ammonium compounds.",
+    "madeFrom": "sugars",
+    "source": "standards",
+    "ref": "3.2.1, Caramel, type IV"
+   },
    "jobs": [
     "Colour"
    ],
@@ -418,6 +499,12 @@
      "name": "beta-Carotenes (Blakeslea trispora)"
     }
    ],
+   "about": {
+    "text": "Orange-yellow colours called carotenes. Depending on the type, they come from plants such as carrots, or from a fungus or algae.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 160a (i) to (iv)"
+   },
    "jobs": [
     "Colour"
    ],
@@ -466,6 +553,7 @@
      "name": "Lycopene, Blakeslea trispora"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -479,6 +567,7 @@
    "ins": "160e",
    "name": "beta-apo-8’-Carotenal",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -507,6 +596,7 @@
    "ins": "160f",
    "name": "beta-apo-8’-Carotenoic acid, ethyl ester",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -535,6 +625,7 @@
    "ins": "162",
    "name": "Beet red",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -553,6 +644,12 @@
      "name": "Calcium carbonate"
     }
    ],
+   "about": {
+    "text": "Ground limestone, or the same substance made by a chemical process.",
+    "madeFrom": "mineral",
+    "source": "euSpecifications",
+    "ref": "E 170"
+   },
    "jobs": [
     "Acidity regulator",
     "Stabilizer"
@@ -582,6 +679,7 @@
    "ins": "171",
    "name": "Titanium dioxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -610,6 +708,7 @@
      "name": "Iron oxide, yellow"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -636,6 +735,12 @@
    "ins": "200",
    "name": "Sorbic acid",
    "variants": [],
+   "about": {
+    "text": "An acid used to preserve food.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 200"
+   },
    "jobs": [
     "Preservative"
    ],
@@ -670,6 +775,7 @@
    "ins": "201",
    "name": "Sodium sorbate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -697,6 +803,12 @@
    "ins": "202",
    "name": "Potassium sorbate",
    "variants": [],
+   "about": {
+    "text": "The potassium salt of sorbic acid (200).",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 202"
+   },
    "jobs": [
     "Preservative"
    ],
@@ -733,6 +845,7 @@
    "ins": "203",
    "name": "Calcium sorbate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -760,6 +873,7 @@
    "ins": "210",
    "name": "Benzoic acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -787,6 +901,12 @@
    "ins": "211",
    "name": "Sodium benzoate",
    "variants": [],
+   "about": {
+    "text": "The sodium salt of benzoic acid.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 211"
+   },
    "jobs": [
     "Preservative"
    ],
@@ -823,6 +943,7 @@
    "ins": "212",
    "name": "Potassium benzoate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -850,6 +971,7 @@
    "ins": "213",
    "name": "Calcium benzoate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -877,6 +999,7 @@
    "ins": "214",
    "name": "Ethyl para-hydroxybenzoate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -902,6 +1025,7 @@
    "ins": "218",
    "name": "Methyl para-hydroxybenzoate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -927,6 +1051,7 @@
    "ins": "220",
    "name": "Sulfur dioxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -951,6 +1076,7 @@
    "ins": "221",
    "name": "Sodium sulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -973,6 +1099,7 @@
    "ins": "222",
    "name": "Sodium hydrogen sulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -995,6 +1122,12 @@
    "ins": "223",
    "name": "Sodium disulfite",
    "variants": [],
+   "about": {
+    "text": "A salt that contains sulphur, also called sodium metabisulphite.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 223"
+   },
    "jobs": [
     "Flour treatment agent"
    ],
@@ -1024,6 +1157,7 @@
    "ins": "224",
    "name": "Potassium metabisulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1046,6 +1180,7 @@
    "ins": "225",
    "name": "Potassium sulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1068,6 +1203,7 @@
    "ins": "227",
    "name": "Calcium hydrogen sulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1090,6 +1226,7 @@
    "ins": "228",
    "name": "Potassium hydrogen sulfite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1112,6 +1249,12 @@
    "ins": "234",
    "name": "Nisin",
    "variants": [],
+   "about": {
+    "text": "Small proteins made by bacteria called Lactococcus lactis.",
+    "madeFrom": "microbes",
+    "source": "euSpecifications",
+    "ref": "E 234"
+   },
    "jobs": [
     "Preservative"
    ],
@@ -1138,6 +1281,7 @@
    "ins": "249",
    "name": "Potassium nitrite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1153,6 +1297,7 @@
    "ins": "250",
    "name": "Sodium nitrite",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1168,6 +1313,12 @@
    "ins": "260",
    "name": "Acetic acid, glacial",
    "variants": [],
+   "about": {
+    "text": "Acetic acid: a clear acid with a sharp smell.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 260"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -1193,6 +1344,7 @@
    "ins": "261",
    "name": "Potassium acetates",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1211,6 +1363,7 @@
      "name": "Sodium acetate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1232,6 +1385,7 @@
    "ins": "263",
    "name": "Calcium acetate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1247,6 +1401,7 @@
    "ins": "270",
    "name": "Lactic acid, L-, D- and DL-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1267,6 +1422,7 @@
    "ins": "280",
    "name": "Propionic acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1282,6 +1438,7 @@
    "ins": "281",
    "name": "Sodium propionate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1297,6 +1454,7 @@
    "ins": "282",
    "name": "Calcium propionate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1312,6 +1470,7 @@
    "ins": "283",
    "name": "Potassium propionate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1327,6 +1486,7 @@
    "ins": "290",
    "name": "Carbon dioxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1345,6 +1505,12 @@
    "ins": "296",
    "name": "Malic acid, DL-",
    "variants": [],
+   "about": {
+    "text": "An acid with a strong sour taste.",
+    "madeFrom": null,
+    "source": "standards",
+    "ref": "3.2.10 (8)"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -1372,6 +1538,7 @@
    "ins": "297",
    "name": "Fumaric acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1390,6 +1557,15 @@
    "ins": "300",
    "name": "Ascorbic acid, L-",
    "variants": [],
+   "about": {
+    "text": "Ascorbic acid, which is vitamin C.",
+    "madeFrom": null,
+    "source": "fao",
+    "ref": "Ascorbic acid",
+    "urls": [
+     "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-043.pdf"
+    ]
+   },
    "jobs": [
     "Antioxidant"
    ],
@@ -1416,6 +1592,7 @@
    "ins": "301",
    "name": "Sodium ascorbate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1433,6 +1610,7 @@
    "ins": "302",
    "name": "Calcium ascorbate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1450,6 +1628,7 @@
    "ins": "303",
    "name": "Potassium ascorbate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1465,6 +1644,7 @@
    "ins": "304",
    "name": "Ascorbyl palmitate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1493,6 +1673,7 @@
    "ins": "305",
    "name": "Ascorbyl stearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1521,6 +1702,7 @@
    "ins": "307a",
    "name": "d-alpha-Tocopherol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1544,6 +1726,15 @@
    "ins": "307b",
    "name": "Tocopherol concentrate, mixed",
    "variants": [],
+   "about": {
+    "text": "A form of vitamin E, taken from vegetable oils.",
+    "madeFrom": "plant",
+    "source": "fao",
+    "ref": "Tocopherol concentrate, mixed",
+    "urls": [
+     "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/additive-469-m1.pdf"
+    ]
+   },
    "jobs": [
     "Antioxidant"
    ],
@@ -1574,6 +1765,7 @@
    "ins": "307c",
    "name": "dl-alpha-Tocopherol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1597,6 +1789,7 @@
    "ins": "315",
    "name": "Erythorbic acid (Isoascorbic acid)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1612,6 +1805,7 @@
    "ins": "316",
    "name": "Sodium erythorbate (Sodium isoascorbate)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1625,6 +1819,12 @@
    "ins": "319",
    "name": "Tertiary butylhydroquinone (TBHQ)",
    "variants": [],
+   "about": {
+    "text": "An antioxidant known as TBHQ.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 319"
+   },
    "jobs": [
     "Antioxidant"
    ],
@@ -1656,6 +1856,12 @@
    "ins": "322",
    "name": "Lecithins",
    "variants": [],
+   "about": {
+    "text": "Fatty substances taken from foods. They can come from plants or animals.",
+    "madeFrom": "plant-or-animal",
+    "source": "euSpecifications",
+    "ref": "E 322"
+   },
    "jobs": [
     "Emulsifier"
    ],
@@ -1686,6 +1892,7 @@
    "ins": "325",
    "name": "Sodium lactate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1704,6 +1911,7 @@
    "ins": "326",
    "name": "Potassium lactate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1719,6 +1927,7 @@
    "ins": "327",
    "name": "Calcium lactate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1737,6 +1946,7 @@
    "ins": "329",
    "name": "Magnesium lactate, DL-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1750,6 +1960,12 @@
    "ins": "330",
    "name": "Citric acid",
    "variants": [],
+   "about": {
+    "text": "The acid found in lemons. It is made from lemon or pineapple juice, or by fermenting sugars.",
+    "madeFrom": "plant-or-microbes",
+    "source": "euSpecifications",
+    "ref": "E 330"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -1794,6 +2010,12 @@
      "name": "Trisodium citrate"
     }
    ],
+   "about": {
+    "text": "Sodium salts of citric acid (330).",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 331"
+   },
    "jobs": [
     "Acidity regulator",
     "Emulsifying salt"
@@ -1835,6 +2057,7 @@
      "name": "Tripotassium citrate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1859,6 +2082,7 @@
      "name": "Tricalcium citrate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -1875,6 +2099,12 @@
    "ins": "334",
    "name": "L(+)-Tartaric acid",
    "variants": [],
+   "about": {
+    "text": "An acid with a sour taste.",
+    "madeFrom": null,
+    "source": "standards",
+    "ref": "3.2.10 (4)"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -1910,6 +2140,7 @@
      "name": "Sodium L(+)-tartrate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1930,6 +2161,7 @@
    "ins": "337",
    "name": "Potassium sodium L(+)-tartrate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -1950,6 +2182,12 @@
    "ins": "338",
    "name": "Phosphoric acid",
    "variants": [],
+   "about": {
+    "text": "A clear acid that contains phosphorus.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 338"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -1998,6 +2236,12 @@
      "name": "Trisodium orthophosphate"
     }
    ],
+   "about": {
+    "text": "Sodium salts of phosphoric acid (338).",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 339"
+   },
    "jobs": [
     "Emulsifying salt",
     "Stabilizer"
@@ -2048,6 +2292,7 @@
      "name": "Tripotassium ydrogen phosphate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2089,6 +2334,7 @@
      "name": "Tricalcium phosphate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2126,6 +2372,7 @@
      "name": "Diammonium Hydrogen phosphate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2167,6 +2414,7 @@
      "name": "Trimagnesium phosphate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2204,6 +2452,7 @@
      "name": "Sodium DL-malate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2225,6 +2474,7 @@
      "name": "Potassium malate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2243,6 +2493,7 @@
      "name": "Calcium malate, DL-"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2256,6 +2507,7 @@
    "ins": "365",
    "name": "Sodium fumarates",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2273,6 +2525,7 @@
    "ins": "380",
    "name": "Triammonium citrate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2286,6 +2539,12 @@
    "ins": "385",
    "name": "Calcium disodium ethylenediaminetetraacetate",
    "variants": [],
+   "about": {
+    "text": "A salt known as calcium disodium EDTA.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 385"
+   },
    "jobs": [
     "Sequestrant"
    ],
@@ -2317,6 +2576,7 @@
    "ins": "386",
    "name": "Disodium ethylenediaminetetraacetate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2341,6 +2601,7 @@
    "ins": "388",
    "name": "Thiodipropionic acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2359,6 +2620,7 @@
    "ins": "389",
    "name": "Dilauryl thiodipropionate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2377,6 +2639,7 @@
    "ins": "400",
    "name": "Alginic acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2396,6 +2659,7 @@
    "ins": "401",
    "name": "Sodium alginate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2416,6 +2680,7 @@
    "ins": "402",
    "name": "Potassium alginate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2435,6 +2700,7 @@
    "ins": "403",
    "name": "Ammonium alginate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2453,6 +2719,7 @@
    "ins": "404",
    "name": "Calcium alginate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2473,6 +2740,7 @@
    "ins": "406",
    "name": "Agar",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2493,6 +2761,7 @@
    "ins": "407",
    "name": "Carrageenan",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2513,6 +2782,7 @@
    "ins": "407a",
    "name": "Processed eucheuma seaweed",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2533,6 +2803,7 @@
    "ins": "410",
    "name": "Carob bean gum",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2553,6 +2824,12 @@
    "ins": "412",
    "name": "Guar gum",
    "variants": [],
+   "about": {
+    "text": "Ground guar seeds.",
+    "madeFrom": "plant",
+    "source": "euSpecifications",
+    "ref": "E 412"
+   },
    "jobs": [
     "Thickener"
    ],
@@ -2580,6 +2857,7 @@
    "ins": "413",
    "name": "Tragacanth gum",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2599,6 +2877,7 @@
    "ins": "414",
    "name": "Gum arabic (Acacia gum)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2619,6 +2898,12 @@
    "ins": "415",
    "name": "Xanthan gum",
    "variants": [],
+   "about": {
+    "text": "A gum made by fermenting sugars with bacteria.",
+    "madeFrom": "microbes",
+    "source": "euSpecifications",
+    "ref": "E 415"
+   },
    "jobs": [
     "Stabilizer"
    ],
@@ -2646,6 +2931,7 @@
    "ins": "416",
    "name": "Karaya gum",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2666,6 +2952,7 @@
    "ins": "417",
    "name": "Tara gum",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2685,6 +2972,12 @@
    "ins": "418",
    "name": "Gellan gum",
    "variants": [],
+   "about": {
+    "text": "A gum made by fermenting sugars with bacteria.",
+    "madeFrom": "microbes",
+    "source": "euSpecifications",
+    "ref": "E 418"
+   },
    "jobs": [
     "Stabilizer"
    ],
@@ -2721,6 +3014,7 @@
      "name": "Sorbitol syrup"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2736,6 +3030,7 @@
    "ins": "421",
    "name": "Mannitol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2756,6 +3051,7 @@
    "ins": "422",
    "name": "Glycerol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2773,6 +3069,7 @@
    "ins": "424",
    "name": "Curdlan",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2788,6 +3085,7 @@
    "ins": "425",
    "name": "Konjac flour",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2807,6 +3105,7 @@
    "ins": "427",
    "name": "Cassia gum",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -2820,6 +3119,7 @@
    "ins": "430",
    "name": "Polyoxyethylene (8) stearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2835,6 +3135,7 @@
    "ins": "431",
    "name": "Polyoxyethylene (40) stearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2850,6 +3151,7 @@
    "ins": "432",
    "name": "Polyoxyethylene (20) sorbitan monolaurate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2875,6 +3177,7 @@
    "ins": "433",
    "name": "Polyoxyethylene (20) sorbitan monooleate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2900,6 +3203,7 @@
    "ins": "434",
    "name": "Polyoxyethylene (20) sorbitan monopalmitate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2925,6 +3229,7 @@
    "ins": "435",
    "name": "Polyoxyethylene (20) sorbitan monostearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2950,6 +3255,7 @@
    "ins": "436",
    "name": "Polyoxyethylene (20) sorbitan tristearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -2975,6 +3281,12 @@
    "ins": "440",
    "name": "Pectins",
    "variants": [],
+   "about": {
+    "text": "A gelling substance taken from plants, usually citrus fruit or apples.",
+    "madeFrom": "plant",
+    "source": "euSpecifications",
+    "ref": "E 440"
+   },
    "jobs": [
     "Stabilizer",
     "Thickener"
@@ -3005,6 +3317,12 @@
    "ins": "442",
    "name": "Ammonium salts of phosphatidic acid",
    "variants": [],
+   "about": {
+    "text": "Ammonium compounds made from edible fats and oils.",
+    "madeFrom": "fats-or-oils",
+    "source": "euSpecifications",
+    "ref": "E 442"
+   },
    "jobs": [
     "Emulsifier"
    ],
@@ -3057,6 +3375,12 @@
      "name": "Calcium dihydrogen diphosphate"
     }
    ],
+   "about": {
+    "text": "Salts that contain phosphorus, also called pyrophosphates.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 450"
+   },
    "jobs": [
     "Stabilizer"
    ],
@@ -3101,6 +3425,12 @@
      "name": "Pentapotassium triphosphate"
     }
    ],
+   "about": {
+    "text": "Salts that contain phosphorus, also called tripolyphosphates.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 451"
+   },
    "jobs": [
     "Humectant"
    ],
@@ -3157,6 +3487,12 @@
      "name": "Ammonium polyphosphate"
     }
    ],
+   "about": {
+    "text": "Salts made of long chains of phosphates.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 452"
+   },
    "jobs": [
     "Emulsifying salt",
     "Stabilizer",
@@ -3196,6 +3532,7 @@
    "ins": "457",
    "name": "Cyclodextrin, alpha-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3209,6 +3546,7 @@
    "ins": "458",
    "name": "Cyclodextrin, gamma-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3231,6 +3569,7 @@
      "name": "Powdered cellulose"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3251,6 +3590,7 @@
    "ins": "461",
    "name": "Methyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3269,6 +3609,7 @@
    "ins": "462",
    "name": "Ethyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3282,6 +3623,7 @@
    "ins": "463",
    "name": "Hydroxypropyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3300,6 +3642,7 @@
    "ins": "464",
    "name": "Hydroxypropyl methyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3319,6 +3662,7 @@
    "ins": "465",
    "name": "Methyl ethyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3337,6 +3681,12 @@
    "ins": "466",
    "name": "Carboxymethyl cellulose",
    "variants": [],
+   "about": {
+    "text": "Cellulose from plant fibre, changed by a chemical process. Also called CMC.",
+    "madeFrom": "plant",
+    "source": "euSpecifications",
+    "ref": "E 466"
+   },
    "jobs": [
     "Stabilizer"
    ],
@@ -3364,6 +3714,7 @@
    "ins": "467",
    "name": "Ethyl hydroxyethyl cellulose",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3377,6 +3728,7 @@
    "ins": "468",
    "name": "Cross-linked sodium carboxymethyl cellulose (Cross-linked- cellulose gum)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3390,6 +3742,7 @@
    "ins": "469",
    "name": "Sodium carboxymethyl cellulose, enzymatically hydrolysed (Cellulose gum, enzymatically hydrolyzed)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3414,6 +3767,12 @@
      "name": "Salts of oleic acid with calcium, potassium and sodium"
     }
    ],
+   "about": {
+    "text": "Salts of the fatty acids found in food fats and oils.",
+    "madeFrom": "fats-or-oils",
+    "source": "euSpecifications",
+    "ref": "E 470a and E 470b"
+   },
    "jobs": [
     "Anticaking agent"
    ],
@@ -3442,6 +3801,12 @@
    "ins": "471",
    "name": "Mono- and di-glycerides of fatty acids",
    "variants": [],
+   "about": {
+    "text": "Glycerol joined to the fatty acids found in food fats and oils.",
+    "madeFrom": "fats-or-oils",
+    "source": "euSpecifications",
+    "ref": "E 471"
+   },
    "jobs": [
     "Emulsifier"
    ],
@@ -3471,6 +3836,7 @@
    "ins": "472a",
    "name": "Acetic and fatty acid esters of glycerol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3489,6 +3855,7 @@
    "ins": "472b",
    "name": "Lactic and fatty acid esters of glycerol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3508,6 +3875,7 @@
    "ins": "472c",
    "name": "Citric and fatty acid esters of glycerol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3527,6 +3895,12 @@
    "ins": "472e",
    "name": "Diacetyltartaric and fatty acid esters of glycerol",
    "variants": [],
+   "about": {
+    "text": "Made from fatty acids found in food fats and oils, glycerol and tartaric acid.",
+    "madeFrom": "fats-or-oils",
+    "source": "euSpecifications",
+    "ref": "E 472e"
+   },
    "jobs": [
     "Emulsifier"
    ],
@@ -3559,6 +3933,12 @@
    "ins": "476",
    "name": "Polyglycerol esters of interesterified ricinoleic acid",
    "variants": [],
+   "about": {
+    "text": "Made from castor oil.",
+    "madeFrom": "plant",
+    "source": "euSpecifications",
+    "ref": "E 476"
+   },
    "jobs": [
     "Emulsifier"
    ],
@@ -3587,6 +3967,7 @@
      "name": "Sodium stearoyl lactylate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3609,6 +3990,7 @@
      "name": "Calcium stearoyl lactylate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3626,6 +4008,7 @@
    "ins": "491",
    "name": "Sorbitan monostearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3645,6 +4028,7 @@
    "ins": "492",
    "name": "Sorbitan tristearate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3663,6 +4047,7 @@
    "ins": "493",
    "name": "Sorbitan monolaurate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3681,6 +4066,7 @@
    "ins": "494",
    "name": "Sorbitan monooleate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3699,6 +4085,7 @@
    "ins": "495",
    "name": "Sorbitan monopalmitate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -3730,6 +4117,12 @@
      "name": "Sodium sesquicarbonate"
     }
    ],
+   "about": {
+    "text": "A family of sodium salts. Baking soda is 500(ii).",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 500"
+   },
    "jobs": [
     "Raising agent",
     "Acidity regulator"
@@ -3770,6 +4163,12 @@
      "name": "Potassium hydrogen carbonate"
     }
    ],
+   "about": {
+    "text": "Potassium salts, such as potassium bicarbonate.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 501"
+   },
    "jobs": [
     "Acidity regulator"
    ],
@@ -3806,6 +4205,12 @@
      "name": "Ammonium hydrogen carbonate"
     }
    ],
+   "about": {
+    "text": "Ammonium salts, such as ammonium bicarbonate.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 503"
+   },
    "jobs": [
     "Raising agent"
    ],
@@ -3837,6 +4242,7 @@
      "name": "Magnesium hydroxide carbonate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3856,6 +4262,7 @@
    "ins": "507",
    "name": "Hydrochloric acid",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3869,6 +4276,12 @@
    "ins": "508",
    "name": "Potassium chloride",
    "variants": [],
+   "about": {
+    "text": "A salt made of potassium and chloride.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 508"
+   },
    "jobs": [
     "Thickener",
     "Flavour enhancer"
@@ -3896,6 +4309,7 @@
    "ins": "509",
    "name": "Calcium chloride",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3913,6 +4327,7 @@
    "ins": "510",
    "name": "Ammonium chloride",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3928,6 +4343,7 @@
    "ins": "511",
    "name": "Magnesium chloride",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3955,6 +4371,7 @@
      "name": "Sodium hydrogen sulfate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3977,6 +4394,7 @@
      "name": "Potassium hydrogen sulfate"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -3990,6 +4408,12 @@
    "ins": "516",
    "name": "Calcium sulfate",
    "variants": [],
+   "about": {
+    "text": "The mineral gypsum, or calcium sulphate.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 516"
+   },
    "jobs": [
     "Flour treatment agent"
    ],
@@ -4014,6 +4438,7 @@
    "ins": "518",
    "name": "Magnesium sulfate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4027,6 +4452,7 @@
    "ins": "524",
    "name": "Sodium hydroxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4043,6 +4469,7 @@
    "ins": "525",
    "name": "Potassium hydroxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4058,6 +4485,7 @@
    "ins": "526",
    "name": "Calcium hydroxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4074,6 +4502,7 @@
    "ins": "527",
    "name": "Ammonium hydroxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4089,6 +4518,7 @@
    "ins": "528",
    "name": "Magnesium hydroxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4108,6 +4538,7 @@
    "ins": "529",
    "name": "Calcium oxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4123,6 +4554,7 @@
    "ins": "530",
    "name": "Magnesium oxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4139,6 +4571,7 @@
    "ins": "535",
    "name": "Sodium ferrocyanide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4154,6 +4587,7 @@
    "ins": "536",
    "name": "Potassium ferrocyanide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4170,6 +4604,7 @@
    "ins": "538",
    "name": "Calcium ferrocyanide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4185,6 +4620,7 @@
    "ins": "539",
    "name": "Sodium thiosulfate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4216,6 +4652,7 @@
      "name": "Sodium aluminium phosphate, basic"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4233,6 +4670,12 @@
    "ins": "551",
    "name": "Silicon dioxide, amorphous",
    "variants": [],
+   "about": {
+    "text": "Silica made by a chemical process.",
+    "madeFrom": "synthetic",
+    "source": "euSpecifications",
+    "ref": "E 551"
+   },
    "jobs": [
     "Anticaking agent"
    ],
@@ -4260,6 +4703,7 @@
    "ins": "552",
    "name": "Calcium silicate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4286,6 +4730,7 @@
      "name": "Talc"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4303,6 +4748,7 @@
    "ins": "575",
    "name": "Glucono delta-lactone",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4319,6 +4765,7 @@
    "ins": "576",
    "name": "Sodium gluconate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4335,6 +4782,7 @@
    "ins": "577",
    "name": "Potassium gluconate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4348,6 +4796,7 @@
    "ins": "578",
    "name": "Calcium gluconate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4363,6 +4812,7 @@
    "ins": "580",
    "name": "Magnesium gluconate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4376,6 +4826,7 @@
    "ins": "620",
    "name": "Glutamic acid, L(+)-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4389,6 +4840,7 @@
    "ins": "621",
    "name": "Monosodium L-glutamate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4412,6 +4864,7 @@
    "ins": "622",
    "name": "Monopotassium L-glutamate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4425,6 +4878,7 @@
    "ins": "623",
    "name": "Calcium di-L-glutamate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4438,6 +4892,7 @@
    "ins": "624",
    "name": "Monoammonium L-glutamate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4451,6 +4906,7 @@
    "ins": "625",
    "name": "Magnesium di-L-glutamate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4464,6 +4920,7 @@
    "ins": "626",
    "name": "Guanylic acid, 5'-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4477,6 +4934,12 @@
    "ins": "627",
    "name": "Disodium 5'-guanylate",
    "variants": [],
+   "about": {
+    "text": "The sodium salt of guanylic acid.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 627"
+   },
    "jobs": [
     "Flavour enhancer"
    ],
@@ -4502,6 +4965,7 @@
    "ins": "628",
    "name": "Dipotassium 5'-guanylate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4515,6 +4979,7 @@
    "ins": "629",
    "name": "Calcium 5'-guanylate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4528,6 +4993,7 @@
    "ins": "630",
    "name": "Inosinic acid, 5'-",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4541,6 +5007,12 @@
    "ins": "631",
    "name": "Disodium 5'-inosinate",
    "variants": [],
+   "about": {
+    "text": "The sodium salt of inosinic acid.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 631"
+   },
    "jobs": [
     "Flavour enhancer"
    ],
@@ -4566,6 +5038,7 @@
    "ins": "632",
    "name": "Potassium 5’-inosinate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4579,6 +5052,7 @@
    "ins": "633",
    "name": "Calcium 5'-inosinate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4592,6 +5066,7 @@
    "ins": "634",
    "name": "Calcium 5'-ribonucleotides",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4608,6 +5083,12 @@
    "ins": "635",
    "name": "Disodium 5'-ribonucleotides",
    "variants": [],
+   "about": {
+    "text": "A mixture of the flavour enhancers 627 and 631.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 635"
+   },
    "jobs": [
     "Flavour enhancer"
    ],
@@ -4632,6 +5113,7 @@
    "ins": "941",
    "name": "Nitrogen",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4649,6 +5131,7 @@
    "ins": "942",
    "name": "Nitrous oxide",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4666,6 +5149,7 @@
    "ins": "944",
    "name": "Propane",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4679,6 +5163,12 @@
    "ins": "950",
    "name": "Acesulfame potassium",
    "variants": [],
+   "about": {
+    "text": "A sweetener, also called acesulfame K.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 950"
+   },
    "jobs": [
     "Sweetener"
    ],
@@ -4726,6 +5216,7 @@
    "ins": "951",
    "name": "Aspartame",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4766,6 +5257,7 @@
    "ins": "953",
    "name": "Isomalt (Hydrogenated isomaltulose)",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4798,6 +5290,7 @@
      "name": "Sodium saccharin"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4839,6 +5332,12 @@
    "ins": "955",
    "name": "Sucralose (Trichlorogalactosucrose)",
    "variants": [],
+   "about": {
+    "text": "A sweetener with a structure related to sugar that contains chlorine.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 955"
+   },
    "jobs": [
     "Sweetener"
    ],
@@ -4880,6 +5379,7 @@
    "ins": "957",
    "name": "Thaumatin",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -4893,6 +5393,12 @@
    "ins": "960",
    "name": "Steviol glycosides",
    "variants": [],
+   "about": {
+    "text": "A sweetener taken from the leaves of the stevia plant.",
+    "madeFrom": "plant",
+    "source": "standards",
+    "ref": "3.2, Steviol glycosides"
+   },
    "jobs": [
     "Sweetener"
    ],
@@ -4931,6 +5437,7 @@
    "ins": "961",
    "name": "Neotame",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -4965,6 +5472,7 @@
    "ins": "962",
    "name": "Aspartame-acesulfame salt",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -5000,6 +5508,7 @@
    "ins": "964",
    "name": "Polyglycitol syrup",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5022,6 +5531,7 @@
      "name": "Maltitol syrup"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5037,6 +5547,7 @@
    "ins": "966",
    "name": "Lactitol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5052,6 +5563,7 @@
    "ins": "967",
    "name": "Xylitol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5067,6 +5579,7 @@
    "ins": "968",
    "name": "Erythritol",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5091,6 +5604,7 @@
      "name": "Quillaia extract type 2"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": false,
@@ -5131,6 +5645,7 @@
      "name": "Carbohydrase from Bacillus licheniformis"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5159,6 +5674,17 @@
      "name": "Bromelain"
     }
    ],
+   "about": {
+    "text": "Enzymes that break down protein. Type (i) is made by a fungus, type (ii) is from papaya and type (iii) is from pineapple plants.",
+    "madeFrom": null,
+    "source": "fao",
+    "ref": "Proteases, papain and bromelain",
+    "urls": [
+     "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-363.pdf",
+     "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-302.pdf",
+     "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-060.pdf"
+    ]
+   },
    "jobs": [
     "Flour treatment agent"
    ],
@@ -5181,6 +5707,7 @@
    "ins": "1102",
    "name": "Glucose oxidase",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5194,6 +5721,7 @@
    "ins": "1104",
    "name": "Lipases",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5207,6 +5735,7 @@
    "ins": "1200",
    "name": "Polydextroses",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5225,6 +5754,7 @@
    "ins": "1202",
    "name": "Polyvinylpyrrolidone, insoluble",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5240,6 +5770,7 @@
    "ins": "1204",
    "name": "Pullulan",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5256,6 +5787,7 @@
    "ins": "1400",
    "name": "Dextrins, roasted starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5273,6 +5805,7 @@
    "ins": "1401",
    "name": "Acid-treated starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5291,6 +5824,7 @@
    "ins": "1402",
    "name": "Alkaline treated starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5309,6 +5843,7 @@
    "ins": "1403",
    "name": "Bleached starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5325,6 +5860,7 @@
    "ins": "1404",
    "name": "Oxidized starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5343,6 +5879,7 @@
    "ins": "1405",
    "name": "Starches, enzyme treated",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5360,6 +5897,7 @@
    "ins": "1410",
    "name": "Monostarch phosphate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5378,6 +5916,7 @@
    "ins": "1412",
    "name": "Distarch phosphate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5396,6 +5935,7 @@
    "ins": "1413",
    "name": "Phosphated distarch phosphate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5415,6 +5955,7 @@
    "ins": "1414",
    "name": "Acetylated distarch phosphate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5433,6 +5974,7 @@
    "ins": "1420",
    "name": "Starch acetate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5449,6 +5991,12 @@
    "ins": "1422",
    "name": "Acetylated distarch adipate",
    "variants": [],
+   "about": {
+    "text": "Starch changed by a chemical process.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 1422"
+   },
    "jobs": [
     "Stabilizer"
    ],
@@ -5474,6 +6022,7 @@
    "ins": "1440",
    "name": "Hydroxypropyl starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5492,6 +6041,7 @@
    "ins": "1442",
    "name": "Hydroxypropyl distarch phosphate",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5510,6 +6060,12 @@
    "ins": "1450",
    "name": "Starch sodium octenyl succinate",
    "variants": [],
+   "about": {
+    "text": "Starch changed by a chemical process.",
+    "madeFrom": null,
+    "source": "euSpecifications",
+    "ref": "E 1450"
+   },
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5531,6 +6087,7 @@
    "ins": "1451",
    "name": "Acetylated oxidized starch",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5553,6 +6110,7 @@
      "name": "Cyclotetraglucose syrup"
     }
    ],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,
@@ -5566,6 +6124,7 @@
    "ins": "1518",
    "name": "Triacetin",
    "variants": [],
+   "about": null,
    "jobs": [],
    "fssai": {
     "generalUse": true,

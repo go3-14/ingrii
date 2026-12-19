@@ -9,6 +9,8 @@ export interface DataSource {
   checked: string;
 }
 
+export type SourceKey = 'additives' | 'labelling' | 'standards' | 'packs' | 'euSpecifications' | 'fao';
+
 export interface LabelWarning {
   /** Wording the pack must carry, as written in the regulation. */
   text: string;
@@ -18,6 +20,18 @@ export interface LabelWarning {
   ref: string;
 }
 
+export interface About {
+  /** One plain sentence or two: what it is. */
+  text: string;
+  /** Key of `IndiaDataset.madeFrom`. `null` when the source does not say, or it depends on the type: never guess. */
+  madeFrom: string | null;
+  /** Key of `IndiaDataset.sources`. */
+  source: SourceKey;
+  ref: string;
+  /** Links to the exact documents, when the source is a collection. */
+  urls?: string[];
+}
+
 export interface IndiaAdditive {
   /** The app's key: "E" + INS number. Unique. Roman-numeral variants share one entry. */
   code: string;
@@ -25,6 +39,8 @@ export interface IndiaAdditive {
   ins: string;
   name: string;
   variants: { ins: string; name: string }[];
+  /** `null` until someone has written and sourced it. Every additive seen on a pack has one. */
+  about: About | null;
   /** Jobs printed next to this number on Indian packs, most common first. Keys of `IndiaDataset.jobs`. */
   jobs: string[];
   /** Source: `additives`. Being listed is not a verdict on health, and limits and conditions apply. */
@@ -42,10 +58,13 @@ export interface IndiaAdditive {
 export interface IndiaDataset {
   schemaVersion: 1;
   dataVersion: string;
-  sources: Record<'additives' | 'labelling' | 'packs', DataSource>;
+  sources: Record<SourceKey, DataSource>;
   packsChecked: number;
   foodGroups: Record<string, string>;
   /** What each job means, in plain words. */
   jobs: Record<string, string>;
+  madeFrom: Record<string, string>;
+  /** The answer when `madeFrom` is unclear: the pack itself must say. */
+  vegMark: { text: string; source: 'labelling'; ref: string };
   additives: IndiaAdditive[];
 }

@@ -70,9 +70,9 @@ Not connected to the UI yet. `parse.ts` turns label text into a `NutritionReadin
 
 ### India-first additive data (`public/data/additives-india.json`)
 
-Not connected to the UI yet; it will replace the dataset above. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). It has no health claims and no halal field until there are sources.
+Not connected to the UI yet; it will replace the dataset above. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). The `about` line (what it is, what it is made from) comes from FSSAI's Chapter 3, the EU specifications or FAO, with the source's exact words kept as `evidence` in the notes file. `madeFrom` is `null` when the source does not say: never fill it from general knowledge. It has no health claims and no halal field until there are sources.
 
-- Do not edit the JSON. Change `scripts/india-additives-notes.json` (hand-copied wording and names) or the pack answers, then run `python3 -I scripts/build-india-additives.py <Appendix A pdf>`. It needs `pdftotext` and the exact PDF version named in the notes file.
+- Do not edit the JSON. Change `scripts/india-additives-notes.json` (hand-copied wording, names and `about` lines) or the pack answers, then run `python3 -I scripts/build-india-additives.py <Appendix A pdf>`. It needs `pdftotext` and the exact PDF version named in the notes file.
 - FSSAI's site often returns 502 to `curl`; the web-fetch tool has worked for files under 10 MB.
 - "Listed by FSSAI" is not a health verdict, and the tables carry limits and conditions that we do not store. Absence from the data does not mean an additive is banned.
 
