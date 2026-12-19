@@ -1,0 +1,21 @@
+{
+  "code": "7622202225512",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Refined Wheat Flour (Maida), Sugar, Fractionated Fat, Palmolein, Invert Sugar, Cocoa Solids (2%*), Leavening Agents (500(ii), 503(ii)), Starch, Iodised Salt, Emulsifier (322), Nature Identical Flavouring Substances.",
+  "additiveCodes": ["E500", "E503", "E322"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 483,
+      "protein": 5.2,
+      "carbohydrate": 71.9,
+      "sugars": 38.9,
+      "addedSugars": 38.5,
+      "fat": 19.6,
+      "saturatedFat": 9.7,
+      "transFat": 0.1,
+      "sodium": 420
+    }
+  },
+  "notes": "Per 100 g column used; serving 16.7 g. Protein, carbohydrate, total sugars and cholesterol are in the right-hand column of the table and were read against their row labels. Energy checks out: 4/4/9 gives about 485 kcal against 483 printed, within rounding. Cholesterol 0 mg is not in the schema. Allergen line and the 'Sandwich biscuit' title are left out."
+}

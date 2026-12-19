@@ -1,0 +1,21 @@
+{
+  "code": "8901030921667",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: WATER, TOMATO PASTE# (28%), SUGAR, IODISED SALT, ACIDITY REGULATOR - E260, STABILIZERS - E1422, E415, PRESERVATIVE - E211, ONION POWDER, GARLIC POWDER, SPICES AND CONDIMENTS.",
+  "additiveCodes": ["E260", "E1422", "E415", "E211"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 133,
+      "protein": 1.1,
+      "carbohydrate": 31,
+      "sugars": 29.2,
+      "addedSugars": 26,
+      "fat": 0.4,
+      "saturatedFat": 0.03,
+      "transFat": 0,
+      "sodium": 948
+    }
+  },
+  "notes": "The # after TOMATO PASTE is kept as printed. Nutrition is the per 100 g value (first number in each pair); per serve (15 g) not used. The ingredient photo is a close-up and the print is clear."
+}

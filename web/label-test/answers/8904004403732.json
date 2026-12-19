@@ -1,0 +1,21 @@
+{
+  "code": "8904004403732",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Split Pulse Moong (Moong Dal) (77%), Refined Cotton Seed Oil & Iodised Salt.",
+  "additiveCodes": [],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 476,
+      "protein": 21.31,
+      "carbohydrate": 50.66,
+      "sugars": 0,
+      "addedSugars": null,
+      "fat": 20.93,
+      "saturatedFat": 5.64,
+      "transFat": 0,
+      "sodium": 390
+    }
+  },
+  "notes": "Added sugars not printed, so null. Per 100 g column used (both photos show the same values); the table also gives 1994 kJ. Allergy advice ('Made in a facility...') left out. Serving 50 g. Dietary fibre 7.52 g and cholesterol 0 mg are not in the schema."
+}

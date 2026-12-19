@@ -1,0 +1,22 @@
+{
+  "code": "8901030831690",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: SUGAR, MIXED FRUIT PULP BLEND - 60% (PAPAYA PULP, PEAR PULP, APPLE JUICE, BANANA PULP, PINEAPPLE JUICE, ORANGE JUICE, MANGO PULP, GRAPE JUICE*), ACIDITY REGULATOR - E330, THICKENER - E440, IODISED SALT, VITAMINS & MINERAL, PRESERVATIVE - E202, NATURAL FLAVOURING SUBSTANCES, FOOD COLOUR-E122.",
+  "additiveCodes": ["E330", "E440", "E202", "E122"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 285,
+      "protein": 0.3,
+      "carbohydrate": null,
+      "sugars": 68.1,
+      "addedSugars": 62.6,
+      "fat": 0.1,
+      "saturatedFat": null,
+      "transFat": 0,
+      "sodium": 51
+    }
+  },
+  "notes": "Ingredients are printed in capitals and kept that way. The marker after GRAPE JUICE is read as an asterisk, not certain. Nutrition is the per 100 g value (first number in each pair); per serve (20 g) not used. Per 100 g carbohydrate is cut off in the photo, so null. Per 100 g saturated fat is printed only as TRACE, not a number, so null.",
+  "unsure": ["carbohydrate", "saturatedFat"]
+}

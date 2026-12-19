@@ -1,0 +1,22 @@
+{
+  "code": "8901725013677",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: CEREALS AND PULSES MIX {RICE GRITS, DEGERMED CORN GRITS, BENGAL GRAM GRITS AND PEA GRITS}, *EDIBLE VEGETABLE OIL AND SEASONING {SUGAR, *SPICES AND CONDIMENTS, IODIZED SALT, NATURE IDENTICAL FLAVOURING SUBSTANCES, ACIDITY REGULATORS (CITRIC ACID, MALIC ACID, TARTARIC ACID), HYDROLYZED VEGETABLE PROTEIN, NATURAL FLAVOURS AND NATURAL FLAVOURING SUBSTANCES AND FLAVOUR ENHANCERS (508, 635)}.",
+  "additiveCodes": ["E508", "E635"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 526,
+      "protein": 5.6,
+      "carbohydrate": 61.2,
+      "sugars": 6.0,
+      "addedSugars": 5.2,
+      "fat": 29.5,
+      "saturatedFat": null,
+      "transFat": 0.1,
+      "sodium": 758.8
+    }
+  },
+  "notes": "Saturated fat is printed twice: 6.9 g (marked ^^) and 13.8 g (marked ^). The footnote says the symbol depends on the oil type in the batch, which the photo does not show, so null. Both trans fat rows read 0.1 g. The oil-type footnote and the 'Used as flavouring agents' footnote are left out of ingredientsText. Nutrition uses the Per 100 g column.",
+  "unsure": ["saturatedFat"]
+}

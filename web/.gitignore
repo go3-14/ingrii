@@ -23,3 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 public/tesseract
+label-test/photos
+label-test/results

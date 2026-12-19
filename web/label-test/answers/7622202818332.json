@@ -1,0 +1,22 @@
+{
+  "code": "7622202818332",
+  "status": "draft",
+  "ingredientsText": "Milk Chocolate. Ingredients: Sugar, Milk Solids (19%), Cocoa Butter, Cocoa Solids, Fractionated Fat, Emulsifiers (442, 476), Flavours (Natural, Nature-identical and Artificial (Caramel and Vanilla) Flavouring Substances).",
+  "additiveCodes": ["E442", "E476"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 524,
+      "protein": 6.8,
+      "carbohydrate": null,
+      "sugars": null,
+      "addedSugars": null,
+      "fat": 27.7,
+      "saturatedFat": null,
+      "transFat": null,
+      "sodium": null
+    }
+  },
+  "notes": "Back-of-wrapper print is small, gold on purple and reflective. Ingredient text is mostly readable, but the 'Milk Solids (19%)' percentage and the emulsifier numbers (442, 476) are blurred and should be checked against the wrapper. The line 'CONTAINS COCOA SOLIDS EQUIVALENT IN ADDITION TO COCOA BUTTER' is not part of the ingredient list and is left out. Nutrition panel is too blurred to read beyond energy (524 kcal) and protein (6.8 g); carbohydrate, sugars, fat, saturated and trans fat, and sodium are null. Enlarged and sharpened crops did not resolve them.",
+  "unsure": ["carbohydrate", "sugars", "addedSugars", "saturatedFat", "transFat", "sodium"]
+}

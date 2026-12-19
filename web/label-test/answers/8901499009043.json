@@ -1,0 +1,22 @@
+{
+  "code": "8901499009043",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: MULTIGRAIN FLOUR MIX (64.8%) {WHEAT FLOUR (ATTA) (55.8%), SORGHUM (JOWAR) FLOUR (3%), RICE FLOUR (3%), CORN MEAL (3%)}, SUGAR, COCOA SOLIDS (5.3%), MINERALS, CEREAL EXTRACT, IODIZED SALT, COLOURS (INS 150a, INS 150d), EDIBLE VEGETABLE OIL (PALMOLEIN), FLAVOURS {NATURE IDENTICAL & ARTIFICIAL (CREAM)}, VITAMINS, ANTIOXIDANT (INS 307b).",
+  "additiveCodes": ["E150a", "E150d", "E307b"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": null,
+      "protein": 9.0,
+      "carbohydrate": 81.0,
+      "sugars": 27.5,
+      "addedSugars": 27.0,
+      "fat": 3.0,
+      "saturatedFat": 1.2,
+      "transFat": 0,
+      "sodium": 250
+    }
+  },
+  "notes": "Energy is hidden by glare on the pack and is not readable, so it is null. The per-100 g column is used (the 30 g serve and 200 ml milk columns are ignored). Cholesterol 0 mg and fibre 7.0 g have no field. The vitamin and mineral values are not included.",
+  "unsure": ["energy"]
+}

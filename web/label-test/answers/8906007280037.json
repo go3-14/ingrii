@@ -1,0 +1,21 @@
+{
+  "code": "8906007280037",
+  "status": "draft",
+  "ingredientsText": "Ingredients: Refined Soyabean Oil, Antioxidant (INS 319), Vitamin A and Vitamin D.",
+  "additiveCodes": ["E319"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 900,
+      "protein": 0,
+      "carbohydrate": 0,
+      "sugars": 0,
+      "addedSugars": 0,
+      "fat": 100,
+      "saturatedFat": 21,
+      "transFat": 2,
+      "sodium": 0
+    }
+  },
+  "notes": "Nutrition is the 'Per 100 g' column (pack is 1 litre, 910 g; serve 15 ml / 13.65 g). Added vitamins A (2500 IU / 750 mcg) and D (450 IU / 11.25 mcg) per 100 g have no field. The photo is slightly angled but all numbers are clear."
+}

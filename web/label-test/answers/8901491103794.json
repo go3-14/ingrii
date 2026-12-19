@@ -1,0 +1,21 @@
+{
+  "code": "8901491103794",
+  "status": "draft",
+  "ingredientsText": "INGREDIENT: ROLLED OAT FLAKES",
+  "additiveCodes": [],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 407,
+      "protein": 11.8,
+      "carbohydrate": 68.5,
+      "sugars": 1.8,
+      "addedSugars": 0,
+      "fat": 9.5,
+      "saturatedFat": 1.9,
+      "transFat": 0,
+      "sodium": 9.5
+    }
+  },
+  "notes": "Nutrition is the PER 100 g column (approximate values; serve 40 g). Sodium is printed in mg as 9.5. Trailing tilde footnote mark on the ingredient line is left out. Fibre 10 g, cholesterol 0 mg, iron, magnesium and zinc have no field. Allergen advice 'May contain wheat, barley' is not included."
+}

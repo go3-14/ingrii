@@ -1,0 +1,21 @@
+{
+  "code": "7622202303968",
+  "status": "draft",
+  "ingredientsText": "Ingredients: Cereal Extract 56%*(Barley, Millets, Wheat), Sugar, Cocoa Solids, Maltodextrin, Colour (150c), Minerals, Wheat Gluten, Liquid Glucose, Emulsifiers (322, 471), Vitamins, Raising Agent (500(ii)), Milk Solids, Flavours (Natural, Nature Identical and Artificial (Vanilla) Flavouring Substances), Iodised Salt.",
+  "additiveCodes": ["E150c", "E322", "E471", "E500"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 381,
+      "protein": 7,
+      "carbohydrate": 86,
+      "sugars": 46,
+      "addedSugars": 32.2,
+      "fat": 1.8,
+      "saturatedFat": 0.9,
+      "transFat": 0,
+      "sodium": 175
+    }
+  },
+  "notes": "Nutrition table on the jar is printed with the labels a line lower than their values. Values were matched to labels by order and unit, and the adult %RDA column agrees (e.g. 175 mg sodium = 1.8%, 32.2 g added sugars = 13%). Cholesterol (0.1 mg) has no field. Photo is angled; ingredients read from a zoomed crop, no unclear words."
+}

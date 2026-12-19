@@ -1,0 +1,21 @@
+{
+  "code": "8901719134845",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: REFINED WHEAT FLOUR (MAIDA) (68%), REFINED PALM OIL, INVERT SUGAR SYRUP, SUGAR, CITRIC ACID, IODISED SALT, RAISING AGENTS (INS 503(ii) & 500(ii)), MILK SOLIDS, FLOUR TREATMENT AGENT (INS 1101(i)) AND EMULSIFIER OF VEGETABLE ORIGIN (472e), CONTAINS ADDED FLAVOUR (ARTIFICIAL FLAVOURING SUBSTANCES: VANILLA)",
+  "additiveCodes": ["E503", "E500", "E1101", "E472e"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 454,
+      "protein": 6.9,
+      "carbohydrate": 77.3,
+      "sugars": 25.5,
+      "addedSugars": 25,
+      "fat": 13,
+      "saturatedFat": 6,
+      "transFat": 0,
+      "sodium": 296
+    }
+  },
+  "notes": "Photo is angled and the ingredient text is small and rotated, so it was read from a rotated crop. The end of the ingredient list (a line ending 'GLUCOSE, LEVULOSE', partly cut off) is not included, and the allergen line 'CONTAINS: WHEAT, MILK' is left out. INS 503 is read from small angled print, please check. Per 100 g column used; serving 15 g. Cholesterol 0 mg is not in the schema."
+}

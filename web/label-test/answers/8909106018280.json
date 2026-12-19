@@ -1,0 +1,21 @@
+{
+  "code": "8909106018280",
+  "status": "draft",
+  "ingredientsText": "Ingredients: Malt (66.7%) [Barley (32%), Wheat Flour (Atta), Wheat (4%), Millet], Milk Solids (14%), Sugar, Wheat Gluten, Minerals, Edible Iodized Salt, Soy Protein Isolate, Acidity Regulators [INS 501(ii), INS 500(ii)], Vitamins.",
+  "additiveCodes": ["E501", "E500"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 377,
+      "protein": 11,
+      "carbohydrate": 79,
+      "sugars": 46,
+      "addedSugars": 13.5,
+      "fat": 2,
+      "saturatedFat": 1.4,
+      "transFat": 0.1,
+      "sodium": 400
+    }
+  },
+  "notes": "Nutrition is per 100 g (approx. values). Saturated fat is printed as <1.4 g and trans fat as <0.1 g; the numbers are used as printed. Cholesterol <5 mg has no field. Calcium 741 mg and iron 26 mg are printed but have no field. Read 'Iodized' from small print on a curved pack, so the letter i/l may be off."
+}

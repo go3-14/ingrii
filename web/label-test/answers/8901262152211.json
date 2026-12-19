@@ -1,0 +1,21 @@
+{
+  "code": "8901262152211",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Toned milk, sugar, milk solids, synthetic food colours (102,110), artificial flavouring substances (kesar).",
+  "additiveCodes": ["E102", "E110"],
+  "nutrition": {
+    "basis": "serving",
+    "values": {
+      "energy": 163,
+      "protein": 5.6,
+      "carbohydrate": 22.5,
+      "sugars": 22.5,
+      "addedSugars": 14,
+      "fat": 5.6,
+      "saturatedFat": 3.4,
+      "transFat": 0,
+      "sodium": 78
+    }
+  },
+  "notes": "No per 100 ml column printed. Values are Amount per pack, which is 1 serving of 180 mL. The first letter of the ingredient line is cut off in the photo, so it was written as Ingredients. Cholesterol 16 mg not in the schema."
+}

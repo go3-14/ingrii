@@ -1,0 +1,21 @@
+{
+  "code": "8901888005748",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Water, Sugar, ^Concentrated Mixed Fruit Juice (4%)^ [From Orange, Apple, Guava, Apricot, Mango, Banana, Passion Fruit, Lime, Lemon], Mango Pulp (3.3%)^, Acidity Regulator (INS 330), Iodized Salt, Black Salt, Stabilizers (INS 440, INS 466, INS 418), Antioxidant (INS 300), Spices And Condiments (0.1%) [Chilli Powder, Cumin, Coriander, Black Pepper and Turmeric], Colours [INS 160 a (ii) & (iii)] and Flavours (Natural & Nature Identical Flavouring Substances).",
+  "additiveCodes": ["E330", "E440", "E466", "E418", "E300", "E160a"],
+  "nutrition": {
+    "basis": "100ml",
+    "values": {
+      "energy": 49,
+      "protein": 0,
+      "carbohydrate": 12.2,
+      "sugars": 12.2,
+      "addedSugars": 9.8,
+      "fat": 0,
+      "saturatedFat": null,
+      "transFat": null,
+      "sodium": 110
+    }
+  },
+  "notes": "Nutrition from the Per 100 ml column (serve size 150 ml). Colours INS 160 a (ii) and (iii) both give E160a, listed once. The '^' footnote markers are kept as printed. The line 'This contains 23.3% mixed fruit juice content' is not part of the ingredient list and is left out. Saturated and trans fat not printed."
+}

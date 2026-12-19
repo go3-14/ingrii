@@ -1,0 +1,21 @@
+{
+  "code": "8901764022913",
+  "status": "draft",
+  "ingredientsText": null,
+  "additiveCodes": null,
+  "nutrition": {
+    "basis": "100ml",
+    "values": {
+      "energy": 56,
+      "protein": 0,
+      "carbohydrate": 14,
+      "sugars": 13.7,
+      "addedSugars": 13.7,
+      "fat": 0,
+      "saturatedFat": null,
+      "transFat": null,
+      "sodium": 22.3
+    }
+  },
+  "notes": "Ingredients photo shows only the bottle front; the ingredient list is not visible, so ingredientsText and additiveCodes are null. Nutrition from the PER 100ml column (serving 200 ml); values agree with the %RDA column. Saturated and trans fat not printed."
+}

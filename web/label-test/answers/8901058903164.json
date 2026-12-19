@@ -1,0 +1,21 @@
+{
+  "code": "8901058903164",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Sugar, Milk solids (16.2%), Fractionated vegetable fat, Hydrogenated vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent (500(ii)), Artificial (Vanilla) flavouring substance, Iodised salt, Flour treatment agent (516) and Nature-identical flavouring substance.",
+  "additiveCodes": ["E500", "E516"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 438,
+      "protein": 6.4,
+      "carbohydrate": 47.4,
+      "sugars": 35.1,
+      "addedSugars": 28.9,
+      "fat": 24.8,
+      "saturatedFat": 24.5,
+      "transFat": 0.04,
+      "sodium": 97.4
+    }
+  },
+  "notes": "Saturated fat (24.5 g) and trans fat (0.04 g) are printed as 'not more than'. Nutrition from the Per 100g column (serve about 9.7 g). The 'Allergen Note' and 'May contains Nut' lines are not part of the ingredient list and are left out. Emulsifier (Soya lecithin) has no number, so it is not an additive code."
+}

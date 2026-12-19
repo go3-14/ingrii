@@ -1,0 +1,21 @@
+{
+  "code": "8901491361026",
+  "status": "draft",
+  "ingredientsText": null,
+  "additiveCodes": null,
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 556,
+      "protein": 6.4,
+      "carbohydrate": 56.8,
+      "sugars": 1.7,
+      "addedSugars": 0.8,
+      "fat": 33.7,
+      "saturatedFat": 15.2,
+      "transFat": 0.1,
+      "sodium": 694
+    }
+  },
+  "notes": "No ingredient list in the photos: the 'ingredients' photo shows only the nutrition panel (cut off at the bottom) and the 'nutrition' photo is the front of the pack (Kurkure Masala Munch, Per Serve 30 g: 167 kcal). So ingredientsText and additiveCodes are null. Sodium is cut off at the bottom edge (starts 694, the rest hidden), so null. The Total Fat label is partly hidden by a crease; 33.7 g is read from its row position above Saturated Fat 15.2 g. Trans fat 0.1 g is at the bottom edge. Per 100 g column used."
+}
