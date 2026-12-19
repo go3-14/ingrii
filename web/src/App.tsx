@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './state/app';
 import { CheckPage } from './pages/CheckPage';
+import { ComparePage } from './pages/ComparePage';
 import { DetailPage } from './pages/DetailPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { LearnPage } from './pages/LearnPage';
@@ -28,6 +29,8 @@ export default function App() {
             <Route path="learn" element={<LearnPage />} />
             <Route path="learn/sample" element={<SamplePackPage />} />
             <Route path="learn/:id" element={<LessonPage />} />
+            <Route path="compare" element={<ComparePage />} />
+            <Route path="compare/:id" element={<ComparePage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="*" element={<div className="center">Page not found</div>} />
