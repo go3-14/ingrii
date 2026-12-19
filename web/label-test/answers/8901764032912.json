@@ -1,0 +1,21 @@
+{
+  "code": "8901764032912",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: CARBONATED WATER, SUGAR, ACIDITY REGULATORS (330, 331(iii)), PRESERVATIVE (211), SWEETENER (960), FLAVOURS (NATURAL FLAVOURING SUBSTANCES).",
+  "additiveCodes": ["E330", "E331", "E211", "E960"],
+  "nutrition": {
+    "basis": "100ml",
+    "values": {
+      "energy": 40,
+      "protein": 0,
+      "carbohydrate": 10,
+      "sugars": 9.8,
+      "addedSugars": 9.8,
+      "fat": 0,
+      "saturatedFat": null,
+      "transFat": null,
+      "sodium": 14
+    }
+  },
+  "notes": "Nutrition from the PER 100ml column (serving 200 ml); values agree with the %RDA column. Saturated and trans fat not printed."
+}

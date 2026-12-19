@@ -49,6 +49,45 @@ export async function createDeviceReader({ enhancePixels, parseNutrition }) {
   };
 }
 
+/** PaddleOCR's smallest model (about 6 MB, downloaded once). It also runs in browsers, so photos can stay on the phone. */
+export async function createPaddleReader({ parseNutrition }) {
+  const { PaddleOcrService, V6_TINY_MODEL } = await import('ppu-paddle-ocr');
+  const service = new PaddleOcrService({ model: V6_TINY_MODEL });
+  await service.initialize();
+  const readTurned = async (file, degrees) => {
+    const upright = await sharp(file).autoOrient().toBuffer();
+    const b = await sharp(upright)
+      .rotate(degrees)
+      .resize(1800, 1800, { fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    return (await service.recognize(b.buffer.slice(b.byteOffset, b.byteOffset + b.length))).text;
+  };
+  // People photograph packs sideways. Only when the first try finds too little, turn the photo and keep the best.
+  const read = async (file, quality, enough) => {
+    let best = { text: '', q: -1 };
+    for (const degrees of [0, 90, 270, 180]) {
+      const text = await readTurned(file, degrees);
+      const q = quality(text);
+      if (q > best.q) best = { text, q };
+      if (best.q >= enough) break;
+    }
+    return best.text;
+  };
+  const valuesFound = (text) => Object.values(parseNutrition(text).values).filter((v) => v !== null).length;
+  const FOOD_WORDS = /ingredient|sugar|salt|flour|oil|milk|water|flavour|acidity|emulsifier|colour/gi;
+  const foodWords = (text) => new Set((text.match(FOOD_WORDS) ?? []).map((w) => w.toLowerCase())).size;
+  return {
+    parallel: 1,
+    async read(ingredients, nutrition) {
+      const ingredientsText = await read(ingredients, foodWords, 3);
+      const nutritionText = await read(nutrition, valuesFound, 3);
+      return { ingredientsText, nutritionText, nutrition: parseNutrition(nutritionText) };
+    },
+    close: () => service.destroy(),
+  };
+}
+
 // US dollars per million tokens: [input, output]. Check against the current price list before quoting costs.
 const PRICES = { 'claude-haiku-5-5': [0.1, 0.5], 'claude-opus-5-5': [4, 20] };
 

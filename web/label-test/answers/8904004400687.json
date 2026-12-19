@@ -1,0 +1,21 @@
+{
+  "code": "8904004400687",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Potato, Edible Vegetable Oil (Palmolein, Cotton Seed, Corn, Sunflower), Bengal Gram Flour (Besan), Potato Flakes, Potato Starch, Tapioca Starch, Tepary Beans (Moth Dal) Flour, Iodised Salt, Red Chilli Powder, Black Salt, Acidity Regulator (INS 330), Black Pepper, Clove, Dried Ginger Powder, Dried Garlic Powder, Cumin Powder, Bay Leaf, Nutmeg, Cinnamon, Turmeric, Mint Leaves, Natural Flavours & Natural Flavouring Substances & Nature Identical Flavouring Substances.",
+  "additiveCodes": ["E330"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 564,
+      "protein": 8.97,
+      "carbohydrate": 47.71,
+      "sugars": 0,
+      "addedSugars": 0,
+      "fat": 37.48,
+      "saturatedFat": 16.42,
+      "transFat": 0.1,
+      "sodium": 984
+    }
+  },
+  "notes": "Photo edge cuts letters: 'Potato' first letter, 'Cotto(n)' and 'Flou(r)' read as full words. Nutrition values are matched to labels by order because the table is skewed; protein x4 + carbohydrate x4 + fat x9 = 564 kcal, which confirms the mapping. Total sugars and added sugars are both 0 in the photo. Trans fat printed '<0.1', recorded as 0.1. Fibre 4.04 g is not in the schema. Per 100 g column used; serving 20 g."
+}

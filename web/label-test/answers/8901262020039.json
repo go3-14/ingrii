@@ -1,0 +1,21 @@
+{
+  "code": "8901262020039",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Cheese, emulsifying salts (452, 339, 331), Iodized salt, class II preservatives (200, 234).",
+  "additiveCodes": ["E452", "E339", "E331", "E200", "E234"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 311,
+      "protein": 20,
+      "carbohydrate": 1.5,
+      "sugars": 1.5,
+      "addedSugars": 0,
+      "fat": 25,
+      "saturatedFat": 16,
+      "transFat": 0,
+      "sodium": 1220
+    }
+  },
+  "notes": "Nutrition is the Amount per 100 g column (serving 25 g not used). Cholesterol 67 mg not in the schema. The ingredient photo is low resolution; the 'Iodized' spelling is as read."
+}

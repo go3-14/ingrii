@@ -1,0 +1,21 @@
+{
+  "code": "8902080000227",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: CARBONATED WATER, SUGAR, ACIDITY REGULATORS (330, 331), SEQUESTERANTS (452(i), 385), TAURINE, CAFFEINE (0.03%*), PRESERVATIVES (211, 202), SWEETENERS (955, 950), INOSITOL, VITAMINS PREMIX. CONTAINS PERMITTED SYNTHETIC FOOD COLOUR (129) AND ADDED FLAVOUR (NATURAL AND NATURE IDENTICAL FLAVOURING SUBSTANCES).",
+  "additiveCodes": ["E330", "E331", "E452", "E385", "E211", "E202", "E955", "E950", "E129"],
+  "nutrition": {
+    "basis": "100ml",
+    "values": {
+      "energy": 28,
+      "protein": 0,
+      "carbohydrate": 7,
+      "sugars": 7,
+      "addedSugars": null,
+      "fat": 0,
+      "saturatedFat": 0,
+      "transFat": 0,
+      "sodium": 53
+    }
+  },
+  "notes": "Nutrition from the 'PER 100ml (APPROX.)' line, which is the only per-100 panel. Added sugars not printed. The ingredient print is small; the additive numbers were checked on enlarged crops. The asterisk in 'CAFFEINE (0.03%*)' is kept as printed; its footnote is not visible in the photo."
+}

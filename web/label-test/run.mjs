@@ -1,15 +1,17 @@
+// Add --rescore to score the saved readings again without reading any photos.
 // Reads every test pack with one reader, scores it against label-test/answers/, and saves the result.
-// Usage: node label-test/run.mjs device
+// Usage: node label-test/run.mjs device         (tesseract.js, what the app uses today)
+//        node label-test/run.mjs paddle
 //        node label-test/run.mjs claude-haiku-5-5     (sends the photos to the Claude API and costs money)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { createAiReader, createDeviceReader } from './readers.mjs';
+import { createAiReader, createDeviceReader, createPaddleReader } from './readers.mjs';
 
 const here = import.meta.dirname;
 const readerName = process.argv[2];
 if (!readerName) {
-  console.error('usage: node label-test/run.mjs <device | claude model id>');
+  console.error('usage: node label-test/run.mjs <device | paddle | claude model id>');
   process.exit(1);
 }
 
@@ -40,10 +42,17 @@ const codesIn = (text) => {
   ];
 };
 
-const reader =
-  readerName === 'device'
+const rescore = process.argv.includes('--rescore');
+const resultFile = path.join(here, 'results', `${readerName}.json`);
+const saved = rescore ? JSON.parse(fs.readFileSync(resultFile, 'utf8')).rows : [];
+
+const reader = rescore
+  ? { parallel: 1 }
+  : readerName === 'device'
     ? await createDeviceReader({ enhancePixels, parseNutrition })
-    : createAiReader(readerName, types.NUTRIENTS);
+    : readerName === 'paddle'
+      ? await createPaddleReader({ parseNutrition })
+      : createAiReader(readerName, types.NUTRIENTS);
 
 const rows = [];
 const failures = [];
@@ -54,6 +63,18 @@ async function readPack(pack) {
   const photo = (kind) => path.join(here, 'photos', `${pack.code}-${kind}.jpg`);
   const started = performance.now();
   try {
+    if (rescore) {
+      const old = saved.find((r) => r.code === pack.code);
+      if (!old) throw new Error('no saved reading');
+      const { nutritionText } = old.reading;
+      const reading = {
+        ...old.reading,
+        additiveCodes: codesIn(old.reading.ingredientsText),
+        nutrition: nutritionText === undefined ? old.reading.nutrition : parseNutrition(nutritionText),
+      };
+      rows.push({ ...old, answerStatus: answer.status, score: scoring.scoreReading(answer, reading), reading });
+      return;
+    }
     const { costUsd = 0, ...read } = await reader.read(photo('ingredients'), photo('nutrition'));
     const reading = { ...read, additiveCodes: codesIn(read.ingredientsText) };
     const seconds = (performance.now() - started) / 1000;
@@ -96,10 +117,7 @@ const summary = {
   total,
 };
 fs.mkdirSync(path.join(here, 'results'), { recursive: true });
-fs.writeFileSync(
-  path.join(here, 'results', `${readerName}.json`),
-  JSON.stringify({ summary, failures, rows }, null, 1) + '\n',
-);
+fs.writeFileSync(resultFile, JSON.stringify({ summary, failures, rows }, null, 1) + '\n');
 
 const pct = (t) => `${(scoring.accuracy(t) * 100).toFixed(0)}%`.padStart(4);
 for (const r of rows) {

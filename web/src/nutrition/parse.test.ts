@@ -56,6 +56,36 @@ describe('parseNutrition', () => {
   it('converts sodium printed in grams', () => {
     expect(parseNutrition('Sodium 0.5 g').values.sodium).toBe(500);
   });
+  it('reads a label written as a sentence', () => {
+    const r = parseNutrition(
+      'Nutrients (per 100 g): Energy-377 kcal, Protein-11 g, Total Sugars-46 g of which Added Sugars-13.5 g,\nTotalFat-2g, Saturated Fat-<1.4g, Sodium-400 mg',
+    );
+    expect(r.values).toMatchObject({
+      energy: 377,
+      protein: 11,
+      sugars: 46,
+      addedSugars: 13.5,
+      fat: 2,
+      saturatedFat: 1.4,
+      sodium: 400,
+    });
+  });
+  it('blanks a number whose unit was probably read as a digit', () => {
+    const r = parseNutrition('Per 100g\nProtein 6.4g\nTotal Fat 32.4g\nAdded Sugars 0.29');
+    expect(r.values.fat).toBe(32.4);
+    expect(r.values.addedSugars).toBeNull();
+  });
+  it('copes with a unit read as a digit in the label', () => {
+    const r = parseNutrition('Per 100 g\nAdded Sugars (9) 32.3 10.7\nTotal Fat (0) 17');
+    expect(r.values).toMatchObject({ addedSugars: 32.3, fat: 17 });
+  });
+  it('rejects numbers no label would print', () => {
+    expect(parseNutrition('Per 100 ml\nProtein 09').values.protein).toBeNull();
+  });
+  it('blanks impossible values', () => {
+    const r = parseNutrition('Per 100 g\nCarbohydrate (g) 10.9\nTotal Sugars (g) 98\nProtein (g) 640\nSodium (mg) 14');
+    expect(r.values).toMatchObject({ carbohydrate: null, sugars: null, protein: null, sodium: 14 });
+  });
   it('says nothing when the text is not a table', () => {
     const r = parseNutrition('Ingredients: sugar, palm oil, salt');
     expect(r.basis).toBeNull();

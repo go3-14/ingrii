@@ -1,0 +1,21 @@
+{
+  "code": "8901262010016",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Butter, common salt.",
+  "additiveCodes": [],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 724,
+      "protein": 1,
+      "carbohydrate": 0,
+      "sugars": 0,
+      "addedSugars": 0,
+      "fat": 80,
+      "saturatedFat": 48,
+      "transFat": 0,
+      "sodium": 955
+    }
+  },
+  "notes": "Conflict between photos: the ingredient photo reads 'Butter, common salt.' with 'CONTAINS PERMITTED NATURAL COLOUR [ANNATTO]', while the back panel reads 'Butter, iodized salt, natural colour (annatto)'. The ingredient photo was used. Annatto is named without an E number, so no additive code. Nutrition is the per 100 g column (serving 10 g not used). Cholesterol 220 mg not in the schema."
+}

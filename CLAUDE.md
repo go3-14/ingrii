@@ -20,7 +20,7 @@ npx vitest run src/matcher/matcher.test.ts            # one file
 npx vitest run src/matcher/matcher.test.ts -t 'E1000' # tests matching a name
 npm run typecheck
 npm run lint             # oxlint, not ESLint
-npm run format           # prettier --write; Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs device`. Passing a Claude model ID instead of `device` sends the photos to the Claude API and costs money.
+npm run format           # prettier --write; Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs device` or `paddle`. Passing a Claude model ID instead of `device` sends the photos to the Claude API and costs money.
 
 CI runs format:check
 ```

@@ -1,0 +1,21 @@
+{
+  "code": "8901719117183",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: REFINED WHEAT FLOUR (MAIDA), SUGAR, CHOCO CHIPS (17.3%) [SUGAR, EDIBLE VEGETABLE FAT (HYDROGENATED OILS), COCOA SOLIDS, DEXTROSE, EMULSIFIER (SOY LECITHIN) AND ARTIFICIAL FLAVOURING SUBSTANCES (VANILLA)], REFINED PALM OIL, CHOCOLATE (5.8%) [SUGAR, COCOA SOLIDS, COCOA BUTTER, DEXTROSE, EMULSIFIER (SOY LECITHIN) AND ARTIFICIAL FLAVOURING SUBSTANCES - VANILLA], INVERT SUGAR SYRUP, RAISING AGENTS [503(ii), 500(ii)], COCOA SOLIDS, IODISED SALT, ARTIFICIAL (VANILLA) FLAVOURING SUBSTANCES AND EMULSIFIER OF VEGETABLE ORIGIN [472e].",
+  "additiveCodes": ["E503", "E500", "E472e"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 474,
+      "protein": 6,
+      "carbohydrate": 74.2,
+      "sugars": 32.6,
+      "addedSugars": 32.3,
+      "fat": 17,
+      "saturatedFat": 11.2,
+      "transFat": 0,
+      "sodium": 120
+    }
+  },
+  "notes": "Glossy dark pack with low contrast; the ingredient text was read carefully and is the most likely place for a slip. Per 100 g column used; serving 16.5 g. Protein is printed as 6 with no decimal. Allergen line 'CONTAINS: WHEAT, SOY' and the trademark line are left out. Cholesterol 0 mg is not in the schema."
+}

@@ -1,0 +1,21 @@
+{
+  "code": "8901088068758",
+  "status": "draft",
+  "ingredientsText": "Ingredients: …aked Oats (73.6%), Maltodextrin, Iodised Salt, Dried Vegetables (Carrot (1.6%), Green Peas (1.1%), French Beans (0.7%)), Onion Powder, Sugar, Desiccated Coconut Powder, Spice & Condiments (?.38%) (Chilli, Turmeric, Ginger, Cardamom, Cinnamon, Curry Leaves, Garlic), Milk Solids, Tomato Powder (1.2%), Hydrolysed Vegetable Protein, Yeast Extract, Acidity Regulator (INS 330), Flavour Enhancers (INS 631, INS 627), Colour (INS 100), Nature-identical Flavouring Substances.",
+  "additiveCodes": ["E330", "E631", "E627", "E100"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 376,
+      "protein": 8.8,
+      "carbohydrate": 69.2,
+      "sugars": 5.1,
+      "addedSugars": 3.6,
+      "fat": 9.9,
+      "saturatedFat": 3.4,
+      "transFat": 0.1,
+      "sodium": 2283
+    }
+  },
+  "notes": "Ingredients photo is small and blurry. The first letters of the first ingredient are cut off at the label edge, so it is shown as '…aked Oats'. The '?' in 'Spice & Condiments (?.38%)' is a cut-off digit. Please check both against the pack. Sodium 2283 mg is printed as shown, and it is high. Cholesterol 0 mg and fibre 12.4 g have no field."
+}

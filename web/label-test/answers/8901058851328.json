@@ -1,0 +1,21 @@
+{
+  "code": "8901058851328",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Noodles: Refined Wheat flour (Maida), Palm oil, Salt, Wheat gluten, Acidity regulators (500(i), 501(i) & 170(i)), Thickeners (508 & 412) and Humectant (451(i)). Masala TASTEMAKER: Hydrolysed groundnut (peanut) protein, Mixed spices {(23.6%) (Dehydrated onion, Coriander powder, Red chilli powder (3%), Turmeric powder, Dried garlic (2.5%), Cumin powder, Aniseed powder, Fenugreek powder, Ginger powder, Black pepper powder (0.4%), Clove powder (0.1%), Green cardamom powder (0.1%) & Nutmeg powder)}, Noodle powder {Refined wheat flour (Maida), Palm oil, Salt, Wheat gluten, Acidity regulators (500(i), 501(i) & 170(i)), Thickeners (508 & 412) and Humectant (451(i))}, Sugar, Edible starch, Palm oil, Thickener (508), Caramel salt mix {Salt, Colour (150d) & Palm oil}, Acidity regulators (330 & 500(i)), Salt, Flavour enhancer (635) and Mineral (Ferric pyrophosphate).",
+  "additiveCodes": ["E500", "E501", "E170", "E508", "E412", "E451", "E330", "E150d", "E635"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 437,
+      "protein": 10.4,
+      "carbohydrate": 63.5,
+      "sugars": 3.4,
+      "addedSugars": null,
+      "fat": 15.7,
+      "saturatedFat": 6.8,
+      "transFat": 0.24,
+      "sodium": 1232.2
+    }
+  },
+  "notes": "Photo is angled and the print is small; the ingredient text was checked with enlarged crops. Nutrition uses the Per 100 g column, not the per serve column. The trailing tilde after 'pyrophosphate' is left out. Sugar (sucrose) 1.6 g is not used; total sugars 3.4 g is."
+}

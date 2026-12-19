@@ -1,0 +1,21 @@
+{
+  "code": "8901764042911",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: CARBONATED WATER, SUGAR, ACIDITY REGULATOR (338), CAFFEINE (8.1 mg/100 g), SWEETENER (960), COLOUR (150 d), FLAVOURS (NATURAL, NATURE-IDENTICAL & ARTIFICIAL (COLA) FLAVOURING SUBSTANCES).",
+  "additiveCodes": ["E338", "E960", "E150d"],
+  "nutrition": {
+    "basis": "100ml",
+    "values": {
+      "energy": 39,
+      "protein": 0,
+      "carbohydrate": 9.7,
+      "sugars": 9.5,
+      "addedSugars": 9.5,
+      "fat": 0,
+      "saturatedFat": null,
+      "transFat": null,
+      "sodium": 22
+    }
+  },
+  "notes": "Ingredient print is small and blurred; '8.1' for caffeine read from the photo. Sweetener (960) and colour (150 d) confirmed on enlarged crops. Caffeine is not an additive number so not listed. Nutrition from the PER 100ml column (serving 200 ml). Saturated and trans fat not printed."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ingrii-label-test",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "onnxruntime-node": "^1.22.0",
+    "ppu-paddle-ocr": "^6.12.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  }
+}

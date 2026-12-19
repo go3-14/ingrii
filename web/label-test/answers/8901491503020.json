@@ -1,0 +1,22 @@
+{
+  "code": "8901491503020",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Potato (83%), Edible Vegetable Oil~, *Seasoning (Spices and condiments, Maltodextrin, Iodised Salt, Sugar, Flavour (Natural and Nature Identical Flavouring Substances), Edible Vegetable Oil (Sunflower Oil, Palm Oil), Flavour Enhancers (627, 631)).",
+  "additiveCodes": ["E627", "E631"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 531,
+      "protein": 6.6,
+      "carbohydrate": 51.9,
+      "sugars": 1.6,
+      "addedSugars": 0.9,
+      "fat": 33,
+      "saturatedFat": null,
+      "transFat": 0.1,
+      "sodium": 677
+    }
+  },
+  "notes": "Saturated fat is printed twice: 14.9 g (marked with a diamond) OR 7.6 g (marked with a hash). The photo does not say which applies, so null. Nutrition uses the Per 100 g column. The tilde after 'Edible Vegetable Oil' is kept as printed.",
+  "unsure": ["saturatedFat"]
+}

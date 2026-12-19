@@ -1,0 +1,21 @@
+{
+  "code": "8904004405934",
+  "status": "draft",
+  "ingredientsText": "Ingredients: Sugar, Water, Milk Solids, Refined Palmolein Oil, Wheat Flour and Cardamom",
+  "additiveCodes": [],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 410,
+      "protein": 6.58,
+      "carbohydrate": 68.1,
+      "sugars": 52.01,
+      "addedSugars": null,
+      "fat": 12.36,
+      "saturatedFat": 5.9,
+      "transFat": 0,
+      "sodium": null
+    }
+  },
+  "notes": "Nutrition is per 100 g ('These are approximate values'). The panel lists 'Sugar' under carbohydrate and not 'added sugar', so addedSugars is null and 52.01 is used as sugars. Sodium is not on the panel, so it is null. Photo is blurry; the decimals are read as printed. Fibre 0.4 g and cholesterol 26.8 mg have no field. The French ingredient text and allergen lines are not copied."
+}

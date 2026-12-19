@@ -1,0 +1,22 @@
+{
+  "code": "8901063092822",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: REFINED WHEAT FLOUR (MAIDA), REFINED PALM OIL, SUGAR, INVERT SUGAR SYRUP, MILK PRODUCTS [MILK SOLIDS & BUTTER (0.5%)], RAISING AGENTS (INS ??? & 500(ii)), IODISED SALT, ARTIFICIAL FLAVOURING SUBSTANCES (BUTTER, MILK & VANILLA) & NATURAL FLAVOURING SUBSTANCES AND EMULSIFIERS [472e & 322(i)]",
+  "additiveCodes": ["E500", "E472e", "E322"],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 500,
+      "protein": 6.8,
+      "carbohydrate": 69.1,
+      "sugars": 20.4,
+      "addedSugars": 19.8,
+      "fat": 21.8,
+      "saturatedFat": 10.9,
+      "transFat": 0,
+      "sodium": 223
+    }
+  },
+  "notes": "Glare hides the first number on the RAISING AGENTS line, shown as ???. If it is 503(ii), add E503 to additiveCodes. The legend line 'Numbers in brackets as per International Numbering System' and the allergen line 'CONTAINS WHEAT, MILK AND SOY' are left out. Nutrition is 'Approx. values per 100 g'; serving approx 15 g. Cholesterol 2.7 mg is not in the schema.",
+  "unsure": ["E503"]
+}

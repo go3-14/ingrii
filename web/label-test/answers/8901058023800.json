@@ -1,0 +1,21 @@
+{
+  "code": "8901058023800",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: WHEAT Flour, Palm Oil, Salt, And Less Than 2% Sugar, Hydrolyzed PEANUT Protein, Onion Powder, Cornstarch, WHEAT Gluten, Spices, POTASSIUM Chloride, Coriander, Chili Powder, Turmeric, Garlic Powder, Cumin, Citric Acid, Sodium Tripolyphosphate, Potassium Carbonate, Sodium Carbonate, Caramel Color, Disodium Guanylate, Disodium Inosinate, Baking Soda, Guar Gum, Potassium Iodate.",
+  "additiveCodes": [],
+  "nutrition": {
+    "basis": "100g",
+    "values": {
+      "energy": 310,
+      "protein": 6,
+      "carbohydrate": 43,
+      "sugars": 4,
+      "addedSugars": null,
+      "fat": 13,
+      "saturatedFat": 7,
+      "transFat": 0,
+      "sodium": 970
+    }
+  },
+  "notes": "Nutrition is from the Nordic-language table (header 'per 100 g'); fibre 2 g not in the schema. Caramel Color, Disodium Guanylate and Disodium Inosinate are named only, no INS numbers printed, so no additive codes. Fat, saturated fat and trans fat rows are clear."
+}

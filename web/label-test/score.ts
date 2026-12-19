@@ -5,10 +5,13 @@ export interface Answer {
   code: string;
   /** "draft" until a person has compared it with the photo. */
   status: 'draft' | 'checked';
-  ingredientsText: string;
-  /** Additive codes printed on the pack, normalised: "E" + digits + optional letter. */
-  additiveCodes: string[];
+  /** `null` when the photo does not show a readable ingredient list: names are then not scored. */
+  ingredientsText: string | null;
+  /** Codes printed on the pack, as "E" + digits + optional letter. `null` when unreadable: codes are not scored. */
+  additiveCodes: string[] | null;
   nutrition: NutritionReading;
+  /** Nutrients or codes that are printed but cannot be settled from the photo. They are not scored. */
+  unsure?: string[];
   notes?: string;
 }
 
@@ -62,8 +65,10 @@ export function ingredientNames(text: string): string[] {
 }
 
 export function scoreReading(answer: Answer, reading: Reading): Score {
+  const unsure = new Set(answer.unsure);
   const nutrition = tally();
   for (const n of NUTRIENTS) {
+    if (unsure.has(n)) continue;
     const want = answer.nutrition.values[n];
     const got = reading.nutrition.values[n];
     if (want === null) {
@@ -74,12 +79,15 @@ export function scoreReading(answer: Answer, reading: Reading): Score {
   }
 
   const codes = tally();
-  const wantCodes = new Set(answer.additiveCodes);
-  const gotCodes = new Set(reading.additiveCodes);
-  for (const c of wantCodes) codes[gotCodes.has(c) ? 'right' : 'missed']++;
-  for (const c of gotCodes) if (!wantCodes.has(c)) codes.invented++;
+  if (answer.additiveCodes) {
+    const wantCodes = new Set(answer.additiveCodes);
+    const gotCodes = new Set(reading.additiveCodes);
+    for (const c of wantCodes) codes[gotCodes.has(c) ? 'right' : 'missed']++;
+    for (const c of gotCodes) if (!wantCodes.has(c) && !unsure.has(c)) codes.invented++;
+  }
 
   const names = tally();
+  if (answer.ingredientsText === null) return { nutrition, codes, names };
   const left = ingredientNames(reading.ingredientsText);
   for (const want of ingredientNames(answer.ingredientsText)) {
     const i = left.findIndex((got) => similar(want, got));

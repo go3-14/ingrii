@@ -1,0 +1,21 @@
+{
+  "code": "8906059636936",
+  "status": "draft",
+  "ingredientsText": "INGREDIENTS: Pasteurized Double Toned Milk (86%), Sugar, Milk Solids (3%), Nature Identical Flavouring Substances (Mango), Stabilizer (INS 440), Permitted Lactic Acid Cultures, Colour (INS 102, INS 110).",
+  "additiveCodes": ["E440", "E102", "E110"],
+  "nutrition": {
+    "basis": "serving",
+    "values": {
+      "energy": 71,
+      "protein": 3,
+      "carbohydrate": 13,
+      "sugars": 13,
+      "addedSugars": 8,
+      "fat": 1,
+      "saturatedFat": 0.6,
+      "transFat": 0,
+      "sodium": 44
+    }
+  },
+  "notes": "No per 100 g column printed. Values are Amt per 75 g, the serving (serve size 75 g, 1 serving). The photo is cropped on the left edge, but all rows are readable. Cholesterol 3 mg and calcium 91 mg not in the schema."
+}
