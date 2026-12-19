@@ -22,9 +22,11 @@ Add `--rescore` to score saved readings again after changing the parser, matcher
 
 | Reader                         | Nutrition numbers right | Wrong | Left blank | Additive codes right | Ingredient names right | Seconds per pack |
 | ------------------------------ | ----------------------- | ----- | ---------- | -------------------- | ---------------------- | ---------------- |
-| tesseract.js (current app)     | 53 of 305 (17%)         | 33    | 219        | 57 of 119 (48%)      | 53%                    | 1.8              |
-| PaddleOCR v6 tiny (about 6 MB) | 156 of 305 (51%)        | 7     | 142        | 56 of 119 (47%)      | 43%                    | 1.1              |
+| tesseract.js (current app)     | 53 of 305 (17%)         | 33    | 219        | 67 of 119 (56%)      | 53%                    | 1.8              |
+| PaddleOCR v6 tiny (about 6 MB) | 156 of 305 (51%)        | 7     | 142        | 64 of 119 (54%)      | 43%                    | 1.1              |
 | Claude models                  | not run                 |       |            |                      |                        |                  |
+
+The code scores use the matcher as improved in Phase 2. With the Phase 1 matcher they were 57 and 56 of 119. The matcher was adjusted on these same packs. On the typed-out text it finds every printed code and no others (`matcher.test.ts`), so the codes still missing are misread photos.
 
 When PaddleOCR gives a nutrition number it is right 96% of the time (156 of 163). Neither on-device reader meets the target of about 95% of all numbers and codes. PaddleOCR read 13 of the 37 nutrition tables at 80% or better, and got nothing right on 11.
 

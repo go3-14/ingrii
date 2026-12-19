@@ -68,6 +68,47 @@ describe('lists', () => {
   });
 });
 
+describe('Indian label styles', () => {
+  it.each([
+    ['Leavening Agents (500(ii), 503(ii))', ['E500', 'E503']],
+    ['RAISING AGENTS [503(ii) & 500(ii)]', ['E503', 'E500']],
+    ['Emulsifier of vegetable origin [472e]', ['E472e']],
+    ['EMULSIFIERS [472e & 322(i)]', ['E472e', 'E322']],
+    ['Raising agents (INS ??? & 500(ii))', ['E500']],
+    ['colour (150 d)', ['E150d']],
+    ['Colours [INS 160 a (ii) & (iii)]', ['E160a']],
+    ['synthetic food colours (102,110)', ['E102', 'E110']],
+    ['Emulsifiers: 322, 471', ['E322', 'E471']],
+    ['Acidity regulator - 330', ['E330']],
+    ['Flavour enhancer 621, salt', ['E621']],
+    ['Leavening Agents (500(ii), 503i)', ['E500', 'E503']],
+  ])('reads "%s"', (text, want) => {
+    expect(codes(text)).toEqual(want);
+  });
+  it.each([
+    'Colour 100 g',
+    'Sweetener 1000 mg',
+    'Colour (beetroot, 100 g)',
+    'Preservative 211.5',
+    'flavour 471',
+    'Salt 330, sugar 471',
+    'Thickener, stabiliser, gelling agent',
+    'class II preservatives',
+    'Saturated fatty acids 296',
+    'Turmeric powder',
+    'Permitted lactic acid cultures',
+  ])('finds nothing in "%s"', (text) => {
+    expect(codes(text)).toEqual([]);
+  });
+  it('does not take the next word for a sub-code letter', () => {
+    expect(codes('E150 a caramel colour')).toEqual(['E150']);
+  });
+  it('reports an unknown bare code after a class word', () => {
+    expect(findAdditives('Antioxidant (307b)', index).unknownCodes).toEqual(['E307b']);
+    expect(findAdditives('Emulsifier 999', index).unknownCodes.length + codes('Emulsifier 999').length).toBe(1);
+  });
+});
+
 describe('OCR mistakes', () => {
   it('reads letter O as 0 and I/l as 1 inside a code', () => {
     expect(codes('colour E1O2')).toEqual(['E102']);
