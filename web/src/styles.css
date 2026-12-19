@@ -966,3 +966,77 @@ textarea {
     transition: width 0.2s;
   }
 }
+
+/* Compare */
+.cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cmp-warning {
+  background: var(--check-bg);
+  color: var(--check-fg);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.cmp-table {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cmp-grid {
+  display: grid;
+  grid-template-columns: minmax(96px, 1.1fr) 1fr 1fr;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.cmp-table .cmp-grid + .cmp-grid {
+  border-top: 1px solid var(--line);
+}
+.cmp-head {
+  padding: 0 14px;
+  font-size: 14px;
+}
+.cmp-head small {
+  display: block;
+  color: var(--muted);
+}
+.cmp-label {
+  font-weight: 600;
+}
+.cmp-label small {
+  display: block;
+  font-weight: 500;
+}
+.cmp-same {
+  color: var(--none-fg);
+}
+.cmp-diff {
+  color: var(--muted);
+}
+.cmp-missing {
+  color: var(--muted);
+  font-style: italic;
+}
+.cmp-line {
+  display: block;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.field select {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}

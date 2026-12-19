@@ -139,6 +139,11 @@ export function HistoryPage() {
               </div>
             );
           })}
+          {scans && scans.length > 1 && (
+            <Link className="btn ghost" to="/compare">
+              Compare two packs
+            </Link>
+          )}
           <p className="note">Saved on this phone only. Photos are never kept.</p>
           {scans && scans.length > 0 && (
             <button className="btn ghost" onClick={() => void clearAll()}>
