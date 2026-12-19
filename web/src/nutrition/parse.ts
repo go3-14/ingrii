@@ -1,4 +1,5 @@
-import { emptyValues, type Nutrient, type NutritionReading, type NutritionValues } from './types';
+import { findProblems, impossibleNutrients, maxPer100 } from './checks';
+import { emptyValues, type Nutrient, type NutritionReading } from './types';
 
 // Text readers often lose spaces ("TotalFat"), so they are optional. Order matters: the specific
 // names must be tried before "fat" and "sugars". `null` marks rows that are not collected.
@@ -22,30 +23,9 @@ const NUMBER = /(\d+(?:\.\d+)?)\s*(kcal|kj|mg|g|%)?(?![\d.])/gi;
 const PER_100 = /(?<![\d.])100\s*(g|ml)(?![a-z])/i;
 const PER_SERVING = /\bper\s*(?:serv(?:e|ing)|pack|portion)\b/i;
 
-/** The most a nutrient can be per 100 g or ml. Anything above is a misread. */
-const limit = (n: Nutrient) => (n === 'energy' ? 900 : n === 'sodium' ? 40_000 : 100);
-
 interface Found {
   value: number;
   unit: string | undefined;
-}
-
-/** Blanks values that cannot be true together, such as more sugar than carbohydrate. */
-function dropImpossible(v: NutritionValues): void {
-  const pairs: [Nutrient, Nutrient][] = [
-    ['addedSugars', 'sugars'],
-    ['sugars', 'carbohydrate'],
-    ['saturatedFat', 'fat'],
-    ['transFat', 'fat'],
-  ];
-  const bad = new Set<Nutrient>();
-  for (const [part, whole] of pairs) {
-    const p = v[part];
-    const w = v[whole];
-    // We cannot tell which of the two was misread. Half a gram of slack covers rounding on the pack.
-    if (p !== null && w !== null && p > w + 0.5) bad.add(part).add(whole);
-  }
-  for (const n of bad) v[n] = null;
 }
 
 /**
@@ -88,10 +68,10 @@ export function parseNutrition(text: string): NutritionReading {
     if (unitsAfterNumbers && !pick.unit && !labelUnit) continue;
     const unit = pick.unit ?? labelUnit;
     const value = nutrient === 'sodium' && unit === 'g' ? pick.value * 1000 : pick.value;
-    if (value <= limit(nutrient)) values[nutrient] = value;
+    if (value <= maxPer100(nutrient)) values[nutrient] = value;
   }
-  dropImpossible(values);
-
   const basis = per100 ? (per100[1].toLowerCase() === 'ml' ? '100ml' : '100g') : perServing ? 'serving' : null;
+  // We cannot tell which value was misread, so every one involved is left for the person to fill in.
+  for (const n of impossibleNutrients(findProblems({ basis, values }))) values[n] = null;
   return { basis, values };
 }

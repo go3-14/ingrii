@@ -42,6 +42,18 @@ const NAME_STOPLIST = new Set([
   'gamma',
   'salts',
   'water',
+  'sodium salt',
+  // Left over from brackets in record names: these are words for a job or a grade, not an additive.
+  'thickener',
+  'stabiliser',
+  'gelling agent',
+  'class ii',
+  'class iii',
+  // On a label this is nearly always the spice. The colour is found by its code or as "curcumin".
+  'turmeric',
+  // "Saturated fatty acids" is a row in many nutrition tables.
+  'fatty acid',
+  'fatty acids',
 ]);
 
 const normaliseAlias = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();

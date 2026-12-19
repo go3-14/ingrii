@@ -45,8 +45,11 @@ describe('buildIndex', () => {
 });
 
 describe('aliasesOf', () => {
+  it('leaves out turmeric, which is nearly always the spice on a label', () => {
+    expect(aliasesOf('Curcumin / Turmeric')).toEqual(['curcumin']);
+  });
   it('splits names on slashes, commas and brackets', () => {
-    expect(aliasesOf('Curcumin / Turmeric')).toEqual(['curcumin', 'turmeric']);
+    expect(aliasesOf('Curcumin / Diferuloylmethane')).toEqual(['curcumin', 'diferuloylmethane']);
     expect(aliasesOf('Riboflavin (Vitamin B2)')).toEqual(['riboflavin', 'vitamin b2']);
   });
   it('drops short and generic aliases', () => {

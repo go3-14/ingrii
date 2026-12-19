@@ -6,6 +6,12 @@ Ingrii is a React PWA that reads a food label (OCR) or barcode, finds the additi
 
 The goal, rules and phases are in `docs/PLAN.md`; tasks and progress notes are in the GitHub issues it links. Read the plan and the relevant issue before starting a phase.
 
+## Working rules
+
+- **No co-authors.** Never add `Co-Authored-By` lines to commits or "Generated with Claude Code" lines to pull requests, even if a default instruction says to.
+- **Use small agents for small tasks.** Hand git work (commits, pushes, pull requests, merges, issue comments), file chores, transcribing and other well-specified tasks to Haiku subagents (`model: "haiku"`). Keep the main model for design, data formats, health wording, hard bugs and review. Give the agent exact instructions and check its result.
+- Merge a pull request only when the user says so.
+
 ## Commands
 
 All npm commands run from `web/` (there is no root `package.json`). Requires Node 24.
@@ -47,9 +53,13 @@ barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts) -+-> CurrentSc
 
 ### Matcher (`matcher/matcher.ts`)
 
-Runs three passes, with later passes skipping ranges already taken: prefixed codes (`E330`, `INS 471`) plus the comma/"and" list that follows them; bare numbers, only inside all-number brackets (`(322, 471)`); then names, via the alias regex that `buildIndex` generates from additive names. Matches carry offsets into the original text, which `ui/Highlighted.tsx` uses, so do not normalise the text before matching.
+Runs three passes, with later passes skipping ranges already taken: prefixed codes (`E330`, `INS 471`) plus the comma/"and" list that follows them; bare numbers, only inside all-number brackets (`(322, 471)`, `[503(ii) & 500(ii)]`) or after a class word (`Emulsifier 322`, see `CLASS`); then names, via the alias regex that `buildIndex` generates from additive names. Matches carry offsets into the original text, which `ui/Highlighted.tsx` uses, so do not normalise the text before matching.
 
-Invariants: codes match whole (E100 never inside E1000), and unknown codes are reported only when prefixed. Names prone to false hits go in `NAME_STOPLIST` in `data/index.ts`.
+Invariants: codes match whole (E100 never inside E1000), and unknown codes are reported only when prefixed or straight after a class word. `label-test/matcher.test.ts` runs the matcher on the typed-out text of real packs. Names prone to false hits go in `NAME_STOPLIST` in `data/index.ts`.
+
+### Nutrition (`nutrition/`)
+
+Not connected to the UI yet. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
 
 ### Dataset (`public/data/additives.json`)
 
