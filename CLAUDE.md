@@ -68,6 +68,14 @@ Not connected to the UI yet. `parse.ts` turns label text into a `NutritionReadin
 - Codes are normalised as `E` + digits + optional lower-case letter (`E150a`).
 - `dataset.test.ts` enforces these rules, including the exact record count.
 
+### India-first additive data (`public/data/additives-india.json`)
+
+Not connected to the UI yet; it will replace the dataset above. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). It has no health claims and no halal field until there are sources.
+
+- Do not edit the JSON. Change `scripts/india-additives-notes.json` (hand-copied wording and names) or the pack answers, then run `python3 -I scripts/build-india-additives.py <Appendix A pdf>`. It needs `pdftotext` and the exact PDF version named in the notes file.
+- FSSAI's site often returns 502 to `curl`; the web-fetch tool has worked for files under 10 MB.
+- "Listed by FSSAI" is not a health verdict, and the tables carry limits and conditions that we do not store. Absence from the data does not mean an additive is banned.
+
 ## Constraints
 
 - **Privacy:** photos and label text never leave the device, and photos are never stored. The OCR worker, wasm and language file are self-hosted rather than loaded from tesseract.js's default CDN. The only third-party runtime request is the Open Food Facts lookup, which sends just the barcode.
