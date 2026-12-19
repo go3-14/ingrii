@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { createBarcodeReader } from '../barcode/scan';
 import { lookupBarcode } from '../barcode/lookup';
 import { useCamera } from '../camera/useCamera';
-import { fileToCanvas, guideInVideo, toCanvas, type Rect } from '../ocr/image';
+import { parseNutrition } from '../nutrition/parse';
+import { NUTRIENTS } from '../nutrition/types';
+import { fileToCanvas, guideInVideo, toCanvas, toPreview, type Rect } from '../ocr/image';
 import { recognise, warmUpOcr } from '../ocr/recognise';
-import { useApp } from '../state/context';
-import { BoltIcon, ImageIcon, KeyboardIcon } from '../ui/icons';
+import { blankScan, useApp } from '../state/context';
+import { BoltIcon, ImageIcon, SearchIcon } from '../ui/icons';
 
-type Mode = 'label' | 'barcode';
+type Mode = 'label' | 'nutrition' | 'barcode';
+/** Sent by the check screen when it wants one more photo for the reading it already has. */
+export interface ScanState {
+  add?: 'label' | 'nutrition';
+}
 interface Busy {
   text: string;
   progress?: number;
@@ -17,6 +23,7 @@ interface Busy {
 // Must match the .guide CSS (percentages of the preview box).
 const GUIDE: Record<Mode, Rect> = {
   label: { x: 0.06, y: 0.22, w: 0.88, h: 0.38 },
+  nutrition: { x: 0.06, y: 0.22, w: 0.88, h: 0.38 },
   barcode: { x: 0.06, y: 0.3, w: 0.88, h: 0.22 },
 };
 
@@ -26,11 +33,18 @@ const CAMERA_MESSAGE = {
   unavailable: 'No camera available here (browsers only allow it on https or localhost). Pick a photo instead.',
 } as const;
 
+const HINT: Record<Mode, string> = {
+  label: 'Fill the frame with the ingredient list',
+  nutrition: 'Fill the frame with the nutrition table',
+  barcode: 'Point at the barcode',
+};
+
 export function ScanPage() {
   const navigate = useNavigate();
-  const { setScan } = useApp();
+  const add = (useLocation().state as ScanState | null)?.add;
+  const { draft, setDraft } = useApp();
   const cam = useCamera();
-  const [mode, setMode] = useState<Mode>('label');
+  const [mode, setMode] = useState<Mode>(add ?? 'label');
   const [busy, setBusy] = useState<Busy | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -56,10 +70,22 @@ export function ScanPage() {
         setMessage('No text found. Move closer, add light and hold steady.');
         return;
       }
-      setScan({ source: 'label', title: 'Label scan', text });
-      navigate('/results');
+      const base = add && draft ? draft : blankScan('label');
+      const found = parseNutrition(text);
+      const nutrition = NUTRIENTS.some((n) => found.values[n] !== null) ? found : null;
+      if (mode === 'nutrition' && !nutrition) {
+        setMessage('No nutrition values could be read. Move closer, or type them in.');
+        return;
+      }
+      setDraft({
+        ...base,
+        // A photo of the ingredients often has the table in it too.
+        ...(mode === 'nutrition' ? { nutrition } : { text, nutrition: base.nutrition ?? nutrition }),
+        photos: [...base.photos, toPreview(canvas)],
+      });
+      navigate('/check');
     } catch {
-      setMessage('Could not read the label on this device. Try again, or type the code instead.');
+      setMessage('Could not read the label on this device. Try again, or type it in.');
     } finally {
       setBusy(null);
     }
@@ -73,14 +99,18 @@ export function ScanPage() {
       if (!product) {
         rejectedCode.current = code;
         setMessage(`Barcode ${code} is not in Open Food Facts. Try the ingredient list instead.`);
-      } else if (!product.ingredientsText) {
+      } else if (!product.ingredientsText && !product.nutrition) {
         rejectedCode.current = code;
-        setMessage(
-          `${product.name ?? code} has no ingredient list on Open Food Facts. Try the ingredient list instead.`,
-        );
+        setMessage(`${product.name ?? code} has no label details on Open Food Facts. Try the ingredient list instead.`);
       } else {
-        setScan({ source: 'barcode', title: product.name ?? `Barcode ${code}`, text: product.ingredientsText });
-        navigate('/results');
+        setDraft({
+          ...blankScan('barcode'),
+          title: product.name ?? `Barcode ${code}`,
+          text: product.ingredientsText ?? '',
+          nutrition: product.nutrition,
+          pack: product.pack,
+        });
+        navigate('/check');
       }
     } catch {
       rejectedCode.current = code;
@@ -135,7 +165,7 @@ export function ScanPage() {
     const crop = guideInVideo(
       { w: video.videoWidth, h: video.videoHeight },
       { w: box.clientWidth, h: box.clientHeight },
-      GUIDE.label,
+      GUIDE[mode],
     );
     await readLabel(toCanvas(video, video.videoWidth, video.videoHeight, crop));
   }
@@ -145,7 +175,7 @@ export function ScanPage() {
     e.target.value = '';
     if (!file) return;
     try {
-      if (mode === 'label') {
+      if (mode !== 'barcode') {
         await readLabel(await fileToCanvas(file));
       } else {
         const code = await (await createBarcodeReader())(await fileToCanvas(file, false));
@@ -163,15 +193,13 @@ export function ScanPage() {
     setMode(next);
   }
 
+  function typeIn() {
+    if (!add) setDraft(null);
+    navigate('/check');
+  }
+
   const ready = cam.status === 'ready';
-  const hint = busy
-    ? busy.text
-    : (message ??
-      (cam.status === 'ready'
-        ? mode === 'label'
-          ? 'Fill the frame with the ingredient list'
-          : 'Point at the barcode'
-        : CAMERA_MESSAGE[cam.status]));
+  const hint = busy ? busy.text : (message ?? (cam.status === 'ready' ? HINT[mode] : CAMERA_MESSAGE[cam.status]));
 
   return (
     <div className="scan" ref={boxRef}>
@@ -202,6 +230,9 @@ export function ScanPage() {
         <button aria-pressed={mode === 'label'} onClick={() => switchMode('label')}>
           Ingredients
         </button>
+        <button aria-pressed={mode === 'nutrition'} onClick={() => switchMode('nutrition')}>
+          Nutrition
+        </button>
         <button aria-pressed={mode === 'barcode'} onClick={() => switchMode('barcode')}>
           Barcode
         </button>
@@ -214,18 +245,30 @@ export function ScanPage() {
         <i />
       </div>
 
-      <div className="hint" role="status" aria-live="polite">
-        <span className={message && !busy ? 'alert' : undefined}>{hint}</span>
-        {busy?.progress !== undefined && (
-          <div
-            className="bar"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(busy.progress * 100)}
-            aria-label="Progress"
-          >
-            <b style={{ width: `${Math.round(busy.progress * 100)}%` }} />
+      <div className="scan-foot">
+        <div className="hint" role="status" aria-live="polite">
+          <span className={message && !busy ? 'alert' : undefined}>{hint}</span>
+          {busy?.progress !== undefined && (
+            <div
+              className="bar"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(busy.progress * 100)}
+              aria-label="Progress"
+            >
+              <b style={{ width: `${Math.round(busy.progress * 100)}%` }} />
+            </div>
+          )}
+        </div>
+        {!busy && (
+          <div className="scan-links">
+            <button className="glass" onClick={typeIn}>
+              {add ? 'Back to the reading' : 'Type a label in'}
+            </button>
+            <button className="glass" onClick={() => navigate('/examples')}>
+              Try an example
+            </button>
           </div>
         )}
       </div>
@@ -238,12 +281,12 @@ export function ScanPage() {
         >
           <ImageIcon />
         </button>
-        {mode === 'label' ? (
+        {mode !== 'barcode' ? (
           <button
             className="shutter"
             onClick={() => void capture()}
             disabled={!ready || busy !== null}
-            aria-label="Read the label"
+            aria-label={mode === 'nutrition' ? 'Read the nutrition table' : 'Read the label'}
           />
         ) : (
           <span style={{ width: 80 }} />
@@ -251,9 +294,9 @@ export function ScanPage() {
         <button
           className="side glass"
           onClick={() => navigate('/history', { state: { focusSearch: true } })}
-          aria-label="Type a code instead"
+          aria-label="Look up a code"
         >
-          <KeyboardIcon />
+          <SearchIcon size={24} />
         </button>
       </div>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void onFile(e)} />

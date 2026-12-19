@@ -24,41 +24,48 @@ const checked = '2026-12-19';
 
 export const WORD_SOURCES = {
   fats: {
+    short: 'FSSAI',
     title: `${REGULATIONS}, Chapter 2.2, version 5 (1 August 2025)`,
     url: `${FSSAI}/Chapter%202_2_Fats_oils%20and%20fat%20emulsions.pdf`,
     checked,
   },
   cereals: {
+    short: 'FSSAI',
     title: `${REGULATIONS}, Chapter 2.4, version 4 (7 May 2025)`,
     url: `${FSSAI}/Chapter%202_4_Cereals_and_Cereal_products.pdf`,
     checked,
   },
   flavourings: {
+    short: 'FSSAI',
     title: `${REGULATIONS}, Chapter 3, version 4 (1 August 2025)`,
     url: `${FSSAI}/Chapter%203_Substances%20added%20to%20food(1).pdf`,
     checked,
   },
   labelling: {
+    short: 'FSSAI',
     title: 'FSSAI, Food Safety and Standards (Labelling and Display) Regulations, 2020, version IX (4 December 2026)',
     url: 'https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf',
     checked,
   },
   euSugars: {
+    short: 'EU law',
     title: 'Council Directive 2001/111/EC on sugars, as first published',
     url: 'https://eur-lex.europa.eu/eli/dir/2001/111/oj',
     checked,
   },
   euCocoa: {
+    short: 'EU law',
     title: 'Directive 2000/36/EC on cocoa and chocolate products, as first published',
     url: 'https://eur-lex.europa.eu/eli/dir/2000/36/oj',
     checked,
   },
   usFoodCode: {
+    short: 'US food code',
     title: 'US Code of Federal Regulations, title 21 (food and drugs)',
     url: 'https://www.ecfr.gov/current/title-21',
     checked,
   },
-} satisfies Record<string, DataSource>;
+} satisfies Record<string, DataSource & { short: string }>;
 
 export const WORDS: IngredientWord[] = [
   {

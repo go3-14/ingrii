@@ -58,12 +58,6 @@ export const ImageIcon = (p: P) => (
     <path d="m21 15-5-5L5 21" />
   </Svg>
 );
-export const KeyboardIcon = (p: P) => (
-  <Svg {...p}>
-    <rect x="2" y="6" width="20" height="12" rx="2" />
-    <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
-  </Svg>
-);
 export const BoltIcon = (p: P) => (
   <Svg {...p}>
     <path d="M13 2 4 14h7l-1 8 9-12h-7z" />

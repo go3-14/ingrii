@@ -143,7 +143,9 @@ export function ProfilePage() {
         </div>
         <div className="kv">
           <span>Additive data</span>
-          <span>{index ? `${index.version} · ${index.all.length} entries` : 'Loading…'}</span>
+          <span>
+            {index?.india ? `${index.india.additives.length} from FSSAI · ${index.india.dataVersion}` : 'Loading…'}
+          </span>
         </div>
       </div>
       <p className="note">Your profile stays on this phone. No account needed.</p>

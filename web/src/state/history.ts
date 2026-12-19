@@ -1,12 +1,18 @@
 import { openDB, type DBSchema } from 'idb';
+import type { PackDetails } from '../nutrition/facts';
+import type { NutritionReading } from '../nutrition/types';
+import type { ScanSource } from './context';
 
-/** A saved scan. Only text is kept: photos are never stored. */
+/** A saved scan. Only what the label says is kept: photos are never stored. */
 export interface SavedScan {
   id: string;
   createdAt: number;
-  source: 'label' | 'barcode';
+  source: ScanSource;
   title: string;
   text: string;
+  /** Missing on scans saved before the app read nutrition tables. */
+  nutrition?: NutritionReading | null;
+  pack?: PackDetails;
 }
 
 interface Schema extends DBSchema {
