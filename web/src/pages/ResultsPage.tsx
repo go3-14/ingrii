@@ -6,6 +6,7 @@ import { WORD_SOURCES, findWords } from '../data/words';
 import { findAdditives } from '../matcher/matcher';
 import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
+import { pairFor } from '../compare/pairs';
 import { saveScan } from '../state/history';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
@@ -31,6 +32,7 @@ export function ResultsPage() {
   );
   const allergens = useMemo(() => (scan ? findAllergens(scan.text, profile.allergens) : []), [scan, profile.allergens]);
 
+  const pair = useMemo(() => (scan ? pairFor(scan.title) : undefined), [scan]);
   const nutrition = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
   const words = useMemo(
     () => (scan ? [...new Map(findWords(scan.text).map((m) => [m.word.id, m.word])).values()] : []),
@@ -167,6 +169,11 @@ export function ResultsPage() {
           </div>
 
           <ClaimCheck scan={scan} />
+          {pair && (
+            <Link className="btn ghost" to={`/compare/${pair.id}`}>
+              See how this pack differs in {pair.india.country === 'India' ? pair.abroad.country : pair.india.country}
+            </Link>
+          )}
           {result.unknownCodes.length > 0 && (
             <p className="note">
               Not in our data yet: {result.unknownCodes.join(', ')}. Check the spelling or search for it.
