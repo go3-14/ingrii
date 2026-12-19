@@ -37,17 +37,17 @@ CI runs format:check, lint, typecheck, test and build on every PR. Changes go on
 
 ## Architecture
 
-Both inputs reduce to plain text, and everything after that is derived from the text:
+Every input becomes a draft that the person checks, and everything on the results page is derived from what they confirm:
 
 ```
-camera/photo -> ocr/image.ts (crop, enhance) -> ocr/recognise.ts --+
-barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts) -+-> CurrentScan { text } in app context
-                                                                         -> findAdditives(text, index)
-                                                                         -> flagAdditive / findAllergens (profile)
+camera/photo -> ocr/image.ts (crop, enhance) -> ocr/recognise.ts -> text, parseNutrition --+
+barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutrition, sizes) -+-> draft -> CheckPage -> scan
+"Type a label in" -------------------------------------------------------------------------+                          |
+                       findAdditives + flagAdditive / findAllergens, findWords, summarise (nutrition) <- ResultsPage <-+
 ```
 
-- `ScanPage` calls `setScan(...)` and navigates to `/results`. `ResultsPage` derives matches and flags from `scan.text` with `useMemo`; results are never stored. History (IndexedDB, max 100) saves only the text, so reopened scans reflect the current dataset, matcher and profile.
-- `state/app.tsx` is the single provider: it loads the dataset, builds the index, and holds the profile and current scan. Use `useApp()` from `state/context.ts`.
+- `ScanPage` sets `draft` and goes to `/check`. `CheckPage` turns the draft into `scan` and goes to `/results`; it can send the person back to `/` with `state: { add }` for one more photo. `SamplesPage` (`/examples`) sets made-up scans directly. `ResultsPage` derives everything from `scan` with `useMemo`; results are never stored. `CurrentScan.photos` is in memory only: never save it. History (IndexedDB, max 100) saves the text, nutrition values and sizes, so reopened scans reflect the current dataset, matcher and profile.
+- `state/app.tsx` is the single provider: it loads both datasets, builds the index, and holds the profile, draft and current scan. Use `useApp()` from `state/context.ts`.
 - `matcher/`, `data/` and `analysis/` are pure TypeScript with no React or DOM use in their logic. Keep them that way; they hold most of the tests.
 - Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. `DetailPage` is mounted both nested under `/results/:code` (split view) and standalone at `/additive/:code`.
 
@@ -59,7 +59,7 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Nutrition (`nutrition/`)
 
-Not connected to the UI yet. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
+`summary.ts` turns the facts into the rows the results page shows, and `form.ts` handles the text boxes on the check page. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
 
 ### Dataset (`public/data/additives.json`)
 
@@ -70,7 +70,7 @@ Not connected to the UI yet. `parse.ts` turns label text into a `NutritionReadin
 
 ### India-first additive data (`public/data/additives-india.json`)
 
-Not connected to the UI yet; it will replace the dataset above. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). The `about` line (what it is, what it is made from) comes from FSSAI's Chapter 3, the EU specifications or FAO, with the source's exact words kept as `evidence` in the notes file. `madeFrom` is `null` when the source does not say: never fill it from general knowledge. It has no health claims and no halal field until there are sources.
+`buildIndex(dataset, india)` puts it on top of the dataset above: the older names still drive matching and search, and people see the sourced name and facts (`ui/SourcedFacts.tsx`). The UI never shows the older `info`, `type`, `risk` or `bannedIn`; `halal` is shown with an "unverified" note. Records that exist only here match by code, not by name. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). The `about` line (what it is, what it is made from) comes from FSSAI's Chapter 3, the EU specifications or FAO, with the source's exact words kept as `evidence` in the notes file. `madeFrom` is `null` when the source does not say: never fill it from general knowledge. It has no health claims and no halal field until there are sources.
 
 - Do not edit the JSON. Change `scripts/india-additives-notes.json` (hand-copied wording, names and `about` lines) or the pack answers, then run `python3 -I scripts/build-india-additives.py <Appendix A pdf>`. It needs `pdftotext` and the exact PDF version named in the notes file.
 - FSSAI's site often returns 502 to `curl`; the web-fetch tool has worked for files under 10 MB.
@@ -78,7 +78,7 @@ Not connected to the UI yet; it will replace the dataset above. The format is in
 
 ### Ingredient words (`src/data/words.ts`)
 
-Not connected to the UI yet. Plain explanations of words such as maida, palmolein and "nature identical", with `findWords(text)` to locate them by offset. Each has an official definition, with the source's exact words in `evidence`: FSSAI first, then EU or US law where FSSAI has no definition. Say what a thing is, never whether it is good or bad. Each `pattern` must have no capturing groups, because `findWords` tells words apart by group number.
+Plain explanations of words such as maida, palmolein and "nature identical", with `findWords(text)` to locate them by offset. Each has an official definition, with the source's exact words in `evidence`: FSSAI first, then EU or US law where FSSAI has no definition. Say what a thing is, never whether it is good or bad. Each `pattern` must have no capturing groups, because `findWords` tells words apart by group number.
 
 ## Constraints
 
@@ -90,7 +90,7 @@ Not connected to the UI yet. Plain explanations of words such as maida, palmolei
 ## Gotchas
 
 - Vitest only picks up `*.test.ts` (not `.tsx`) under `src/` and `label-test/` and runs in the `node` environment, so there are no component tests.
-- `GUIDE` in `ScanPage.tsx` must match the `.guide` percentages in `styles.css`; it decides which part of the video is sent to OCR.
+- A label photo and a nutrition photo use the same guide frame. `GUIDE` in `ScanPage.tsx` must match the `.guide` percentages in `styles.css`; it decides which part of the video is sent to OCR.
 - The OCR engine is excluded from the PWA precache and cached on first use (`vite.config.ts`). The worker is a module-level singleton that shuts down after 2 minutes idle.
 - `web/test-fixtures/` has a synthetic label and barcode for manual testing through the Scan screen's gallery button; its README lists the expected results.
 

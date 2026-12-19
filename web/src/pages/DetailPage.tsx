@@ -1,7 +1,9 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { flagAdditive } from '../analysis/flags';
+import { jobsOf } from '../data/index';
 import type { HalalStatus } from '../data/types';
 import { useApp } from '../state/context';
+import { SourcedFacts } from '../ui/SourcedFacts';
 import { AlertIcon, BackIcon } from '../ui/icons';
 
 const HALAL_LABEL: Record<HalalStatus, string> = {
@@ -34,10 +36,11 @@ export function DetailPage() {
 
   const flag = flagAdditive(a, profile);
   const digits = a.code.slice(1);
-  const paragraphs = (a.info ?? '').split(/\s*\n\s*/).filter(Boolean);
+  const { india } = a;
+  const data = index.india;
   const report =
     `${REPO}/issues/new?title=${encodeURIComponent(`Data error: ${a.code} ${a.name}`)}` +
-    `&body=${encodeURIComponent(`Additive: ${a.code} ${a.name}\nDataset version: ${index.version}\n\nWhat is wrong:\n`)}`;
+    `&body=${encodeURIComponent(`Additive: ${a.code} ${a.name}\nDataset version: ${data?.dataVersion ?? index.version}\n\nWhat is wrong:\n`)}`;
 
   return (
     <article>
@@ -49,7 +52,7 @@ export function DetailPage() {
         <h1>{a.name}</h1>
         <div style={{ fontSize: 14 }}>
           INS {digits}
-          {a.type ? ` · ${a.type}` : ''}
+          {jobsOf(a) ? ` · ${jobsOf(a)}` : ''}
         </div>
       </header>
 
@@ -64,26 +67,15 @@ export function DetailPage() {
           </div>
         )}
 
-        <section className="prose">
-          <h2 className="h2">What it is</h2>
-          {paragraphs.length ? paragraphs.map((p, i) => <p key={i}>{p}</p>) : <p>No description in the data yet.</p>}
-        </section>
-
-        <section>
-          <h2 className="h2" style={{ marginBottom: 8 }}>
-            Rules and notes
-          </h2>
-          <div className="card">
-            <div className="fact">
-              <b>Banned or restricted in</b>
-              <span>{a.bannedIn ?? 'Not recorded in our data yet'}</span>
-            </div>
-            <div className="fact">
-              <b>Risk note</b>
-              <span>{a.risk ?? 'Not recorded in our data yet'}</span>
-            </div>
-          </div>
-        </section>
+        {india && data ? (
+          <SourcedFacts additive={india} data={data} />
+        ) : (
+          <section className="prose">
+            <h2 className="h2">What it is</h2>
+            <p>We have not checked this additive against a source yet, so we only show its name.</p>
+            <p>It was not in the FSSAI list we read. That does not mean it is banned.</p>
+          </section>
+        )}
 
         <section>
           <h2 className="h2" style={{ marginBottom: 8 }}>
@@ -98,21 +90,6 @@ export function DetailPage() {
           <p className="note" style={{ marginTop: 8 }}>
             Halal rulings differ between certifying bodies. This value comes from unverified legacy data.
           </p>
-        </section>
-
-        <section>
-          <h2 className="h2" style={{ marginBottom: 8 }}>
-            Sources
-          </h2>
-          <p className="note">
-            No sources are recorded yet. This is provisional data ({index.version}); a source-cited dataset will replace
-            it.
-          </p>
-          {a.issues.includes('duplicate-code') && (
-            <p className="note" style={{ marginTop: 6 }}>
-              The data has more than one entry for {a.code}; this is the first one.
-            </p>
-          )}
         </section>
 
         <p className="note">

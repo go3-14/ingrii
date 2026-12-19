@@ -1,12 +1,27 @@
 import { createContext, useContext } from 'react';
 import type { Profile } from '../analysis/profile';
 import type { AdditiveIndex } from '../data/index';
+import type { PackDetails } from '../nutrition/facts';
+import type { NutritionReading } from '../nutrition/types';
 
-/** The scan currently shown on the results screen. */
+export type ScanSource = 'label' | 'barcode' | 'typed' | 'sample';
+export const SOURCE_LABEL: Record<ScanSource, string> = {
+  label: 'Label scan',
+  barcode: 'Barcode',
+  typed: 'Typed in',
+  sample: 'Example',
+};
+
+/** What a label says, as read or typed. Everything on the results screen is worked out from this. */
 export interface CurrentScan {
-  source: 'label' | 'barcode';
+  source: ScanSource;
   title: string;
   text: string;
+  /** `null` when there is no nutrition table. */
+  nutrition: NutritionReading | null;
+  pack: PackDetails;
+  /** Photos shown beside the reading. In memory only: never save these. */
+  photos: string[];
   /** Set once saved, or when opened from history. */
   savedId?: string;
 }
@@ -18,7 +33,19 @@ interface AppState {
   setProfile: (next: Profile | ((p: Profile) => Profile)) => void;
   scan: CurrentScan | null;
   setScan: (s: CurrentScan | null) => void;
+  /** The reading being checked, before it becomes the scan. */
+  draft: CurrentScan | null;
+  setDraft: (s: CurrentScan | null) => void;
 }
+
+export const blankScan = (source: ScanSource): CurrentScan => ({
+  source,
+  title: '',
+  text: '',
+  nutrition: null,
+  pack: {},
+  photos: [],
+});
 
 export const Ctx = createContext<AppState | null>(null);
 

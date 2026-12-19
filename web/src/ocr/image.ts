@@ -82,3 +82,13 @@ export async function fileToCanvas(file: Blob, enhance = true): Promise<HTMLCanv
     bitmap.close();
   }
 }
+
+/** A small copy to show beside the reading. Held in memory only, never saved. */
+export function toPreview(canvas: HTMLCanvasElement, maxSide = 1400): string {
+  const scale = Math.min(1, maxSide / Math.max(canvas.width, canvas.height));
+  const small = document.createElement('canvas');
+  small.width = Math.max(1, Math.round(canvas.width * scale));
+  small.height = Math.max(1, Math.round(canvas.height * scale));
+  small.getContext('2d')?.drawImage(canvas, 0, 0, small.width, small.height);
+  return small.toDataURL('image/jpeg', 0.8);
+}

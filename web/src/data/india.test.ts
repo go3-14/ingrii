@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Answer } from '../../label-test/score';
+import { buildIndex } from './index';
 import type { IndiaDataset } from './india';
+import { searchAdditives } from './search';
+import type { Dataset } from './types';
 
 const data = JSON.parse(
   readFileSync(new URL('../../public/data/additives-india.json', import.meta.url), 'utf8'),
@@ -80,5 +83,25 @@ describe('additives-india.json', () => {
       data.additives.map((a) => [a.name, a.jobs, a.about?.text]),
     ]);
     expect(own).not.toMatch(/\b(?:safe|unsafe|toxic|dangerous|harmful|halal|banned)\b/i);
+  });
+});
+
+describe('on top of the older data', () => {
+  const old = JSON.parse(readFileSync(new URL('../../public/data/additives.json', import.meta.url), 'utf8')) as Dataset;
+  const plain = buildIndex(old);
+  const index = buildIndex(old, data);
+  it('covers every India additive and shows its sourced name', () => {
+    for (const a of data.additives) expect(index.byCode.get(a.code), a.code).toMatchObject({ name: a.name, india: a });
+  });
+  it('does not change what is matched by name', () => {
+    expect(index.byAlias.size).toBe(plain.byAlias.size);
+    for (const [alias, a] of plain.byAlias) expect(index.byAlias.get(alias)?.code, alias).toBe(a.code);
+  });
+  it('still finds an additive by its older name', () => {
+    for (const a of plain.byCode.values())
+      expect(
+        searchAdditives(index, a.name, 600).map((h) => h.code),
+        a.name,
+      ).toContain(a.code);
   });
 });

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { flagAdditive } from '../analysis/flags';
+import { jobsOf } from '../data/index';
 import { searchAdditives } from '../data/search';
 import { findAdditives } from '../matcher/matcher';
-import { useApp } from '../state/context';
+import { SOURCE_LABEL, useApp } from '../state/context';
 import { clearScans, deleteScan, listScans, type SavedScan } from '../state/history';
 import { Tag } from '../ui/Tag';
 import { SearchIcon, TrashIcon } from '../ui/icons';
@@ -49,7 +50,15 @@ export function HistoryPage() {
   }, [scans, index, profile]);
 
   const open = (s: SavedScan) => {
-    setScan({ source: s.source, title: s.title, text: s.text, savedId: s.id });
+    setScan({
+      source: s.source,
+      title: s.title,
+      text: s.text,
+      nutrition: s.nutrition ?? null,
+      pack: s.pack ?? {},
+      photos: [],
+      savedId: s.id,
+    });
     navigate('/results');
   };
   const remove = async (id: string) => {
@@ -94,7 +103,7 @@ export function HistoryPage() {
               <span className="code">{a.code}</span>
               <span className="grow">
                 <span className="name">{a.name}</span>
-                <span className="sub">{a.type ?? ''}</span>
+                <span className="sub">{jobsOf(a)}</span>
               </span>
               <Tag level={flagAdditive(a, profile).level} />
             </Link>
@@ -108,7 +117,7 @@ export function HistoryPage() {
             <p className="empty card">
               {error
                 ? "Can't open saved scans in this browser."
-                : 'No saved scans yet. Scan a label or barcode, then tap “Save to history”.'}
+                : 'No saved scans yet. Scan or type a label, then tap “Save to history”.'}
             </p>
           )}
           {scans?.map((s) => {
@@ -119,7 +128,7 @@ export function HistoryPage() {
                   <span className="grow">
                     <span className="name">{s.title}</span>
                     <span className="sub">
-                      {s.source === 'barcode' ? 'Barcode' : 'Label'} · {when(s.createdAt)}
+                      {SOURCE_LABEL[s.source]} · {when(s.createdAt)}
                     </span>
                   </span>
                   <span className={`tag ${n ? 'check' : 'none'}`}>{n ? `${n} to check` : 'No flags'}</span>

@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom';
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
+import { jobsOf } from '../data/index';
+import { WORD_SOURCES, findWords } from '../data/words';
 import { findAdditives } from '../matcher/matcher';
-import { useApp } from '../state/context';
+import { summarise } from '../nutrition/summary';
+import { SOURCE_LABEL, useApp } from '../state/context';
 import { saveScan } from '../state/history';
+import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
 import { Tag } from '../ui/Tag';
 import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
@@ -11,7 +15,7 @@ import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
 const ORDER: Record<FlagLevel, number> = { avoid: 0, check: 1, none: 2 };
 
 export function ResultsPage() {
-  const { scan, setScan, index, dataError, profile } = useApp();
+  const { scan, setScan, setDraft, index, dataError, profile } = useApp();
   const navigate = useNavigate();
   const open = useMatch('/results/:code');
   const [toast, setToast] = useState<string | null>(null);
@@ -26,6 +30,12 @@ export function ResultsPage() {
   );
   const allergens = useMemo(() => (scan ? findAllergens(scan.text, profile.allergens) : []), [scan, profile.allergens]);
 
+  const nutrition = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
+  const words = useMemo(
+    () => (scan ? [...new Map(findWords(scan.text).map((m) => [m.word.id, m.word])).values()] : []),
+    [scan],
+  );
+
   if (!scan) return <Navigate to="/" replace />;
   if (dataError) return <div className="center">{dataError}</div>;
   if (!index || !result) return <div className="center">Loading additive data…</div>;
@@ -35,7 +45,9 @@ export function ResultsPage() {
   const flagged = avoid + check;
   const headline =
     rows.length === 0
-      ? 'No additives found'
+      ? scan.text
+        ? 'No additives found'
+        : 'Nutrition facts'
       : flagged > 0
         ? `${flagged} of ${rows.length} additive${rows.length === 1 ? '' : 's'} need a look`
         : `${rows.length} additive${rows.length === 1 ? '' : 's'} found, none flagged for you`;
@@ -57,11 +69,23 @@ export function ResultsPage() {
       /* the user closed the share sheet */
     }
   }
+  function edit() {
+    setDraft(scan);
+    navigate('/check');
+  }
   async function save() {
     if (!scan || scan.savedId) return;
     const id = crypto.randomUUID();
     try {
-      await saveScan({ id, createdAt: Date.now(), source: scan.source, title: scan.title, text: scan.text });
+      await saveScan({
+        id,
+        createdAt: Date.now(),
+        source: scan.source,
+        title: scan.title,
+        text: scan.text,
+        nutrition: scan.nutrition,
+        pack: scan.pack,
+      });
       setScan({ ...scan, savedId: id });
       say('Saved to history');
     } catch {
@@ -77,13 +101,15 @@ export function ResultsPage() {
             <button className="iconbtn" onClick={() => navigate(-1)} aria-label="Back">
               <BackIcon />
             </button>
-            <span>{scan.source === 'barcode' ? 'Barcode' : 'Label scan'}</span>
+            <span>{scan.source === 'sample' ? 'Made-up example' : SOURCE_LABEL[scan.source]}</span>
             <button className="iconbtn" onClick={() => void share()} aria-label="Share result">
               <ShareIcon size={22} />
             </button>
           </div>
           <h1>{headline}</h1>
-          {scan.source === 'barcode' && <div style={{ fontSize: 14, color: '#b9cec3' }}>{scan.title}</div>}
+          {scan.title !== SOURCE_LABEL[scan.source] && (
+            <div style={{ fontSize: 14, color: '#b9cec3' }}>{scan.title}</div>
+          )}
           {(avoid > 0 || check > 0 || allergens.length > 0) && (
             <div className="chips">
               {avoid > 0 && (
@@ -106,7 +132,19 @@ export function ResultsPage() {
         </div>
 
         <div className="body">
-          {rows.length === 0 && (
+          {nutrition && <NutritionSection summary={nutrition} />}
+          {!nutrition && (
+            <p className="note">
+              No nutrition table yet.{' '}
+              <button className="textbtn" onClick={edit}>
+                Add it
+              </button>{' '}
+              to see the sugar, salt and fat.
+            </p>
+          )}
+
+          {scan.text && <h2 className="h2">Additives</h2>}
+          {scan.text && rows.length === 0 && (
             <p className="empty card">
               No known additives were found in this text. Check the text below, or search a code by hand.
             </p>
@@ -117,9 +155,12 @@ export function ResultsPage() {
                 <span className="code">{a.code}</span>
                 <span className="grow">
                   <span className="name">{a.name}</span>
-                  <span className="sub">{[a.type, flag.reasons[0]].filter(Boolean).join(' · ')}</span>
+                  <span className="sub">
+                    {[a.india ? jobsOf(a) : 'Not checked yet', flag.reasons[0]].filter(Boolean).join(' · ')}
+                  </span>
+                  {a.india?.about && <span className="say">{a.india.about.text}</span>}
                 </span>
-                <Tag level={flag.level} />
+                {flag.level !== 'none' && <Tag level={flag.level} />}
               </Link>
             ))}
           </div>
@@ -136,16 +177,44 @@ export function ResultsPage() {
             </p>
           )}
 
-          <details className="card">
-            <summary>Text we read</summary>
-            <p className="label-text">
-              <Highlighted text={scan.text} matches={result.matches} />
-            </p>
-          </details>
-          <p className="note">Information, not medical advice. Tap an additive to see what the data says about it.</p>
+          {words.length > 0 && (
+            <section>
+              <h2 className="h2" style={{ marginBottom: 8 }}>
+                Other words on this label
+              </h2>
+              <div className="card">
+                {words.map((w) => (
+                  <div key={w.id} className="fact">
+                    <b>{w.term}</b>
+                    <span>{w.text}</span>
+                    <small>
+                      Source:{' '}
+                      <a href={WORD_SOURCES[w.source].url} target="_blank" rel="noopener noreferrer">
+                        {WORD_SOURCES[w.source].short}
+                      </a>
+                      , checked {WORD_SOURCES[w.source].checked}
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {scan.text && (
+            <details className="card">
+              <summary>Ingredient text</summary>
+              <p className="label-text">
+                <Highlighted text={scan.text} matches={result.matches} />
+              </p>
+            </details>
+          )}
+          <p className="note">Information, not medical advice. Tap an additive to see more and its sources.</p>
         </div>
 
         <div className="actions">
+          <button className="btn ghost" onClick={edit}>
+            Edit the reading
+          </button>
           <button className="btn" onClick={() => void save()} disabled={Boolean(scan.savedId)}>
             {scan.savedId ? 'Saved to history' : 'Save to history'}
           </button>
