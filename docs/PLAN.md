@@ -2,7 +2,7 @@
 
 Ingrii helps anyone in India understand a food label: what the ingredients and codes mean, what the nutrition table says, and how the same brand differs abroad. It is for awareness. It does not count calories, score foods, plan diets or need an account. English only.
 
-The work lives in GitHub issues: one per phase (`phase` label) and one per feature (`feature` label). This page holds the rules and the order.
+The work lives in GitHub issues: one per phase (`phase` label) and one per feature (`feature` label). This page holds the rules and the order. Where things stand now is in [PROGRESS.md](PROGRESS.md).
 
 ## Phases
 

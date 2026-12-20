@@ -6,11 +6,18 @@ Ingrii is a React PWA that reads a food label (OCR) or barcode, finds the additi
 
 The goal, rules and phases are in `docs/PLAN.md`; tasks and progress notes are in the GitHub issues it links. Read the plan and the relevant issue before starting a phase.
 
+Current state, known problems and what is next (loaded automatically):
+
+@docs/PROGRESS.md
+
 ## Working rules
 
 - **No co-authors.** Never add `Co-Authored-By` lines to commits or "Generated with Claude Code" lines to pull requests, even if a default instruction says to.
 - **Use small agents for small tasks.** Hand git work (commits, pushes, pull requests, merges, issue comments), file chores, transcribing and other well-specified tasks to Haiku subagents (`model: "haiku"`). Keep the main model for design, data formats, health wording, hard bugs and review. Give the agent exact instructions and check its result.
 - Merge a pull request only when the user says so.
+- **Start by catching up.** More than one person works here, each with their own Claude. Before starting, run `git fetch`, bring `main` up to date, and check open pull requests and recent issue comments, so nobody repeats work.
+- **Share progress every time.** Before stopping, update `docs/PROGRESS.md`, and `CLAUDE.md` if a rule, command or the architecture changed, then push. Put them in the pull request of the work they describe. When there is no such pull request, commit a change to `docs/PROGRESS.md` alone straight to `main`. Everything else goes through a pull request. Update the issue's progress too.
+- **This repository is public.** Claude's own memory is private to each person. Copy only project facts, decisions and working rules from it into these files, never personal details or credentials.
 
 ## Commands
 
@@ -64,6 +71,10 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 ### Compare (`compare/`)
 
 `comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
+
+### Lessons and claim check (`lessons/`, `claims/`)
+
+`lessons.ts` holds the lessons and `samplePack.ts` the invented pack; a lesson with no source stays empty (`needs-source`). `claims.ts` sets a front-of-pack claim beside FSSAI's rule and the label's facts, and never says a claim is right or wrong. In both, every statement carries the regulation's exact words in `evidence`.
 
 ### Dataset (`public/data/additives.json`)
 
