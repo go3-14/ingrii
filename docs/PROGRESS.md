@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 20 December 2026, with the app on GitHub Pages.
+**Last updated:** 21 December 2026, after the app went online.
 
 ## Where each phase stands
 
@@ -46,7 +46,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 - Not tried on a real phone or in a WhatsApp chat yet.
 - It prints the site address only on a public https site, such as GitHub Pages.
 
-**Online test version** (https://go3-14.github.io/ingrii/)
+**Online test version** (https://gopi.is-a.dev/ingrii/)
 
 - Every merge to `main` that passes CI is published there. Anyone with the link can open it.
 - It shows a “Test version” bar (`web/src/ui/Shell.tsx`) and asks search engines to stay away (`web/index.html`). Remove both at the public launch, not before.
@@ -62,6 +62,13 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 ## Next
 
-1. Take about 10 clear phone photos of Indian packs (ingredients and nutrition table) and score them.
-2. Try the online test version on real phones: speed, memory, the live camera and sharing.
-3. A person reviews the wording of the six lessons and the claim check.
+For a person:
+
+1. Try the online test version on real phones: speed, memory, the live camera, and sharing to WhatsApp.
+2. Take about 10 clear phone photos of Indian packs (ingredients and nutrition table), so the reader can be scored on them.
+3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
+
+For Claude, in one pull request:
+
+1. A privacy page, and a "report a mistake" link that works from every result (#19). Today only additive pages have one.
+2. Replace the old `go3-14.github.io/ingrii` links in `README.md` and `CLAUDE.md` with the address above.
