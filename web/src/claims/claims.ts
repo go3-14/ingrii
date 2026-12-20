@@ -1,6 +1,7 @@
 import { WORD_SOURCES } from '../data/words';
 import { nutritionFacts, type PackDetails } from '../nutrition/facts';
 import type { NutritionReading } from '../nutrition/types';
+import { findItems, ingredientItems, type Hit, type WordSearch } from './ingredients';
 
 /**
  * Claim check: the claim on the front of a pack, set beside the rule and the facts on the label.
@@ -104,8 +105,8 @@ export const CLAIMS: Record<ClaimId, ClaimRule> = {
       ),
       labelling(
         'Labelling and Display Regulations, version IX, Regulation 5(2)(g)',
-        'When a pack emphasises an ingredient in words or pictures, its percentage by weight has to be shown.',
-        'The ingoing percentage of an ingredient (including compound ingredients or categories of ingredients), by weight or volume as appropriate, at the time of manufacture, shall be disclosed for foods sold as a mixture or combination where the ingredient: (i) is emphasized as present on the label through words or pictures or graphics',
+        'When a food is a mixture and its pack emphasises an ingredient in words or pictures, the percentage has to be shown. There are exceptions, such as ingredients used as flavouring and pictures that are only a serving suggestion.',
+        'The ingoing percentage of an ingredient (including compound ingredients or categories of ingredients), by weight or volume as appropriate, at the time of manufacture, shall be disclosed for foods sold as a mixture or combination where the ingredient: (i) is emphasized as present on the label through words or pictures or graphics … Provided that such disclosures are not required where … the ingredients are used as flavouring agents including spices or condiments or herbs or their extracts or mixed masalas or seasonings … a pictorial representation of a serving suggestion is made for consumer information and use',
       ),
     ],
   },
@@ -135,50 +136,6 @@ export function detectClaims(text: string): ClaimId[] {
   return CLAIM_IDS.filter((id) => CLAIMS[id].pattern.test(text));
 }
 
-export interface IngredientItem {
-  /** The item without brackets, section heading or percentage. */
-  name: string;
-  /** Everything of the item, brackets included. */
-  full: string;
-  /** Printed share by weight, when the item has one. */
-  percent: number | null;
-}
-
-/** Splits an ingredient list at its top-level commas and semicolons. Brackets stay with their item. */
-export function ingredientItems(text: string): IngredientItem[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let current = '';
-  for (const ch of text.replace(/^\s*ingredients?\s*[:-]?\s*/i, '')) {
-    if (ch === '(' || ch === '[' || ch === '{') depth++;
-    else if (ch === ')' || ch === ']' || ch === '}') depth = Math.max(0, depth - 1);
-    if ((ch === ',' || ch === ';') && depth === 0) {
-      parts.push(current);
-      current = '';
-    } else current += ch;
-  }
-  parts.push(current);
-  return parts
-    .map((full) => full.replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
-    .map((full) => {
-      let outside = '';
-      let d = 0;
-      for (const ch of full) {
-        if (ch === '(' || ch === '[' || ch === '{') d++;
-        else if (ch === ')' || ch === ']' || ch === '}') d = Math.max(0, d - 1);
-        else if (d === 0) outside += ch;
-      }
-      // A section heading comes first on many packs: "Noodles: Refined Wheat Flour".
-      const name = outside
-        .replace(/^[^:.]{1,30}:\s*/, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const pct = /(\d+(?:\.\d+)?)\s*%/.exec(full);
-      return { name: name || full, full, percent: pct ? Number(pct[1]) : null };
-    });
-}
-
 const ordinal = (n: number) => {
   const tens = n % 100;
   const suffix =
@@ -186,41 +143,49 @@ const ordinal = (n: number) => {
   return `${n}${suffix}`;
 };
 
-const SUGARS =
-  /\b(?:corn syrup|glucose syrup|liquid glucose|invert sugar|malt extract|concentrated fruit juice|fruit juice concentrate|dried fruit paste|date paste|sweetened|sugar|sucrose|glucose|fructose|dextrose|maltose|honey|molasses|jams?|jell(?:y|ies))\b/gi;
-const GRAINS =
-  /\b(?:finger millet|pearl millet|oats?|ragi|jowar|sorghum|bajra|millets?|maize|corn|barley|rye|rice|quinoa|amaranth|buckwheat)\b/gi;
-const FRUITS =
-  /\b(?:fruits?|pulp|pur[eé]e|juice|mango|apple|orange|grape|banana|strawberry|pineapple|guava|lemon|pomegranate|papaya|litchi|lychee|peach|pear|cherry|blueberry|raspberry|apricot|fig|dates?|raisins?)\b/gi;
-const FATS = /\b(?:palm\s*olein|palmolein|oils?|fats?|ghee|butter|margarine|shortening|vanaspati)\b/gi;
-const NATURAL_SUGARS = /contains\s+naturally\s+occurring\s+sugars?/gi;
+const FLAVOUR = String.raw`\bflavou?r(?:s|ings?)?\b|\bessences?\b|\baromas?\b|\bcolou?r(?:s|ings?)?\b`;
+const search = (words: RegExp, notIn: string, evenIn?: RegExp): WordSearch => ({
+  words,
+  notIn: new RegExp(notIn, 'i'),
+  evenIn,
+});
 
-interface Hit {
-  item: IngredientItem;
-  place: number;
-  terms: string[];
+const SUGARS = search(
+  /\b(?:(?<!(?:sorbitol|maltitol|polydextrose)\s)syrups?|liquid glucose|malt extract|concentrated (?:\w+ )*juice|juice concentrate|(?:dried fruit|date) paste|sweetened|sugars?(?!\s+(?:alcohol|substitute|replacer))|sucrose|glucose|fructose|dextrose|maltose|lactose|honey|jaggery|molasses|jams?|jell(?:y|ies))\b/i,
+  FLAVOUR,
+  /\b(?:sugars?|syrups?|sucrose|glucose|fructose|dextrose|maltose|lactose)\b/i,
+);
+const GRAINS = search(
+  /\b(?:oats?|ragi|jowar|sorghum|bajra|millets?|maize|corn|barley|rye|rice|quinoa|amaranth|buckwheat)\b/i,
+  // Starch, oil and syrup are made from a grain, but are not the grain.
+  `${FLAVOUR}|starch|\\boils?\\b|syrup|dextrin|dextrose|glucose|sugar|sweetener|\\bfats?\\b`,
+);
+const FRUITS = search(
+  /\b(?:fruits?|mango(?:e?s)?|apples?(?!\s+cider)|oranges?|grapes?|bananas?|(?:straw|blue|rasp|cran|black|goose|mul)?berr(?:y|ies)|pineapples?|guavas?|lemons?(?!\s*grass)|limes?|pomegranates?|papayas?|li(?:tchi|chi)s?|lychees?|peach(?:es)?|pears?|cherr(?:y|ies)|apricots?|figs?|dates|date\s+(?:paste|syrup|pur[eé]e|powder)|raisins?|sultanas?|prunes?|plums?|kiwis?|jackfruits?|blackcurrants?)\b/i,
+  `${FLAVOUR}|\\bflavou?red\\b`,
+  /\b(?:pulp|pur[eé]e|juice)\b/i,
+);
+const FATS = search(
+  /\b(?:palm\s*olein|palmolein|oils?|(?<!\b(?:low|non|reduced|zero|no|full)[\s-])fats?(?![\s-]*free)|ghee|(?<!\b(?:peanut|nut|almond)\s)butter(?!\s*(?:milk|scotch))|margarine|shortening|vanaspati)\b/i,
+  FLAVOUR,
+);
+const NATURAL_SUGARS = /contains\s+naturally\s+occurring\s+sugars?/i;
+
+/** "Sugar (2nd)", "Mango Pulp 12% in Fruit Filling (2nd)", "Sugar (4th in Tastemaker)". */
+function describe({ item, within }: Hit, withPercent: boolean): string {
+  const top = within ?? item;
+  const share = item.percent !== null ? `${item.percent}%` : 'no percentage printed';
+  const notes = [
+    top.place && `${ordinal(top.place)}${top.section ? ` in ${top.section}` : ''}`,
+    withPercent && !(within && item.percent !== null) && share,
+  ].filter(Boolean);
+  const name = within
+    ? `${item.name}${withPercent && item.percent !== null ? ` ${share}` : ''} in ${within.name}`
+    : item.name;
+  return notes.length ? `${name} (${notes.join(', ')})` : name;
 }
 
-function hits(items: IngredientItem[], words: RegExp): Hit[] {
-  return items.flatMap((item, i) => {
-    const terms = [...new Set([...item.full.matchAll(words)].map((m) => m[0].toLowerCase()))];
-    return terms.length ? [{ item, place: i + 1, terms }] : [];
-  });
-}
-
-/** "Sugar (2nd)", or "Honey in Muesli (1st)" when the word is inside the brackets of a bigger item. */
-function describe(h: Hit, withPercent = false): string[] {
-  const inName = h.terms.some((t) => h.item.name.toLowerCase().includes(t));
-  const place = (extra?: string) => [ordinal(h.place), extra].filter(Boolean).join(', ');
-  if (inName) {
-    const extra = withPercent ? (h.item.percent !== null ? `${h.item.percent}%` : 'no percentage printed') : undefined;
-    return [`${h.item.name} (${place(extra)})`];
-  }
-  return h.terms.map((t) => `${t[0].toUpperCase()}${t.slice(1)} in ${h.item.name} (${place()})`);
-}
-
-const list = (h: Hit[], withPercent = false) =>
-  h.length ? h.flatMap((x) => describe(x, withPercent)).join(', ') : 'None';
+const list = (h: Hit[], withPercent = false) => (h.length ? h.map((x) => describe(x, withPercent)).join(', ') : 'None');
 
 const grams = (n: number | null) => {
   if (n === null) return 'Not listed';
@@ -250,7 +215,10 @@ export interface ClaimFinding {
 /** Sets a claim beside the facts on the label. It never says the claim is right or wrong. */
 export function checkClaim(claim: ClaimId, input: ClaimInput): ClaimFinding {
   const facts = input.nutrition ? nutritionFacts(input.nutrition, input.pack) : null;
-  const hasText = input.text.trim().length > 0;
+  const items = ingredientItems(input.text);
+  const hasText = items.length > 0;
+  const drink = input.pack.kind === 'drink' || (!input.pack.kind && input.nutrition?.basis === '100ml');
+  const per = drink ? 'per 100 ml' : 'per 100 g';
   const finding = (
     status: ClaimStatus,
     headline: string,
@@ -260,8 +228,7 @@ export function checkClaim(claim: ClaimId, input: ClaimInput): ClaimFinding {
 
   switch (claim) {
     case 'multigrain': {
-      const items = ingredientItems(input.text);
-      const grains = hits(items, GRAINS);
+      const grains = findItems(items, GRAINS);
       const status: ClaimStatus = !hasText ? 'cannot-tell' : grains.length ? 'found' : 'not-found';
       return finding(
         status,
@@ -282,33 +249,38 @@ export function checkClaim(claim: ClaimId, input: ClaimInput): ClaimFinding {
     }
     case 'no-added-sugar': {
       const statement = NATURAL_SUGARS.test(input.text);
-      NATURAL_SUGARS.lastIndex = 0;
-      const items = ingredientItems(input.text.replace(NATURAL_SUGARS, ' '));
-      const named = hits(items, SUGARS);
+      const named = findItems(items, SUGARS);
       const added = facts?.per100.addedSugars ?? null;
       const status: ClaimStatus =
         named.length || (added !== null && added > 0) ? 'found' : hasText || added === 0 ? 'not-found' : 'cannot-tell';
       const rows: [string, string][] = [
         ['Sugar ingredients named', hasText ? list(named) : 'Not listed'],
-        ['Added sugars per 100 g', grams(added)],
+        [`Added sugars ${per}`, grams(added)],
       ];
       if (statement) rows.push(['Statement “contains naturally occurring sugars”', 'On the label']);
       return finding(
         status,
-        status === 'found'
-          ? 'The label shows added sugars or names sugar ingredients. The rule for “no added sugar” allows none.'
-          : status === 'not-found'
-            ? 'No sugar ingredient is named and no added sugars are printed. The rule has other conditions that a label cannot show.'
-            : 'There is no ingredient list or table to look at.',
+        status === 'cannot-tell'
+          ? 'There is no ingredient list or added sugars amount to look at.'
+          : [
+              !hasText
+                ? 'There is no ingredient list to look at.'
+                : named.length
+                  ? 'The ingredient list names the sugar ingredients below.'
+                  : 'We found no sugar ingredient in the list.',
+              added === null
+                ? 'No added sugars amount is listed.'
+                : `The nutrition table lists ${added === 0 ? 'no added sugars' : 'added sugars'}.`,
+            ].join(' '),
         rows,
         [
+          'Our list of sugar words is short, so one we do not know may be missing.',
           'The rule also bars sugars released from starch by enzymes and ingredients that contain sugars. A label cannot show those.',
         ],
       );
     }
     case 'real-fruit': {
-      const items = ingredientItems(input.text);
-      const fruit = hits(items, FRUITS);
+      const fruit = findItems(items, FRUITS);
       const status: ClaimStatus = !hasText ? 'cannot-tell' : fruit.length ? 'found' : 'not-found';
       return finding(
         status,
@@ -326,13 +298,12 @@ export function checkClaim(claim: ClaimId, input: ClaimInput): ClaimFinding {
       );
     }
     case 'baked': {
-      const items = ingredientItems(input.text);
       return finding(
         'cannot-tell',
         'There is no rule to set beside “baked”, so here are the facts the label gives about fat.',
         [
-          ['Fat or oil ingredients named', hasText ? list(hits(items, FATS)) : 'Not listed'],
-          ['Total fat per 100 g', grams(facts?.per100.fat ?? null)],
+          ['Fat or oil ingredients named', hasText ? list(findItems(items, FATS)) : 'Not listed'],
+          [`Total fat ${per}`, grams(facts?.per100.fat ?? null)],
         ],
         ['The FSSAI documents we hold give no meaning for “baked”. A label does not show how a food was cooked.'],
       );
@@ -344,7 +315,7 @@ export function checkClaim(claim: ClaimId, input: ClaimInput): ClaimFinding {
         'cannot-tell',
         'The rule counts protein as a share of the recommended daily amount. That amount is not in the documents we hold, so we can’t say whether this meets it.',
         [
-          ['Protein per 100 g', grams(per100)],
+          [`Protein ${per}`, grams(per100)],
           [
             'Protein per serving',
             per100 === null ? 'Not listed' : perServing === null ? 'Needs a serving size' : grams(perServing),

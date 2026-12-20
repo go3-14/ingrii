@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 20 December 2026, after #27, #28 and #29 were merged.
+**Last updated:** 20 December 2026, with the claim check fixes.
 
 ## Where each phase stands
 
@@ -14,19 +14,15 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Five lessons and the sample pack | Sixth lesson (front-of-pack claims). Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs | Real pairs, with photos of both packs |
-| 6. Extras (#18) | Compare two scans (#9), claim check (#8) | Claim check fixes below. Share (#10), send us a pack (#11) |
+| 6. Extras (#18) | Compare two scans (#9), claim check (#8) | Wording review of the claim check. Share (#10), send us a pack (#11) |
 | 7. Public launch (#19) | Nothing yet | Everything |
 
 ## Known problems
 
-**Claim check** (`web/src/claims/claims.ts`)
+**Claim check** (`web/src/claims/`)
 
-- Claim words in the label text are read as ingredients. "Rolled Oats, Dates. No Added Sugar." is told that it names a sugar ingredient. Same for "Made with real fruit". Fix this first.
-- "Mango Flavour" and "Best before date" count as fruit. "Apples" and "Strawberries" do not.
-- Corn starch, rice bran oil and corn syrup count as grains other than wheat.
-- A percentage inside brackets is given to the outer ingredient: "Fruit Filling (Sugar, Mango Pulp 12%)" shows as 12% fruit filling.
-- The "no added sugar" headline reads like a verdict.
-- Drinks are labelled "per 100 g" instead of "per 100 ml".
+- The word lists for sugars, grains, fruits and fats are short and written by us, not taken from a source. A word that is missing shows as "None". The screen says so for sugars and fruits.
+- Tested on typed-out packs only, not on photo readings.
 
 **Lessons** (`web/src/lessons/lessons.ts`)
 
@@ -55,6 +51,6 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 ## Next
 
-1. Fix the claim check and lesson problems above.
+1. Fix the lesson problems above.
 2. Try PaddleOCR in the app, and score about 10 carefully taken phone photos.
 3. Write the sixth lesson. Its sources are already in `web/src/claims/claims.ts`.
