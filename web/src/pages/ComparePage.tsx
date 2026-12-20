@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { comparePacks } from '../compare/compare';
-import { ALL_PAIRS, type ProductPair } from '../compare/pairs';
+import { ALL_PAIRS, matchLabel, type ProductPair } from '../compare/pairs';
 import type { ComparedPack } from '../compare/types';
 import { useApp } from '../state/context';
 import { listScans, type SavedScan } from '../state/history';
 import { ComparisonView } from '../ui/ComparisonView';
 import { BackIcon } from '../ui/icons';
-
-const MATCH_LABEL: Record<ProductPair['match'], string> = {
-  same: 'Same product, confirmed',
-  closest: 'Closest match, not confirmed as the same product',
-};
 
 const fromScan = (s: SavedScan): ComparedPack => ({
   name: s.title || 'Saved scan',
@@ -24,13 +19,13 @@ function PairView({ pair }: { pair: ProductPair }) {
   const { index } = useApp();
   const result = useMemo(() => (index ? comparePacks(pair.india, pair.abroad, index) : null), [index, pair]);
   if (!result) return <div className="center">Loading additive data…</div>;
-  const side = (p: ProductPair['india']) => ({ title: p.name, subtitle: `${p.country}, checked ${p.checkedOn}` });
+  const side = (p: ProductPair['india']) => ({
+    title: p.name,
+    subtitle: pair.example ? `${p.country}, made up` : `${p.country}, checked ${p.checkedOn}`,
+  });
   return (
     <>
-      <p className="note">
-        {pair.example ? 'These packs are made up, to show how the comparison works. ' : ''}
-        {MATCH_LABEL[pair.match]}.
-      </p>
+      <p className="note">{matchLabel(pair)}</p>
       <ComparisonView a={side(pair.india)} b={side(pair.abroad)} result={result} />
     </>
   );

@@ -1,7 +1,7 @@
 import type { AdditiveIndex } from '../data/index';
-import { findAdditives } from '../matcher/matcher';
 import { nutritionFacts } from '../nutrition/facts';
-import type { Comparison, ComparedPack, MeasureKey, MeasureRow, NamedAdditive } from './types';
+import { coloursIn } from './colours';
+import type { Comparison, ComparedPack, MeasureKey, MeasureRow } from './types';
 
 const MEASURES: { key: MeasureKey; label: string }[] = [
   { key: 'sugars', label: 'Total sugars' },
@@ -10,8 +10,11 @@ const MEASURES: { key: MeasureKey; label: string }[] = [
   { key: 'salt', label: 'Salt' },
 ];
 
-/** Printed labels round to 0.1 g, so a smaller gap than that says nothing. */
-const SAME_WITHIN = 0.1 + 1e-9;
+/**
+ * A smaller gap than this says nothing, in grams. Labels round sugars and fats to 0.1 g. Salt is worked out
+ * from sodium in mg, so it is known more finely: 0.1 g would call 5 mg and 44 mg of sodium the same.
+ */
+const SAME_WITHIN: Record<MeasureKey, number> = { sugars: 0.1, saturatedFat: 0.1, fat: 0.1, salt: 0.01 };
 
 /** Removes anything in brackets, even when nested. */
 function withoutBrackets(text: string): string {
@@ -37,18 +40,14 @@ export function firstIngredient(text: string): string | null {
   return first || null;
 }
 
-function coloursIn(text: string, index: AdditiveIndex): NamedAdditive[] {
-  return findAdditives(text, index)
-    .additives.filter((a) => a.india?.jobs.includes('Colour'))
-    .map((a) => ({ code: a.code, name: a.name }));
-}
-
 function row(key: MeasureKey, label: string, a: number | null, b: number | null): MeasureRow {
   if (a === null || b === null) return { key, label, a, b, gap: null, same: false };
   const biggest = Math.max(a, b);
   const gap = biggest === 0 ? 0 : Math.abs(a - b) / biggest;
-  return { key, label, a, b, gap, same: Math.abs(a - b) <= SAME_WITHIN };
+  return { key, label, a, b, gap, same: Math.abs(a - b) <= SAME_WITHIN[key] + 1e-9 };
 }
+
+const rank = (r: MeasureRow) => (r.gap === null ? -1 : r.same ? 0 : r.gap);
 
 /** Amounts per 100 g or ml for one pack. Everything is `null` when there is no usable table. */
 function per100(p: ComparedPack): Record<MeasureKey, number | null> {
@@ -68,8 +67,8 @@ export function comparePacks(a: ComparedPack, b: ComparedPack, index: AdditiveIn
   const amountsA = per100(a);
   const amountsB = per100(b);
   const rows = MEASURES.map((m, i) => ({ r: row(m.key, m.label, amountsA[m.key], amountsB[m.key]), i }))
-    // Biggest difference first. Rows with a missing value go last. Ties keep their order.
-    .sort((x, y) => (y.r.gap ?? -1) - (x.r.gap ?? -1) || x.i - y.i)
+    // Biggest difference first, then rows that are the same, then rows with a missing value. Ties keep their order.
+    .sort((x, y) => rank(y.r) - rank(x.r) || x.i - y.i)
     .map((x) => x.r);
 
   const warnings: string[] = [];
@@ -87,11 +86,14 @@ export function comparePacks(a: ComparedPack, b: ComparedPack, index: AdditiveIn
     if (!p.nutrition) warnings.push(`${p.name} has no nutrition table, so its values are not listed.`);
   }
 
+  const coloursA = coloursIn(a.text, index);
+  const coloursB = coloursIn(b.text, index);
   const mainA = firstIngredient(a.text);
   const mainB = firstIngredient(b.text);
   return {
     rows,
-    colours: { a: coloursIn(a.text, index), b: coloursIn(b.text, index) },
+    colours: { a: coloursA.found, b: coloursB.found },
+    colourUnmatched: { a: coloursA.unmatched, b: coloursB.unmatched },
     mainIngredient: {
       a: mainA,
       b: mainB,

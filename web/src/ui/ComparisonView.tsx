@@ -1,5 +1,6 @@
 import type { Comparison, NamedAdditive } from '../compare/types';
 import { formatGrams } from '../compare/compare';
+import { US_COLOURS_SOURCE } from '../data/usColours';
 
 export interface Side {
   title: string;
@@ -9,8 +10,14 @@ export interface Side {
 
 const amount = (n: number | null) => (n === null ? 'Not listed' : formatGrams(n));
 
-function Colours({ list }: { list: NamedAdditive[] }) {
-  if (list.length === 0) return <span className="cmp-missing">None found in our data</span>;
+function Colours({ list, unmatched }: { list: NamedAdditive[]; unmatched: boolean }) {
+  if (list.length === 0) {
+    return (
+      <span className="cmp-missing">
+        {unmatched ? 'The label mentions colour, but we could not match it' : 'None found in our data'}
+      </span>
+    );
+  }
   return (
     <>
       {list.map((c) => (
@@ -81,18 +88,22 @@ export function ComparisonView({ a, b, result }: { a: Side; b: Side; result: Com
             Colours
           </span>
           <span role="cell">
-            <Colours list={result.colours.a} />
+            <Colours list={result.colours.a} unmatched={result.colourUnmatched.a} />
           </span>
           <span role="cell">
-            <Colours list={result.colours.b} />
+            <Colours list={result.colours.b} unmatched={result.colourUnmatched.b} />
           </span>
         </div>
       </div>
       <p className="note">
-        Amounts are worked out from what each label prints. “Same” means within 0.1 g, which is how finely labels round.
-        “Not listed” means the label or reading did not give it, not that it is zero. Colours are those in our additive
-        data, so a colour we do not hold may be missing. This shows what differs. It does not say that one pack is
-        better, cheaper or of lower quality: a label cannot show that.
+        Amounts are worked out from what each label prints. “Same” means within 0.1 g, or within 0.01 g for salt. “Not
+        listed” means the label or reading did not give it, not that it is zero. Colours are those in our additive data,
+        so a colour we do not hold may be missing. US names such as “Yellow 6” are matched using{' '}
+        <a href={US_COLOURS_SOURCE.url} target="_blank" rel="noopener noreferrer">
+          the US FDA’s list
+        </a>
+        . This shows what differs. It does not say that one pack is better, cheaper or of lower quality: a label cannot
+        show that.
       </p>
     </div>
   );
