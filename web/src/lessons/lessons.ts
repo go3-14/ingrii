@@ -57,10 +57,10 @@ export const LESSONS: Lesson[] = [
         evidence: 'Added water shall be declared in the list of ingredients',
       },
       {
-        text: 'The order shows rank, not amount. An ingredient that a pack emphasises in words or pictures has to show its percentage, so look for one beside it.',
+        text: 'The order shows rank, not amount. When a food is a mixture and the pack emphasises an ingredient in words or pictures, its percentage has to be shown, so look for one. There are exceptions, such as ingredients used as flavouring and pictures that are only a serving suggestion.',
         ref: `${L}, Regulation 5(2)(g)`,
         evidence:
-          'The ingoing percentage of an ingredient (including compound ingredients or categories of ingredients), by weight or volume as appropriate, at the time of manufacture, shall be disclosed for foods sold as a mixture or combination where the ingredient: (i) is emphasized as present on the label through words or pictures or graphics',
+          'The ingoing percentage of an ingredient (including compound ingredients or categories of ingredients), by weight or volume as appropriate, at the time of manufacture, shall be disclosed for foods sold as a mixture or combination where the ingredient: (i) is emphasized as present on the label through words or pictures or graphics … Provided that such disclosures are not required where … the ingredients are used as flavouring agents including spices or condiments or herbs or their extracts or mixed masalas or seasonings … a pictorial representation of a serving suggestion is made for consumer information and use',
       },
     ],
     tryIt: 'Open an example and read its ingredient list from the left. The first name is the largest part by weight.',
@@ -193,20 +193,25 @@ export const lessonById = (id: string): Lesson | undefined => LESSONS.find((l) =
 export interface ScanFacts {
   hasText: boolean;
   hasNutrition: boolean;
-  hasServing: boolean;
+  /** The table gives amounts per serving only. */
+  perServing: boolean;
   /** `kind` of each ingredient word found in the text. */
   wordKinds: IngredientWord['kind'][];
 }
 
-/** The lessons that explain something on this scan, most useful first, with no repeats. */
+/** How many lessons the results page shows at first. The rest are one tap away. */
+export const LESSONS_SHOWN = 3;
+
+/**
+ * Every lesson that explains something on this scan, with no repeats. Words found on this label come before
+ * lessons that fit any label. None is dropped: a fixed cut would hide the same lessons every time.
+ */
 export function lessonsFor(facts: ScanFacts): Lesson[] {
   const ids: string[] = [];
-  if (facts.hasNutrition) ids.push('serving-vs-100g', 'salt-vs-sodium');
-  if (facts.wordKinds.includes('sugar') || facts.hasNutrition) ids.push('sugar-names');
-  if (facts.wordKinds.includes('fat') || facts.hasNutrition) ids.push('types-of-fat');
+  if (facts.perServing) ids.push('serving-vs-100g');
+  if (facts.wordKinds.includes('sugar')) ids.push('sugar-names');
+  if (facts.wordKinds.includes('fat')) ids.push('types-of-fat');
   if (facts.hasText) ids.push('ingredient-order');
-  return [...new Set(ids)]
-    .map(lessonById)
-    .filter((l): l is Lesson => Boolean(l && l.status === 'draft'))
-    .slice(0, 3);
+  if (facts.hasNutrition) ids.push('serving-vs-100g', 'salt-vs-sodium', 'sugar-names', 'types-of-fat');
+  return [...new Set(ids)].map(lessonById).filter((l): l is Lesson => l?.status === 'draft');
 }
