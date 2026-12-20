@@ -5,6 +5,9 @@ import { defineConfig } from 'vitest/config';
 // Relative base + hash routing: the built app works from any folder or sub-path of a static host.
 export default defineConfig({
   base: './',
+  // The plain engine (15 MB, 4 MB compressed). The default one adds graphics card support and is twice the size.
+  resolve: { alias: [{ find: /^onnxruntime-web$/, replacement: 'onnxruntime-web/wasm' }] },
+  worker: { format: 'es' },
   plugins: [
     react(),
     VitePWA({
@@ -27,15 +30,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // The app shell and the additive data are cached up front. The OCR engine (about 8 MB) is cached the
+        // The app shell and the additive data are cached up front. The label reader (about 21 MB, 10 MB to download) is cached the
         // first time it is used, so installing the app stays small.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
-        globIgnores: ['tesseract/**'],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.includes('/tesseract/'),
+            urlPattern: ({ url }) => url.pathname.includes('/ocr/') || url.pathname.endsWith('.wasm'),
             handler: 'CacheFirst',
-            options: { cacheName: 'ocr-engine', cacheableResponse: { statuses: [200] } },
+            options: { cacheName: 'label-reader', cacheableResponse: { statuses: [200] } },
           },
         ],
       },

@@ -17,7 +17,6 @@ export interface ScanState {
 }
 interface Busy {
   text: string;
-  progress?: number;
 }
 
 // Must match the .guide CSS (percentages of the preview box).
@@ -59,12 +58,10 @@ export function ScanPage() {
 
   async function readLabel(canvas: HTMLCanvasElement) {
     setMessage(null);
-    setBusy({ text: 'Getting ready…', progress: 0 });
+    setBusy({ text: 'Getting ready…' });
     try {
       const text = (
-        await recognise(canvas, (p, status) =>
-          setBusy({ text: status === 'recognizing text' ? 'Reading label…' : 'Getting ready…', progress: p }),
-        )
+        await recognise(canvas, mode === 'nutrition' ? 'nutrition' : 'label', () => setBusy({ text: 'Reading label…' }))
       ).trim();
       if (!text) {
         setMessage('No text found. Move closer, add light and hold steady.');
@@ -178,7 +175,7 @@ export function ScanPage() {
       if (mode !== 'barcode') {
         await readLabel(await fileToCanvas(file));
       } else {
-        const code = await (await createBarcodeReader())(await fileToCanvas(file, false));
+        const code = await (await createBarcodeReader())(await fileToCanvas(file));
         if (code) await handleBarcode(code);
         else setMessage('No barcode found in that photo.');
       }
@@ -248,18 +245,7 @@ export function ScanPage() {
       <div className="scan-foot">
         <div className="hint" role="status" aria-live="polite">
           <span className={message && !busy ? 'alert' : undefined}>{hint}</span>
-          {busy?.progress !== undefined && (
-            <div
-              className="bar"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(busy.progress * 100)}
-              aria-label="Progress"
-            >
-              <b style={{ width: `${Math.round(busy.progress * 100)}%` }} />
-            </div>
-          )}
+          {busy && <div className="bar" aria-hidden="true" />}
         </div>
         {!busy && (
           <div className="scan-links">

@@ -1,58 +1,18 @@
-import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import sharp from 'sharp';
-import { createWorker } from 'tesseract.js';
 import { z } from 'zod';
 
-const root = path.join(import.meta.dirname, '..');
+/** Reader name -> PaddleOCR model. Downloaded once. They also run in browsers, so photos can stay on the phone. */
+export const PADDLE_MODELS = {
+  paddle: 'V6_TINY_MODEL', // about 6 MB
+  'paddle-en': 'V5_EN_MOBILE_MODEL', // about 12 MB, English only
+  'paddle-small': 'V6_SMALL_MODEL', // about 30 MB
+};
 
-/**
- * What the app does today: tesseract.js, same language file, same size rule and clean-up as src/ocr/image.ts.
- * Resizing uses sharp instead of a browser canvas, so results can differ slightly from a phone.
- */
-export async function createDeviceReader({ enhancePixels, parseNutrition }) {
-  const make = () =>
-    createWorker('eng', 1, { langPath: path.join(root, 'public/tesseract/lang'), gzip: false, cacheMethod: 'none' });
-  const idle = await Promise.all([make(), make(), make()]);
-  const all = [...idle];
-
-  async function prepare(file) {
-    const { width, height } = (await sharp(file).metadata()).autoOrient;
-    const longest = Math.max(width, height);
-    const scale = longest > 2200 ? 2200 / longest : longest < 1400 ? Math.min(2, 1400 / longest) : 1;
-    const { data, info } = await sharp(file)
-      .autoOrient()
-      .resize(Math.round(width * scale), Math.round(height * scale))
-      .ensureAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    enhancePixels(new Uint8ClampedArray(data.buffer, data.byteOffset, data.length));
-    return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
-      .png()
-      .toBuffer();
-  }
-
-  return {
-    parallel: all.length,
-    async read(ingredients, nutrition) {
-      const worker = idle.pop();
-      try {
-        const a = (await worker.recognize(await prepare(ingredients))).data.text;
-        const b = (await worker.recognize(await prepare(nutrition))).data.text;
-        return { ingredientsText: a, nutritionText: b, nutrition: parseNutrition(b) };
-      } finally {
-        idle.push(worker);
-      }
-    },
-    close: () => Promise.all(all.map((w) => w.terminate())),
-  };
-}
-
-/** PaddleOCR's smallest model (about 6 MB, downloaded once). It also runs in browsers, so photos can stay on the phone. */
-export async function createPaddleReader({ parseNutrition }) {
-  const { PaddleOcrService, V6_TINY_MODEL } = await import('ppu-paddle-ocr');
-  const service = new PaddleOcrService({ model: V6_TINY_MODEL });
+export async function createPaddleReader({ parseNutrition, model }) {
+  const paddle = await import('ppu-paddle-ocr');
+  const service = new paddle.PaddleOcrService({ model: paddle[PADDLE_MODELS[model]] });
   await service.initialize();
   const readTurned = async (file, degrees) => {
     const upright = await sharp(file).autoOrient().toBuffer();

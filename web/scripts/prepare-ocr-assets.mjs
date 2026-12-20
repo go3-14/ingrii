@@ -1,31 +1,33 @@
-// Self-hosts everything tesseract.js needs so OCR works offline and no image or text leaves the device:
-//   worker script + wasm core  <- copied from node_modules
-//   eng.traineddata            <- downloaded once from the official tesseract-ocr/tessdata_fast repo
-// Output goes to public/tesseract/ (git-ignored). Runs before `dev` and `build`.
+// Self-hosts the models the label reader needs, so it works offline and contacts no other server:
+//   PP-OCRv6 tiny (finds the lines, then reads them) and its list of characters.
+// Downloaded once from a fixed version and checked, into public/ocr/ (git-ignored). Runs before `dev` and
+// `build`. The engine itself (a .wasm file) comes from node_modules and is bundled by Vite.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.join(import.meta.dirname, '..');
-const out = path.join(root, 'public/tesseract');
-const nm = path.join(root, 'node_modules');
-const LANG_URL = 'https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata';
+const out = path.join(import.meta.dirname, '../public/ocr');
+const BASE = 'https://huggingface.co/snowfluke/ppu-paddle-ocr-models/resolve/b703cc4d45acb2fd6efa0f1de1abc2c6d2938730';
+const FILES = [
+  ['detection/ort/PP-OCRv6_tiny_det.ort', '2816e82d26a09d6af722492f80f3059d458377c084eca88f34d84ddf9b385580'],
+  ['recognition/ort/PP-OCRv6_tiny_rec.ort', 'efc46adf1bde1e05b58748268abb0e71791bfa8616c435676bbca13d1ea47767'],
+  ['recognition/ppocrv6_tiny_dict.txt', '2f3717bbd530b681b6db3be35cc485e8a41a932b9558b833986bf0894eb21f2d'],
+];
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
-fs.mkdirSync(path.join(out, 'core'), { recursive: true });
-fs.mkdirSync(path.join(out, 'lang'), { recursive: true });
-
-fs.copyFileSync(path.join(nm, 'tesseract.js/dist/worker.min.js'), path.join(out, 'worker.min.js'));
-// The default engine is LSTM-only; tesseract.js picks the best of these three for the device.
-for (const f of fs.readdirSync(path.join(nm, 'tesseract.js-core'))) {
-  if (/^tesseract-core.*-lstm\.wasm\.js$/.test(f) || f === 'tesseract-core-lstm.wasm.js') {
-    fs.copyFileSync(path.join(nm, 'tesseract.js-core', f), path.join(out, 'core', f));
-  }
-}
-
-const lang = path.join(out, 'lang/eng.traineddata');
-if (!fs.existsSync(lang) || fs.statSync(lang).size < 1_000_000) {
-  console.log('downloading eng.traineddata from tessdata_fast ...');
-  const res = await fetch(LANG_URL);
-  if (!res.ok) throw new Error(`download failed: ${res.status}`);
-  fs.writeFileSync(lang, Buffer.from(await res.arrayBuffer()));
-}
-console.log('OCR assets ready in public/tesseract/');
+// An earlier version of this script put another engine here. Left behind, it would end up in the build.
+fs.rmSync(path.join(import.meta.dirname, '../public/tesseract'), { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+await Promise.all(
+  FILES.map(async ([file, hash]) => {
+    const to = path.join(out, path.basename(file));
+    if (fs.existsSync(to) && sha256(fs.readFileSync(to)) === hash) return;
+    console.log(`downloading ${path.basename(file)} ...`);
+    const res = await fetch(`${BASE}/${file}`);
+    if (!res.ok) throw new Error(`download failed: ${res.status} ${file}`);
+    const data = Buffer.from(await res.arrayBuffer());
+    if (sha256(data) !== hash) throw new Error(`${file} is not the file we expect`);
+    fs.writeFileSync(to, data);
+  }),
+);
+console.log('OCR models ready in public/ocr/');

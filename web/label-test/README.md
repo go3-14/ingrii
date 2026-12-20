@@ -11,24 +11,27 @@ npm ci                                     # in web/, then:
 cd label-test && npm ci --ignore-scripts   # test-only packages, kept out of the app
 cd ..
 node label-test/fetch-photos.mjs
-node label-test/run.mjs device             # tesseract.js, what the app uses today
-node label-test/run.mjs paddle             # PaddleOCR tiny model, also on-device
+node label-test/run.mjs browser            # the app's own scan code, in Chromium (needs `chromium`)
+node label-test/run.mjs paddle             # the same model in Node; also paddle-en and paddle-small
 node label-test/run.mjs claude-haiku-5-5   # sends photos to the Claude API, needs credentials, costs money
 ```
 
 Add `--rescore` to score saved readings again after changing the parser, matcher or answers.
 
-## Results (19 December 2026, 37 packs)
+## Results (20 December 2026, 37 packs)
 
-| Reader                         | Nutrition numbers right | Wrong | Left blank | Additive codes right | Ingredient names right | Seconds per pack |
-| ------------------------------ | ----------------------- | ----- | ---------- | -------------------- | ---------------------- | ---------------- |
-| tesseract.js (current app)     | 53 of 305 (17%)         | 33    | 219        | 67 of 119 (56%)      | 53%                    | 1.8              |
-| PaddleOCR v6 tiny (about 6 MB) | 156 of 305 (51%)        | 7     | 142        | 64 of 119 (54%)      | 43%                    | 1.1              |
-| Claude models                  | not run                 |       |            |                      |                        |                  |
+| Reader                                   | Nutrition numbers right | Wrong | Left blank | Additive codes right | Ingredient names right |
+| ---------------------------------------- | ----------------------- | ----- | ---------- | -------------------- | ---------------------- |
+| **The app now**: PP-OCRv6 tiny, Chromium | 164 of 305 (54%)        | 12    | 129        | 65 of 119 (55%)      | 46%                    |
+| PP-OCRv6 tiny, Node                      | 156 of 305 (51%)        | 7     | 142        | 64 of 119 (54%)      | 43%                    |
+| PP-OCRv5 English (12 MB), Node           | 163 of 305 (53%)        | 15    | 127        | 44 of 119 (37%)      | 32%                    |
+| PP-OCRv6 small (30 MB), Node             | 147 of 305 (48%)        | 14    | 144        | 41 of 119 (34%)      | 35%                    |
+| tesseract.js, the app until #33          | 53 of 305 (17%)         | 33    | 219        | 67 of 119 (56%)      | 53%                    |
+| Claude models                            | not run                 |       |            |                      |                        |
 
-The code scores use the matcher as improved in Phase 2. With the Phase 1 matcher they were 57 and 56 of 119. The matcher was adjusted on these same packs. On the typed-out text it finds every printed code and no others (`matcher.test.ts`), so the codes still missing are misread photos.
+The app scores differently from Node because the browser prepares the photo with a canvas instead of OpenCV and sharp. tesseract.js was removed from the app and from this test, so its row can only be repeated from an older commit. It read ingredient names slightly better.
 
-When PaddleOCR gives a nutrition number it is right 96% of the time (156 of 163). Neither on-device reader meets the target of about 95% of all numbers and codes. PaddleOCR read 13 of the 37 nutrition tables at 80% or better, and got nothing right on 11.
+When the app gives a nutrition number it is right 93% of the time (164 of 176). No reader here meets the target of about 95% of all numbers and codes. On the typed-out text the matcher finds every printed code and no others (`matcher.test.ts`), so the codes still missing are misread photos.
 
 Limits of this test:
 

@@ -1,17 +1,18 @@
 // Add --rescore to score the saved readings again without reading any photos.
 // Reads every test pack with one reader, scores it against label-test/answers/, and saves the result.
-// Usage: node label-test/run.mjs device         (tesseract.js, what the app uses today)
-//        node label-test/run.mjs paddle
+// Usage: node label-test/run.mjs browser       (the app's own scan code, in Chromium)
+//        node label-test/run.mjs paddle        (or paddle-en, paddle-small: larger models)
 //        node label-test/run.mjs claude-haiku-5-5     (sends the photos to the Claude API and costs money)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { createAiReader, createDeviceReader, createPaddleReader } from './readers.mjs';
+import { createBrowserReader } from './browser.mjs';
+import { PADDLE_MODELS, createAiReader, createPaddleReader } from './readers.mjs';
 
 const here = import.meta.dirname;
 const readerName = process.argv[2];
 if (!readerName) {
-  console.error('usage: node label-test/run.mjs <device | paddle | claude model id>');
+  console.error('usage: node label-test/run.mjs <browser | paddle | paddle-en | paddle-small | claude model id>');
   process.exit(1);
 }
 
@@ -24,10 +25,9 @@ const vite = await createServer({
   logLevel: 'error',
 });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ findAdditives }, { buildIndex }, { enhancePixels }, { parseNutrition }, types, scoring] = await Promise.all([
+const [{ findAdditives }, { buildIndex }, { parseNutrition }, types, scoring] = await Promise.all([
   load('/src/matcher/matcher.ts'),
   load('/src/data/index.ts'),
-  load('/src/ocr/image.ts'),
   load('/src/nutrition/parse.ts'),
   load('/src/nutrition/types.ts'),
   load('/label-test/score.ts'),
@@ -48,10 +48,10 @@ const saved = rescore ? JSON.parse(fs.readFileSync(resultFile, 'utf8')).rows : [
 
 const reader = rescore
   ? { parallel: 1 }
-  : readerName === 'device'
-    ? await createDeviceReader({ enhancePixels, parseNutrition })
-    : readerName === 'paddle'
-      ? await createPaddleReader({ parseNutrition })
+  : readerName === 'browser'
+    ? await createBrowserReader({ parseNutrition })
+    : PADDLE_MODELS[readerName]
+      ? await createPaddleReader({ parseNutrition, model: readerName })
       : createAiReader(readerName, types.NUTRIENTS);
 
 const rows = [];
@@ -91,7 +91,9 @@ async function readPack(pack) {
     failures.push({ code: pack.code, name: pack.name, error: String(e?.message ?? e) });
   }
 }
-const queue = [...packs];
+// `--only <text>` reads just the packs whose barcode contains the text, for a quick try.
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
+const queue = packs.filter((p) => p.code.includes(only));
 await Promise.all(
   Array.from({ length: reader.parallel }, async () => {
     for (let p = queue.shift(); p; p = queue.shift()) await readPack(p);

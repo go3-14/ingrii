@@ -18,44 +18,11 @@ export function guideInVideo(video: { w: number; h: number }, box: { w: number; 
   return { x: offX + guide.x * visW, y: offY + guide.y * visH, w: guide.w * visW, h: guide.h * visH };
 }
 
-/** Greyscale + contrast stretch between the 2nd and 98th brightness percentiles. Edits RGBA in place. */
-export function enhancePixels(rgba: Uint8ClampedArray): void {
-  const hist = new Uint32Array(256);
-  const total = rgba.length / 4;
-  for (let i = 0; i < rgba.length; i += 4) {
-    const l = Math.round(0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]);
-    rgba[i] = l;
-    hist[l]++;
-  }
-  const at = (fraction: number) => {
-    let seen = 0;
-    for (let v = 0; v < 256; v++) {
-      seen += hist[v];
-      if (seen >= total * fraction) return v;
-    }
-    return 255;
-  };
-  const low = at(0.02);
-  const high = at(0.98);
-  const span = high - low;
-  for (let i = 0; i < rgba.length; i += 4) {
-    const v = span < 8 ? rgba[i] : Math.max(0, Math.min(255, ((rgba[i] - low) * 255) / span));
-    rgba[i] = rgba[i + 1] = rgba[i + 2] = v;
-    rgba[i + 3] = 255;
-  }
-}
-
 const MAX_SIDE = 2200;
 const MIN_SIDE = 1400;
 
 /** Draws (a crop of) an image onto a canvas sized for OCR: not huge, and not tiny. */
-export function toCanvas(
-  source: CanvasImageSource,
-  srcW: number,
-  srcH: number,
-  crop?: Rect,
-  enhance = true,
-): HTMLCanvasElement {
+export function toCanvas(source: CanvasImageSource, srcW: number, srcH: number, crop?: Rect): HTMLCanvasElement {
   const r = crop ?? { x: 0, y: 0, w: srcW, h: srcH };
   const longest = Math.max(r.w, r.h);
   const scale = longest > MAX_SIDE ? MAX_SIDE / longest : longest < MIN_SIDE ? Math.min(2, MIN_SIDE / longest) : 1;
@@ -65,19 +32,14 @@ export function toCanvas(
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) throw new Error('Canvas is not available in this browser');
   ctx.drawImage(source, r.x, r.y, r.w, r.h, 0, 0, canvas.width, canvas.height);
-  if (enhance) {
-    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    enhancePixels(img.data);
-    ctx.putImageData(img, 0, 0);
-  }
   return canvas;
 }
 
 /** Decodes a picked photo (respecting its EXIF rotation) into a canvas. */
-export async function fileToCanvas(file: Blob, enhance = true): Promise<HTMLCanvasElement> {
+export async function fileToCanvas(file: Blob): Promise<HTMLCanvasElement> {
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
   try {
-    return toCanvas(bitmap, bitmap.width, bitmap.height, undefined, enhance);
+    return toCanvas(bitmap, bitmap.width, bitmap.height);
   } finally {
     bitmap.close();
   }
