@@ -53,13 +53,17 @@ barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutritio
 
 ### Matcher (`matcher/matcher.ts`)
 
-Runs three passes, with later passes skipping ranges already taken: prefixed codes (`E330`, `INS 471`) plus the comma/"and" list that follows them; bare numbers, only inside all-number brackets (`(322, 471)`, `[503(ii) & 500(ii)]`) or after a class word (`Emulsifier 322`, see `CLASS`); then names, via the alias regex that `buildIndex` generates from additive names. Matches carry offsets into the original text, which `ui/Highlighted.tsx` uses, so do not normalise the text before matching.
+Runs four passes, with later passes skipping ranges already taken: prefixed codes (`E330`, `INS 471`) plus the comma/"and" list that follows them; bare numbers, only inside all-number brackets (`(322, 471)`, `[503(ii) & 500(ii)]`) or after a class word (`Emulsifier 322`, see `CLASS`); then US colour names (`Yellow 6` is E110, from FDA's list in `data/usColours.ts`); then names, via the alias regex that `buildIndex` generates from additive names. Matches carry offsets into the original text, which `ui/Highlighted.tsx` uses, so do not normalise the text before matching.
 
 Invariants: codes match whole (E100 never inside E1000), and unknown codes are reported only when prefixed or straight after a class word. `label-test/matcher.test.ts` runs the matcher on the typed-out text of real packs. Names prone to false hits go in `NAME_STOPLIST` in `data/index.ts`.
 
 ### Nutrition (`nutrition/`)
 
 `summary.ts` turns the facts into the rows the results page shows, and `form.ts` handles the text boxes on the check page. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
+
+### Compare (`compare/`)
+
+`comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
 
 ### Dataset (`public/data/additives.json`)
 

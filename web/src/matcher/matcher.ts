@@ -1,5 +1,6 @@
 import { aliasLookup, type AdditiveIndex } from '../data/index';
 import type { Additive } from '../data/types';
+import { US_COLOURS } from '../data/usColours';
 
 export interface Match {
   additive: Additive;
@@ -54,6 +55,11 @@ const CLASS_BRACKET = new RegExp(
 );
 const ENDS_WITH_CLASS = new RegExp(`(?<![a-z])${CLASS}(?:\\s+of\\s+vegetable\\s+origin)?\\s*[:\\u2013-]?\\s*$`, 'i');
 const BARE_NUMBER = new RegExp(BARE_CODE, 'gi');
+// US names for colours: "Yellow 6", "FD&C Yellow No. 6". Not "Red 3%" or "Red 3.5".
+const US_COLOUR = new RegExp(
+  `(?<![a-z0-9])(?:fd\\s*&\\s*c\\s+)?(${[...new Set(US_COLOURS.map((c) => c.name.split(' ')[0]))].join('|')})\\s+(?:no\\.?\\s*|#\\s*)?(\\d{1,2})(?![0-9a-z]|[.,]\\d)${UNIT}`,
+  'gi',
+);
 /** How far to look for the closing bracket, which text readers sometimes miss. */
 const MAX_BRACKET = 120;
 
@@ -135,7 +141,18 @@ export function findAdditives(text: string, index: AdditiveIndex): MatchResult {
     addBareCodes(from, bracketEnd(text, from), false);
   }
 
-  // 3. Names ("Citric acid"), outside anything already matched by code.
+  // 3. US colour names, which carry a number but are not codes.
+  for (const u of text.matchAll(US_COLOUR)) {
+    const name = `${u[1]} ${u[2]}`.toLowerCase();
+    const code = US_COLOURS.find((c) => c.name.toLowerCase() === name)?.code;
+    const additive = code && index.byCode.get(code);
+    const range = { start: u.index, end: u.index + u[0].length };
+    if (!additive || overlaps(range, taken)) continue;
+    matches.push({ additive, via: 'name', ...range, text: u[0] });
+    taken.push(range);
+  }
+
+  // 4. Names ("Citric acid"), outside anything already matched by code.
   if (index.aliasPattern) {
     index.aliasPattern.lastIndex = 0;
     for (const n of text.matchAll(index.aliasPattern)) {

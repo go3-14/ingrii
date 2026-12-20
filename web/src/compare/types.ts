@@ -37,6 +37,8 @@ export interface Comparison {
   /** Biggest difference first. Rows with a missing value come last. */
   rows: MeasureRow[];
   colours: { a: NamedAdditive[]; b: NamedAdditive[] };
+  /** The label mentions colour but none could be matched: never show this as "none". */
+  colourUnmatched: { a: boolean; b: boolean };
   /** First item of each ingredient list. `same` is `null` when either list is empty. */
   mainIngredient: { a: string | null; b: string | null; same: boolean | null };
   /** Plain sentences the screen shows above the results. */
