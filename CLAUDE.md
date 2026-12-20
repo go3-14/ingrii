@@ -72,6 +72,10 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 `comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
 
+### Share picture (`share/`)
+
+`card.ts` decides what goes on the picture and where, with no canvas, so tests can check that nothing overlaps. `draw.ts` draws it and `ui/ShareDialog.tsx` shows it before it is sent. Never put anything from the profile on it (flags, allergens, halal): `ShareInput` has no field for them on purpose. Barcode results must credit Open Food Facts.
+
 ### Lessons and claim check (`lessons/`, `claims/`)
 
 `lessons.ts` holds the lessons, whose quotes come from the two regulations in `CLAIM_SOURCES`, and `samplePack.ts` the invented pack; a lesson with no source stays empty (`needs-source`). `claims.ts` sets a front-of-pack claim beside FSSAI's rule and the label's facts, and never says a claim is right or wrong. `ingredients.ts` reads the list as nested items and leaves out claims, dates and flavours; add new words to the searches in `claims.ts`, with what they must not match. In both, every statement carries the regulation's exact words in `evidence`.
