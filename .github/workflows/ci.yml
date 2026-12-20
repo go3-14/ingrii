@@ -23,5 +23,27 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      # The build downloads the OCR language file first (scripts/prepare-ocr-assets.mjs).
+      # The build downloads the label reading models first (scripts/prepare-ocr-assets.mjs).
       - run: npm run build
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  # Puts what was just checked on GitHub Pages. Only for `main`.
+  deploy:
+    if: github.event_name == 'push'
+    needs: web
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

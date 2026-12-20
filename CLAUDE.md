@@ -38,7 +38,7 @@ npm run format           # prettier --write
 
 Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs browser` (the app's own scan code in Chromium, about a minute). Passing a Claude model ID instead of `browser` sends the photos to the Claude API and costs money.
 
-CI runs format:check, lint, typecheck, test and build on every PR. Changes go on a branch with a PR into `main`.
+CI runs format:check, lint, typecheck, test and build on every PR. Changes go on a branch with a PR into `main`. Every push to `main` that passes is published to https://go3-14.github.io/ingrii/ by the `deploy` job in `ci.yml`.
 
 `dev` and `build` first run `scripts/prepare-ocr-assets.mjs`, which downloads the PP-OCRv6 tiny models (about 6 MB, needs network the first time) from a fixed version, checks their hashes and puts them in the git-ignored `public/ocr/`. Vite bundles the engine (`.wasm`) from `node_modules`.
 

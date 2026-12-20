@@ -69,6 +69,20 @@ p {
   white-space: nowrap;
 }
 
+/* Shown on every screen until the wording has been reviewed */
+.testbar {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 6px 16px;
+  background: var(--check-bg);
+  color: var(--check-fg);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+}
+
 /* App shell: bottom tabs on phones, a left rail on wide screens */
 .shell {
   height: 100%;
