@@ -26,8 +26,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Lessons** (`web/src/lessons/lessons.ts`)
 
-- With a nutrition table, `lessonsFor` never offers the fat or ingredient order lessons.
-- The percentage rule leaves out the exceptions in Regulation 5(2)(g).
+- The wording of all five lessons is a draft that nobody has reviewed yet.
 
 **Compare** (`web/src/compare/colours.ts`)
 

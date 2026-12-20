@@ -3,7 +3,7 @@ import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom'
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
 import { WORD_SOURCES, findWords } from '../data/words';
-import { lessonsFor } from '../lessons/lessons';
+import { LESSONS_SHOWN, lessonsFor, type Lesson } from '../lessons/lessons';
 import { findAdditives } from '../matcher/matcher';
 import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
@@ -16,6 +16,21 @@ import { Tag } from '../ui/Tag';
 import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
 
 const ORDER: Record<FlagLevel, number> = { avoid: 0, check: 1, none: 2 };
+
+function LessonRows({ lessons }: { lessons: Lesson[] }) {
+  return (
+    <div className="rows">
+      {lessons.map((l) => (
+        <Link key={l.id} to={`/learn/${l.id}`} className="row">
+          <span className="grow">
+            <span className="name">{l.title}</span>
+            <span className="sub">{l.summary}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export function ResultsPage() {
   const { scan, setScan, setDraft, index, dataError, profile } = useApp();
@@ -46,7 +61,7 @@ export function ResultsPage() {
         ? lessonsFor({
             hasText: scan.text.trim().length > 0,
             hasNutrition: Boolean(scan.nutrition),
-            hasServing: Boolean(scan.pack.servingSize),
+            perServing: scan.nutrition?.basis === 'serving',
             wordKinds: words.map((w) => w.kind),
           })
         : [],
@@ -186,16 +201,13 @@ export function ResultsPage() {
           {lessons.length > 0 && (
             <>
               <h2 className="h2">Learn what this label shows</h2>
-              <div className="rows">
-                {lessons.map((l) => (
-                  <Link key={l.id} to={`/learn/${l.id}`} className="row">
-                    <span className="grow">
-                      <span className="name">{l.title}</span>
-                      <span className="sub">{l.summary}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
+              <LessonRows lessons={lessons.slice(0, LESSONS_SHOWN)} />
+              {lessons.length > LESSONS_SHOWN && (
+                <details className="morelessons">
+                  <summary>More lessons for this label ({lessons.length - LESSONS_SHOWN})</summary>
+                  <LessonRows lessons={lessons.slice(LESSONS_SHOWN)} />
+                </details>
+              )}
             </>
           )}
           {pair && (

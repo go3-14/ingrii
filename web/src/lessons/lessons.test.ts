@@ -36,7 +36,7 @@ describe('lessons data', () => {
 
 describe('every lesson link resolves', () => {
   it('finds the lesson for each id used by lessonsFor', () => {
-    const all: ScanFacts = { hasText: true, hasNutrition: true, hasServing: true, wordKinds: ['sugar', 'fat'] };
+    const all: ScanFacts = { hasText: true, hasNutrition: true, perServing: false, wordKinds: ['sugar', 'fat'] };
     for (const l of lessonsFor(all)) expect(lessonById(l.id)).toBe(l);
   });
   it('finds the lesson for each line of the sample pack', () => {
@@ -47,7 +47,7 @@ describe('every lesson link resolves', () => {
 });
 
 describe('lessonsFor', () => {
-  const none: ScanFacts = { hasText: false, hasNutrition: false, hasServing: false, wordKinds: [] };
+  const none: ScanFacts = { hasText: false, hasNutrition: false, perServing: false, wordKinds: [] };
   it('offers nothing for an empty scan', () => {
     expect(lessonsFor(none)).toEqual([]);
   });
@@ -58,16 +58,23 @@ describe('lessonsFor', () => {
     const ids = lessonsFor({ ...none, hasNutrition: true }).map((l) => l.id);
     expect(ids.slice(0, 2)).toEqual(['serving-vs-100g', 'salt-vs-sodium']);
   });
-  it('offers the sugar lesson for a sugar word, even with no table', () => {
-    expect(lessonsFor({ ...none, hasText: true, wordKinds: ['sugar'] }).map((l) => l.id)).toContain('sugar-names');
+  it('puts the words on this label first, even with a nutrition table', () => {
+    const table = { ...none, hasText: true, hasNutrition: true };
+    const first = (f: Partial<ScanFacts>) => lessonsFor({ ...table, ...f })[0].id;
+    expect(first({ wordKinds: ['fat'] })).toBe('types-of-fat');
+    expect(first({ wordKinds: ['sugar'] })).toBe('sugar-names');
+    expect(first({})).toBe('ingredient-order');
+    expect(first({ perServing: true, wordKinds: ['sugar', 'fat'] })).toBe('serving-vs-100g');
   });
-  it('offers at most three, with no repeats, and never a lesson that is not written', () => {
-    const ids = lessonsFor({ hasText: true, hasNutrition: true, hasServing: true, wordKinds: ['sugar', 'fat'] }).map(
+  it('drops none of the lessons that fit, has no repeats, and never offers one that is not written', () => {
+    const ids = lessonsFor({ hasText: true, hasNutrition: true, perServing: true, wordKinds: ['sugar', 'fat'] }).map(
       (l) => l.id,
     );
-    expect(ids.length).toBeLessThanOrEqual(3);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).not.toContain('front-of-pack-claims');
+    expect([...ids].sort()).toEqual(
+      LESSONS.filter((l) => l.status === 'draft')
+        .map((l) => l.id)
+        .sort(),
+    );
   });
 });
 
