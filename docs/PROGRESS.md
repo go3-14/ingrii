@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 20 December 2026, with the sixth lesson.
+**Last updated:** 20 December 2026, with the share picture.
 
 ## Where each phase stands
 
@@ -14,7 +14,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs | Real pairs, with photos of both packs |
-| 6. Extras (#18) | Compare two scans (#9), claim check (#8) | Wording review of the claim check. Share (#10), send us a pack (#11) |
+| 6. Extras (#18) | Compare two scans (#9), claim check (#8), share picture (#10) | Wording review of the claim check. Send us a pack (#11) |
 | 7. Public launch (#19) | Nothing yet | Everything |
 
 ## Known problems
@@ -40,6 +40,11 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 - The reader in the app is PaddleOCR (PP-OCRv6 tiny). On our test photos it gets 54% of nutrition numbers right, with 12 wrong. The old one got 17%, with 33 wrong. The target is about 95%, so the check step still matters. See `web/label-test/README.md`.
 - Not tried on a real phone yet: speed, memory and the live camera are unknown. The first use downloads about 10 MB.
+
+**Share picture** (`web/src/share/`)
+
+- Not tried on a real phone or in a WhatsApp chat yet.
+- It prints the site address only on a public https site, so no address shows until the app is hosted.
 
 ## Decisions
 

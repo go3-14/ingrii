@@ -10,9 +10,11 @@ import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { pairFor } from '../compare/pairs';
 import { saveScan } from '../state/history';
+import { publicSite } from '../share/card';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
+import { ShareDialog } from '../ui/ShareDialog';
 import { Tag } from '../ui/Tag';
 import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
 
@@ -37,6 +39,8 @@ export function ResultsPage() {
   const { scan, setScan, setDraft, index, dataError, profile } = useApp();
   const navigate = useNavigate();
   const open = useMatch('/results/:code');
+  /** When the share picture was asked for. */
+  const [sharing, setSharing] = useState<Date | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const result = useMemo(() => (scan && index ? findAdditives(scan.text, index) : null), [scan, index]);
@@ -90,19 +94,6 @@ export function ResultsPage() {
     setToast(m);
     setTimeout(() => setToast(null), 2500);
   };
-  async function share() {
-    const list = rows.map((r) => `${r.additive.code} ${r.additive.name}`).join(', ') || 'no additives found';
-    const text = `Ingrii: ${scan?.title}. ${list}.`;
-    try {
-      if (navigator.share) await navigator.share({ title: 'Ingrii', text });
-      else {
-        await navigator.clipboard.writeText(text);
-        say('Copied to clipboard');
-      }
-    } catch {
-      /* the user closed the share sheet */
-    }
-  }
   function edit() {
     setDraft(scan);
     navigate('/check');
@@ -136,7 +127,7 @@ export function ResultsPage() {
               <BackIcon />
             </button>
             <span>{scan.source === 'sample' ? 'Made-up example' : SOURCE_LABEL[scan.source]}</span>
-            <button className="iconbtn" onClick={() => void share()} aria-label="Share result">
+            <button className="iconbtn" onClick={() => setSharing(new Date())} aria-label="Share result">
               <ShareIcon size={22} />
             </button>
           </div>
@@ -276,6 +267,22 @@ export function ResultsPage() {
       <section className="split-detail">
         {open ? <Outlet /> : <div className="placeholder">Select an additive to see its details</div>}
       </section>
+      {sharing && (
+        <ShareDialog
+          onClose={() => setSharing(null)}
+          input={{
+            name: scan.title && scan.title !== SOURCE_LABEL[scan.source] ? scan.title : null,
+            madeUp: scan.source === 'sample',
+            fromOpenFoodFacts: scan.source === 'barcode',
+            date: sharing,
+            site: publicSite(window.location),
+            nutrition,
+            // In the order of the label: the order on this page depends on the person's profile.
+            additives: scan.text ? result.additives.map((a) => ({ code: a.code, name: a.name, job: jobsOf(a) })) : null,
+            unknownCodes: result.unknownCodes,
+          }}
+        />
+      )}
       {toast && (
         <div className="toast" role="status">
           {toast}
