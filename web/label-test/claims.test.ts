@@ -38,6 +38,11 @@ describe('claim check on real packs', () => {
     expect(fact('7622202225512', 'no-added-sugar', 'Sugar ingredients named')).toBe('Sugar (2nd), Invert Sugar (5th)');
     expect(fact('8901499009043', 'no-added-sugar', 'Added sugars per 100 g')).toBe('27 g');
   });
+  it('real fruit: finds the fruit and not the flavours', () => {
+    expect(fact('8901764092206', 'real-fruit', 'Fruit named')).toBe('MANGO PULP (2nd, 19.5%)');
+    expect(fact('8901030831690', 'real-fruit', 'Fruit named')).toBe('MIXED FRUIT PULP BLEND (2nd, 60%)');
+    expect(fact('8906059636936', 'real-fruit', 'Fruit named')).toBe('None');
+  });
   it('high protein: shows protein per 100 g from the table', () => {
     expect(fact('8901499009043', 'high-protein', 'Protein per 100 g')).toBe('9 g');
   });
