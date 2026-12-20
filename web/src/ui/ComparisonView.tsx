@@ -10,8 +10,8 @@ export interface Side {
 
 const amount = (n: number | null) => (n === null ? 'Not listed' : formatGrams(n));
 
-function Colours({ list, unmatched }: { list: NamedAdditive[]; unmatched: boolean }) {
-  if (list.length === 0) {
+function Colours({ list, names, unmatched }: { list: NamedAdditive[]; names: string[]; unmatched: boolean }) {
+  if (list.length === 0 && names.length === 0) {
     return (
       <span className="cmp-missing">
         {unmatched ? 'The label mentions colour, but we could not match it' : 'None found in our data'}
@@ -23,6 +23,11 @@ function Colours({ list, unmatched }: { list: NamedAdditive[]; unmatched: boolea
       {list.map((c) => (
         <span key={c.code} className="cmp-line">
           {c.code} {c.name}
+        </span>
+      ))}
+      {names.map((n) => (
+        <span key={n} className="cmp-line">
+          {n} <span className="cmp-missing">(named on the label, not in our data)</span>
         </span>
       ))}
     </>
@@ -88,17 +93,18 @@ export function ComparisonView({ a, b, result }: { a: Side; b: Side; result: Com
             Colours
           </span>
           <span role="cell">
-            <Colours list={result.colours.a} unmatched={result.colourUnmatched.a} />
+            <Colours list={result.colours.a} names={result.colourNames.a} unmatched={result.colourUnmatched.a} />
           </span>
           <span role="cell">
-            <Colours list={result.colours.b} unmatched={result.colourUnmatched.b} />
+            <Colours list={result.colours.b} names={result.colourNames.b} unmatched={result.colourUnmatched.b} />
           </span>
         </div>
       </div>
       <p className="note">
         Amounts are worked out from what each label prints. “Same” means within 0.1 g, or within 0.01 g for salt. “Not
-        listed” means the label or reading did not give it, not that it is zero. Colours are those in our additive data,
-        so a colour we do not hold may be missing. US names such as “Yellow 6” are matched using{' '}
+        listed” means the label or reading did not give it, not that it is zero. Colours are those in our additive data
+        and those the label names as colours, so a colour that neither names may be missing. US names such as “Yellow 6”
+        are matched using{' '}
         <a href={US_COLOURS_SOURCE.url} target="_blank" rel="noopener noreferrer">
           the US FDA’s list
         </a>

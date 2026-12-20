@@ -46,8 +46,37 @@ describe('coloursIn', () => {
     expect(codes('Colour: 143, Preservative (211), Emulsifier 322')).toEqual(['E143']);
   });
   it('says when a colour is mentioned but not matched, instead of none', () => {
-    expect(coloursIn('Sugar, Colour (Mystery Purple)', index)).toEqual({ found: [], unmatched: true });
-    expect(coloursIn('Sugar, Salt', index)).toEqual({ found: [], unmatched: false });
+    expect(coloursIn('Sugar, Contains added colour', index)).toEqual({ found: [], named: [], unmatched: true });
+    expect(coloursIn('Sugar, Salt', index)).toEqual({ found: [], named: [], unmatched: false });
+  });
+
+  const named = (text: string) => coloursIn(text, index).named;
+  it('keeps colours written only as words, as printed, without a code', () => {
+    expect(named('Sugar, Caramel Color, Salt')).toEqual(['Caramel Color']);
+    expect(named('Sugar, Colour (Caramel IV), Salt')).toEqual(['Caramel IV']);
+    expect(named('Wheat, Natural Colour (Beta-Carotene), Sugar')).toEqual(['Beta-Carotene']);
+    expect(named('Contains Added Natural Colours (Caramel)')).toEqual(['Caramel']);
+    expect(named('Sugar, Colour: Paprika Extract, Salt')).toEqual(['Paprika Extract']);
+    expect(named('Rice, Turmeric (for colour), Salt')).toEqual(['Turmeric']);
+    expect(named('Sugar, Colour (Mystery Purple)')).toEqual(['Mystery Purple']);
+    expect(coloursIn('Sugar, Caramel Color', index).unmatched).toBe(false);
+  });
+
+  it('counts a matched additive the label calls a colour after its name', () => {
+    expect(codes('Sugar, Annatto (color), Salt')).toEqual(['E160b']);
+    expect(codes('Sugar, Titanium dioxide (colour)')).toEqual(['E171']);
+    expect(named('Sugar, Annatto (color), Salt')).toEqual([]);
+  });
+
+  it('does not list a matched colour again as a name', () => {
+    expect(named('Sugar, Colours (Curcumin, Paprika Extract)')).toEqual(['Paprika Extract']);
+    expect(named('Sugar, Artificial Colors (Red 40, Yellow 5)')).toEqual([]);
+    expect(named('Sugar, Colour (150d)')).toEqual([]);
+  });
+
+  it('does not take other words for colours', () => {
+    expect(named('Sugar, Salt, Contains added colour. Colour may vary.')).toEqual([]);
+    expect(named('Sugar, Salt, Spices (Chilli, Coriander)')).toEqual([]);
   });
   it('finds the same dye on both sides of the orange drink example', () => {
     const pair = EXAMPLE_PAIRS.find((p) => p.id === 'example-orange-drink')!;
