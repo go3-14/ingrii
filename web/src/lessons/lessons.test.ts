@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { WORDS } from '../data/words';
-import { LESSONS, lessonById, lessonsFor, type ScanFacts } from './lessons';
+import { LESSONS, lessonById, lessonSources, lessonsFor, type ScanFacts } from './lessons';
 import { SAMPLE_PACK } from './samplePack';
 
 describe('lessons data', () => {
@@ -16,6 +16,11 @@ describe('lessons data', () => {
         expect(p.evidence.length, `${l.id}: ${p.text}`).toBeGreaterThan(10);
       }
     }
+  });
+  it('names every regulation a lesson quotes, once', () => {
+    const sources = (id: string) => lessonSources(lessonById(id)!).map((x) => x.url);
+    expect(sources('front-of-pack-claims')).toHaveLength(2);
+    expect(sources('salt-vs-sodium')).toHaveLength(1);
   });
   it('leaves a lesson with no source empty rather than guessing', () => {
     for (const l of LESSONS.filter((x) => x.status === 'needs-source')) expect(l.points).toEqual([]);
@@ -36,7 +41,13 @@ describe('lessons data', () => {
 
 describe('every lesson link resolves', () => {
   it('finds the lesson for each id used by lessonsFor', () => {
-    const all: ScanFacts = { hasText: true, hasNutrition: true, perServing: false, wordKinds: ['sugar', 'fat'] };
+    const all: ScanFacts = {
+      hasText: true,
+      hasNutrition: true,
+      perServing: false,
+      hasClaim: true,
+      wordKinds: ['sugar', 'fat'],
+    };
     for (const l of lessonsFor(all)) expect(lessonById(l.id)).toBe(l);
   });
   it('finds the lesson for each line of the sample pack', () => {
@@ -47,12 +58,15 @@ describe('every lesson link resolves', () => {
 });
 
 describe('lessonsFor', () => {
-  const none: ScanFacts = { hasText: false, hasNutrition: false, perServing: false, wordKinds: [] };
+  const none: ScanFacts = { hasText: false, hasNutrition: false, perServing: false, hasClaim: false, wordKinds: [] };
   it('offers nothing for an empty scan', () => {
     expect(lessonsFor(none)).toEqual([]);
   });
-  it('offers ingredient order for a label with text only', () => {
-    expect(lessonsFor({ ...none, hasText: true }).map((l) => l.id)).toEqual(['ingredient-order']);
+  it('offers ingredient order, then claims, for a label with text only', () => {
+    expect(lessonsFor({ ...none, hasText: true }).map((l) => l.id)).toEqual([
+      'ingredient-order',
+      'front-of-pack-claims',
+    ]);
   });
   it('offers the serving and salt lessons when there is a nutrition table', () => {
     const ids = lessonsFor({ ...none, hasNutrition: true }).map((l) => l.id);
@@ -64,12 +78,17 @@ describe('lessonsFor', () => {
     expect(first({ wordKinds: ['fat'] })).toBe('types-of-fat');
     expect(first({ wordKinds: ['sugar'] })).toBe('sugar-names');
     expect(first({})).toBe('ingredient-order');
+    expect(first({ hasClaim: true, wordKinds: ['sugar'] })).toBe('front-of-pack-claims');
     expect(first({ perServing: true, wordKinds: ['sugar', 'fat'] })).toBe('serving-vs-100g');
   });
   it('drops none of the lessons that fit, has no repeats, and never offers one that is not written', () => {
-    const ids = lessonsFor({ hasText: true, hasNutrition: true, perServing: true, wordKinds: ['sugar', 'fat'] }).map(
-      (l) => l.id,
-    );
+    const ids = lessonsFor({
+      hasText: true,
+      hasNutrition: true,
+      perServing: true,
+      hasClaim: false,
+      wordKinds: ['sugar', 'fat'],
+    }).map((l) => l.id);
     expect([...ids].sort()).toEqual(
       LESSONS.filter((l) => l.status === 'draft')
         .map((l) => l.id)

@@ -1,6 +1,6 @@
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { WORDS } from '../data/words';
-import { LESSON_SOURCE, lessonById } from '../lessons/lessons';
+import { lessonById, lessonSources } from '../lessons/lessons';
 import { BackIcon } from '../ui/icons';
 
 export function LessonPage() {
@@ -42,13 +42,16 @@ export function LessonPage() {
           ))}
         </div>
       )}
-      <p className="note">
-        Source:{' '}
-        <a href={LESSON_SOURCE.url} target="_blank" rel="noopener noreferrer">
-          {LESSON_SOURCE.title}
-        </a>
-        , checked {LESSON_SOURCE.checked}. This is information, not advice.
-      </p>
+      {lessonSources(lesson).map((s) => (
+        <p key={s.url} className="note">
+          Source:{' '}
+          <a href={s.url} target="_blank" rel="noopener noreferrer">
+            {s.title}
+          </a>
+          , checked {s.checked}. {s.note}
+        </p>
+      ))}
+      <p className="note">This is information, not advice.</p>
       <Link to="/learn" className="btn ghost">
         All lessons
       </Link>

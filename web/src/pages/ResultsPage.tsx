@@ -3,6 +3,7 @@ import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom'
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
 import { WORD_SOURCES, findWords } from '../data/words';
+import { detectClaims } from '../claims/claims';
 import { LESSONS_SHOWN, lessonsFor, type Lesson } from '../lessons/lessons';
 import { findAdditives } from '../matcher/matcher';
 import { summarise } from '../nutrition/summary';
@@ -61,6 +62,7 @@ export function ResultsPage() {
         ? lessonsFor({
             hasText: scan.text.trim().length > 0,
             hasNutrition: Boolean(scan.nutrition),
+            hasClaim: detectClaims(scan.text).length > 0,
             perServing: scan.nutrition?.basis === 'serving',
             wordKinds: words.map((w) => w.kind),
           })
