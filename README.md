@@ -27,7 +27,7 @@ The first `dev` or `build` downloads the label reading models (PP-OCRv6 tiny, ab
 | `npm test` | Unit tests (Vitest) |
 | `npm run typecheck` / `npm run lint` / `npm run format:check` | TypeScript, oxlint, Prettier |
 
-CI runs the same checks on every pull request (`.github/workflows/ci.yml`), and publishes `main` to the [test version](https://go3-14.github.io/ingrii/).
+CI runs the same checks on every pull request (`.github/workflows/ci.yml`), and publishes `main` to the [test version](https://gopi.is-a.dev/ingrii/).
 
 ## How it works
 

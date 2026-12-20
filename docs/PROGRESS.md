@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 21 December 2026, after the app went online.
+**Last updated:** 21 December 2026, after the privacy page and report links.
 
 ## Where each phase stands
 
@@ -15,7 +15,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs | Real pairs, with photos of both packs |
 | 6. Extras (#18) | Compare two scans (#9), claim check (#8), share picture (#10) | Wording review of the claim check. Send us a pack (#11) |
-| 7. Public launch (#19) | Nothing yet | Everything |
+| 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
 ## Known problems
 
@@ -40,6 +40,11 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 - The reader in the app is PaddleOCR (PP-OCRv6 tiny). On our test photos it gets 54% of nutrition numbers right, with 12 wrong. The old one got 17%, with 33 wrong. The target is about 95%, so the check step still matters. See `web/label-test/README.md`.
 - Not tried on a real phone yet: speed, memory and the live camera are unknown. The first use downloads about 10 MB.
+
+**Privacy and reports** (`web/src/pages/PrivacyPage.tsx`, `web/src/report/`)
+
+- The privacy page is a draft with no legal review, and says so.
+- Reporting a mistake needs a GitHub account. People without one cannot report yet.
 
 **Share picture** (`web/src/share/`)
 
@@ -67,8 +72,9 @@ For a person:
 1. Try the online test version on real phones: speed, memory, the live camera, and sharing to WhatsApp.
 2. Take about 10 clear phone photos of Indian packs (ingredients and nutrition table), so the reader can be scored on them.
 3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
+4. Read the privacy page (`/privacy`) and check every statement against how you use the app.
 
-For Claude, in one pull request:
+For Claude:
 
-1. A privacy page, and a "report a mistake" link that works from every result (#19). Today only additive pages have one.
-2. Replace the old `go3-14.github.io/ingrii` links in `README.md` and `CLAUDE.md` with the address above.
+1. A way to report a mistake without a GitHub account (for example an email address or a form), once the maintainers choose one.
+2. Colours written only as words, before adding a real India vs abroad pair.

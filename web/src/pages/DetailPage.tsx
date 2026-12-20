@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { flagAdditive } from '../analysis/flags';
 import { jobsOf } from '../data/index';
 import type { HalalStatus } from '../data/types';
+import { reportUrl } from '../report/report';
 import { useApp } from '../state/context';
 import { SourcedFacts } from '../ui/SourcedFacts';
 import { AlertIcon, BackIcon } from '../ui/icons';
@@ -11,7 +12,6 @@ const HALAL_LABEL: Record<HalalStatus, string> = {
   doubtful: 'Halal status doubtful',
   'not-halal': 'Not halal',
 };
-const REPO = 'https://github.com/go3-14/ingrii';
 
 export function DetailPage() {
   const { code = '' } = useParams();
@@ -38,9 +38,12 @@ export function DetailPage() {
   const digits = a.code.slice(1);
   const { india } = a;
   const data = index.india;
-  const report =
-    `${REPO}/issues/new?title=${encodeURIComponent(`Data error: ${a.code} ${a.name}`)}` +
-    `&body=${encodeURIComponent(`Additive: ${a.code} ${a.name}\nDataset version: ${data?.dataVersion ?? index.version}\n\nWhat is wrong:\n`)}`;
+  const report = reportUrl({
+    kind: 'additive',
+    code: a.code,
+    name: a.name,
+    dataVersion: data?.dataVersion ?? index.version,
+  });
 
   return (
     <article>

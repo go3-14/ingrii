@@ -6,6 +6,7 @@ import { DetailPage } from './pages/DetailPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPage } from './pages/LessonPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ResultsPage } from './pages/ResultsPage';
 import { SamplesPage } from './pages/SamplesPage';
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="compare/:id" element={<ComparePage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="profile" element={<ProfilePage />} />
+            <Route path="privacy" element={<PrivacyPage />} />
             <Route path="*" element={<div className="center">Page not found</div>} />
           </Route>
         </Routes>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { ALLERGENS } from '../analysis/flags';
 import { ALLERGEN_IDS, type AllergenId } from '../analysis/profile';
@@ -148,7 +149,9 @@ export function ProfilePage() {
           </span>
         </div>
       </div>
-      <p className="note">Your profile stays on this phone. No account needed.</p>
+      <p className="note">
+        Your profile stays on this phone. No account needed. <Link to="/privacy">Privacy</Link>
+      </p>
     </div>
   );
 }
