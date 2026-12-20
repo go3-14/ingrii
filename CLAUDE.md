@@ -99,6 +99,10 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 - FSSAI's site often returns 502 to `curl`; the web-fetch tool has worked for files under 10 MB.
 - "Listed by FSSAI" is not a health verdict, and the tables carry limits and conditions that we do not store. Absence from the data does not mean an additive is banned.
 
+### Review marks (`src/data/reviews.ts`)
+
+An additive `about` line or a word explanation counts as checked only when `reviews.ts` holds its exact text, entered by a person who compared it with the source. Every other one is shown with `UNCHECKED`. Never add an entry on a person's behalf: only they can say they checked it. Changing a checked text makes `reviews.test.ts` fail until it is checked again.
+
 ### Ingredient words (`src/data/words.ts`)
 
 Plain explanations of words such as maida, palmolein and "nature identical", with `findWords(text)` to locate them by offset. Each has an official definition, with the source's exact words in `evidence`: FSSAI first, then EU or US law where FSSAI has no definition. Say what a thing is, never whether it is good or bad. Each `pattern` must have no capturing groups, because `findWords` tells words apart by group number.

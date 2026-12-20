@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { UNCHECKED, wordChecked } from '../data/reviews';
 import { WORDS } from '../data/words';
 import { lessonById, lessonSources } from '../lessons/lessons';
 import { BackIcon } from '../ui/icons';
@@ -38,6 +39,7 @@ export function LessonPage() {
               <span className="grow">
                 <span className="name">{w.term}</span>
                 <span className="say">{w.text}</span>
+                {!wordChecked(w.id, w.text) && <span className="sub">{UNCHECKED}</span>}
               </span>
             </div>
           ))}
