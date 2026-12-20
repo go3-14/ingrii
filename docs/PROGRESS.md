@@ -62,6 +62,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 - Additive data is based on foods sold in India, with FSSAI documents first. This replaced the format proposed in #2.
 - Unsourced facts from the older data are hidden.
 - Made-up pairs are never labelled as confirmed or checked.
+- Mistake reports go through GitHub issues while only testers use the app. Before the public launch, add an email link, so people without a GitHub account can report (decided 21 December 2026). The address is not chosen yet.
 
 **Open, for both maintainers:** whether PaddleOCR is good enough to keep, and whether photos may ever go to an AI service (#13).
 
@@ -76,5 +77,5 @@ For a person:
 
 For Claude:
 
-1. A way to report a mistake without a GitHub account (for example an email address or a form), once the maintainers choose one.
+1. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.
 2. Colours written only as words, before adding a real India vs abroad pair.
