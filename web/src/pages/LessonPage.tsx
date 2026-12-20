@@ -2,6 +2,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { WORDS } from '../data/words';
 import { lessonById, lessonSources } from '../lessons/lessons';
 import { BackIcon } from '../ui/icons';
+import { reportUrl } from '../report/report';
 
 export function LessonPage() {
   const { id } = useParams();
@@ -51,7 +52,16 @@ export function LessonPage() {
           , checked {s.checked}. {s.note}
         </p>
       ))}
-      <p className="note">This is information, not advice.</p>
+      <p className="note">
+        This is information, not advice.{' '}
+        <a
+          href={reportUrl({ kind: 'lesson', id: lesson.id, title: lesson.title })}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Report a mistake
+        </a>
+      </p>
       <Link to="/learn" className="btn ghost">
         All lessons
       </Link>

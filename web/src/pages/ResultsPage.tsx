@@ -10,6 +10,7 @@ import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { pairFor } from '../compare/pairs';
 import { saveScan } from '../state/history';
+import { reportUrl } from '../report/report';
 import { publicSite } from '../share/card';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
@@ -251,7 +252,34 @@ export function ResultsPage() {
               </p>
             </details>
           )}
-          <p className="note">Information, not medical advice. Tap an additive to see more and its sources.</p>
+          {scan.source === 'barcode' && (
+            <p className="note">
+              Product details from{' '}
+              <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">
+                Open Food Facts
+              </a>
+              , written by volunteers and shared under the{' '}
+              <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">
+                Open Database License
+              </a>
+              .
+            </p>
+          )}
+          <p className="note">
+            Information, not medical advice. Tap an additive to see more and its sources.{' '}
+            <a
+              href={reportUrl({
+                kind: 'result',
+                source: scan.source,
+                dataVersion: index.india?.dataVersion ?? index.version,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Report a mistake
+            </a>{' '}
+            · <Link to="/privacy">Privacy</Link>
+          </p>
         </div>
 
         <div className="actions">
