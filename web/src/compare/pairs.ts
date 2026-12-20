@@ -63,7 +63,7 @@ export const EXAMPLE_PAIRS: ProductPair[] = [
       name: 'Crunchy corn sticks (UK)',
       country: 'United Kingdom',
       foodType: 'savoury snack',
-      text: 'Corn Meal, Sunflower Oil, Salt, Sugar, Paprika Extract.',
+      text: 'Corn Meal, Sunflower Oil, Salt, Sugar, Paprika Powder.',
       nutrition: {
         basis: '100g',
         values: {
@@ -136,6 +136,12 @@ export const EXAMPLE_PAIRS: ProductPair[] = [
 ];
 
 export const ALL_PAIRS: ProductPair[] = [...CHECKED_PAIRS, ...EXAMPLE_PAIRS];
+
+/** How closely the two packs match, in words. A made-up pair is never called confirmed. */
+export function matchLabel(pair: ProductPair): string {
+  if (pair.example) return 'These packs are made up, to show how the comparison works.';
+  return pair.match === 'same' ? 'Same product, confirmed.' : 'Closest match, not confirmed as the same product.';
+}
 
 /** What is missing from a pair. Empty when it is complete. Used by the data test. */
 export function pairProblems(pair: ProductPair): string[] {

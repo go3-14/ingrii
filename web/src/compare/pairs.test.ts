@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndex } from '../data/index';
 import type { Dataset } from '../data/types';
 import { comparePacks } from './compare';
-import { ALL_PAIRS, CHECKED_PAIRS, EXAMPLE_PAIRS, pairFor, pairProblems, type ProductPair } from './pairs';
+import { ALL_PAIRS, CHECKED_PAIRS, EXAMPLE_PAIRS, matchLabel, pairFor, pairProblems, type ProductPair } from './pairs';
 
 const index = buildIndex({ version: 't', source: 't', additives: [] } as unknown as Dataset);
 
@@ -49,6 +49,20 @@ describe('pairProblems', () => {
     const p = real();
     p.abroad = { ...p.abroad, country: 'india' };
     expect(pairProblems(p)).toContain('both packs are from the same country');
+  });
+});
+
+describe('matchLabel', () => {
+  it('never calls a made-up pair confirmed', () => {
+    for (const p of EXAMPLE_PAIRS) {
+      expect(matchLabel(p)).toMatch(/made up/);
+      expect(matchLabel(p)).not.toMatch(/confirmed/);
+    }
+  });
+  it('says whether a real pair is confirmed', () => {
+    const real = { ...EXAMPLE_PAIRS[0], example: false };
+    expect(matchLabel({ ...real, match: 'same' })).toBe('Same product, confirmed.');
+    expect(matchLabel({ ...real, match: 'closest' })).toMatch(/not confirmed/);
   });
 });
 

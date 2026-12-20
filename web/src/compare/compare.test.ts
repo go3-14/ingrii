@@ -53,6 +53,14 @@ describe('comparePacks', () => {
     expect(row(c, 'saturatedFat').gap).toBeCloseTo(0.75);
   });
 
+  it('lists a row that counts as the same after one that differs, even when its share is bigger', () => {
+    const drink = (sugars: number, sodium: number) =>
+      pack({ nutrition: { basis: '100ml', values: values({ sugars, sodium }) } });
+    const c = comparePacks(drink(11.5, 12), drink(12.1, 15), index);
+    expect(row(c, 'salt').same).toBe(true);
+    expect(c.rows.slice(0, 2).map((r) => r.key)).toEqual(['sugars', 'salt']);
+  });
+
   it('shows packs that match as the same', () => {
     const c = comparePacks(pack({}), pack({}), index);
     expect(c.rows.every((r) => r.same)).toBe(true);
@@ -94,6 +102,12 @@ describe('comparePacks', () => {
     const r = row(comparePacks(uk, pack({}), index), 'salt');
     expect(r.a).toBeCloseTo(1);
     expect(r.same).toBe(true);
+  });
+
+  it('does not call different amounts of salt the same', () => {
+    const drink = (sodium: number) => pack({ nutrition: { basis: '100ml', values: values({ sodium }) } });
+    expect(row(comparePacks(drink(5), drink(44), index), 'salt').same).toBe(false);
+    expect(row(comparePacks(drink(5), drink(7), index), 'salt').same).toBe(true);
   });
 
   it('copes with no nutrition table at all', () => {
