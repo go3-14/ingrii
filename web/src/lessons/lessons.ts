@@ -1,4 +1,5 @@
-import { WORD_SOURCES, type IngredientWord } from '../data/words';
+import { CLAIM_SOURCES } from '../claims/claims';
+import type { IngredientWord } from '../data/words';
 
 /**
  * Short lessons on reading a label. Every statement rests on a source: `evidence` is the exact wording of
@@ -7,6 +8,8 @@ import { WORD_SOURCES, type IngredientWord } from '../data/words';
  */
 export interface LessonPoint {
   text: string;
+  /** The regulation it rests on. The labelling one when left out. */
+  source?: keyof typeof CLAIM_SOURCES;
   /** Where in the source, such as "Regulation 5(2)(b)". */
   ref: string;
   /** The exact words of the source. */
@@ -28,8 +31,12 @@ export interface Lesson {
   wordKind: IngredientWord['kind'] | null;
 }
 
-export const LESSON_SOURCE = WORD_SOURCES.labelling;
+/** The regulations this lesson quotes, each once. */
+export const lessonSources = (lesson: Lesson) =>
+  [...new Set(lesson.points.map((p) => p.source ?? 'labelling'))].map((id) => CLAIM_SOURCES[id]);
+
 const L = 'FSSAI Labelling and Display Regulations, 2020, version IX';
+const C = 'FSSAI Advertising and Claims Regulations, 2018, version IV';
 
 export const LESSONS: Lesson[] = [
   {
@@ -177,12 +184,60 @@ export const LESSONS: Lesson[] = [
   {
     id: 'front-of-pack-claims',
     title: 'Claims on the front of a pack',
-    summary: 'What words such as “no added sugar” are allowed to mean.',
+    summary: 'What words such as “no added sugar” and “low fat” have to mean.',
     minutes: 2,
-    status: 'needs-source',
-    // Not written yet: the rules for claims are in a different regulation that has not been read.
-    points: [],
-    tryIt: null,
+    status: 'draft',
+    points: [
+      {
+        source: 'claims',
+        text: 'FSSAI’s rule is that a claim must be truthful, clear and not misleading. For some claims it also sets what has to be true of the food.',
+        ref: `${C}, Regulation 4(1)`,
+        evidence:
+          'Claims must be truthful, unambiguous, meaningful, not misleading and help consumers to comprehend the information provided.',
+      },
+      {
+        source: 'claims',
+        text: '“No added sugar” means no sugar of any type was put in, and that covers honey, glucose and syrup. Ingredients that stand in for sugar, such as concentrated fruit juice or dried fruit paste, are not allowed either.',
+        ref: `${C}, Regulation 6(1)(a)(i) and (iii)`,
+        evidence:
+          'no sugars of any type have been added to the food (Examples: sucrose, glucose, honey, molasses, corn syrup, etc.); … the food contains no ingredients containing sugars that substitute for added sugars (Examples: non-reconstituted concentrated fruit juice, dried fruit paste, etc.);',
+      },
+      {
+        source: 'claims',
+        text: '“No added sugar” is not the same as no sugar. A food with its own sugars can carry the claim if it also says “contains naturally occurring sugars”, so read the total sugars line.',
+        ref: `${C}, Regulation 6(1)(b)`,
+        evidence:
+          'Claims regarding the non-addition of sugars to a food may also be made, where sugars are naturally present in the food, and in such case the following indication shall also appear on the label. … CONTAINS NATURALLY OCCURRING SUGARS',
+      },
+      {
+        source: 'claims',
+        text: '“Sugar free” is a different claim, about the total. It allows up to 0.5 g of sugars per 100 g or 100 ml.',
+        ref: `${C}, Regulation 5 and Schedule I, item 10 (Sugars), “Free”`,
+        evidence: 'The product contains not more than 0.5 g of sugars per 100 g for solids or 100 ml for liquids.',
+      },
+      {
+        source: 'claims',
+        text: '“Low fat” allows up to 3 g of fat per 100 g of a solid food, or 1.5 g per 100 ml of a liquid. You can check this against the total fat line.',
+        ref: `${C}, Regulation 5 and Schedule I, item 2 (Fat), “Low”`,
+        evidence: 'Not more than 3 g of fat per 100 g for solids, or 1.5 g of fat per 100 ml for liquids.',
+      },
+      {
+        source: 'claims',
+        text: '“Real”, “genuine” and “authentic” may be used only if the label also explains why the word is there. Look for that explanation.',
+        ref: `${C}, Regulation 9(2) and Schedule V, item 4`,
+        evidence:
+          'These terms may be used only if the label or advertisement also clarify in what way the overall quality is tangibly justified and why the particular term has been used.',
+      },
+      {
+        source: 'labelling',
+        text: 'For “multigrain” bread, FSSAI sets a minimum for the other grains: 20% (10% in the first year of enforcement), worked out on 100 g of flour. That is a rule for bread. We hold none for multigrain biscuits or noodles.',
+        ref: `${L}, table of breads and its notes`,
+        evidence:
+          'The Minimum amount of Specialty Ingredient in case of Multigrain Bread shall be minimum 10% in the 1st year of enforcement and thereafter it shall be 20%. … The calculation of specialty ingredient is on 100g flour basis.',
+      },
+    ],
+    tryIt:
+      'On the results page, pick a claim under “Check a claim on the front of the pack” to see it beside the facts on the label. Some words, such as “baked”, have no meaning set in the documents we hold, so go by the table and the ingredient list.',
     wordKind: null,
   },
 ];
@@ -195,6 +250,8 @@ export interface ScanFacts {
   hasNutrition: boolean;
   /** The table gives amounts per serving only. */
   perServing: boolean;
+  /** The text has a claim on it that the claim check knows. */
+  hasClaim: boolean;
   /** `kind` of each ingredient word found in the text. */
   wordKinds: IngredientWord['kind'][];
 }
@@ -209,9 +266,12 @@ export const LESSONS_SHOWN = 3;
 export function lessonsFor(facts: ScanFacts): Lesson[] {
   const ids: string[] = [];
   if (facts.perServing) ids.push('serving-vs-100g');
+  if (facts.hasClaim) ids.push('front-of-pack-claims');
   if (facts.wordKinds.includes('sugar')) ids.push('sugar-names');
   if (facts.wordKinds.includes('fat')) ids.push('types-of-fat');
   if (facts.hasText) ids.push('ingredient-order');
   if (facts.hasNutrition) ids.push('serving-vs-100g', 'salt-vs-sodium', 'sugar-names', 'types-of-fat');
+  // The front of the pack is seldom in the photo, so this fits any label, after the rest.
+  if (facts.hasText) ids.push('front-of-pack-claims');
   return [...new Set(ids)].map(lessonById).filter((l): l is Lesson => l?.status === 'draft');
 }

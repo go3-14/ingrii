@@ -21,7 +21,7 @@ export const SAMPLE_PACK = {
       area: 'front',
       text: 'Baked, not fried',
       lesson: 'front-of-pack-claims',
-      note: 'A claim on the front is the maker’s own wording. The lesson on claims is not written yet.',
+      note: 'We hold no FSSAI rule for what “baked” has to mean. The table below still shows the fat: 22 g in 100 g.',
     },
     {
       id: 'ingredients',

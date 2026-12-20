@@ -11,7 +11,7 @@ export function LearnPage() {
       </button>
       <h1 className="title">Learn to read a label</h1>
       <p className="note">
-        Short lessons, each resting on FSSAI’s labelling rules. The wording is a draft and has not been reviewed yet.
+        Short lessons, each resting on FSSAI’s rules. The wording is a draft and has not been reviewed yet.
       </p>
       <Link to="/learn/sample" className="row">
         <span className="grow">
