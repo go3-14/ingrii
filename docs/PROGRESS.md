@@ -3,13 +3,13 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 20 December 2026, with the claim check fixes.
+**Last updated:** 20 December 2026, with PaddleOCR in the app.
 
 ## Where each phase stands
 
 | Phase | Built | Still missing |
 | --- | --- | --- |
-| 1. Scan test (#13) | Test set, scorer, two on-device readers scored | Reader not chosen. Pack answers not checked by a person |
+| 1. Scan test (#13) | Test set, scorer, PaddleOCR in the app | Scores on our own phone photos. Pack answers not checked by a person |
 | 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Five lessons and the sample pack | Sixth lesson (front-of-pack claims). Wording review. Five readers try it |
@@ -38,7 +38,8 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Reading photos**
 
-- The reader in the app (tesseract.js) got 17% of nutrition numbers right on our test photos, with 33 wrong. PaddleOCR tiny got 51%, with 7 wrong. The target is about 95%. See `web/label-test/README.md`.
+- The reader in the app is PaddleOCR (PP-OCRv6 tiny). On our test photos it gets 54% of nutrition numbers right, with 12 wrong. The old one got 17%, with 33 wrong. The target is about 95%, so the check step still matters. See `web/label-test/README.md`.
+- Not tried on a real phone yet: speed, memory and the live camera are unknown. The first use downloads about 10 MB.
 
 ## Decisions
 
@@ -46,10 +47,10 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 - Unsourced facts from the older data are hidden.
 - Made-up pairs are never labelled as confirmed or checked.
 
-**Open, for both maintainers:** which label reader to use, and whether photos may ever go to an AI service (#13).
+**Open, for both maintainers:** whether PaddleOCR is good enough to keep, and whether photos may ever go to an AI service (#13).
 
 ## Next
 
-1. Fix the lesson problems above.
-2. Try PaddleOCR in the app, and score about 10 carefully taken phone photos.
+1. Take about 10 clear phone photos of Indian packs (ingredients and nutrition table) and score them.
+2. Try the app on a real phone: speed, memory and the live camera.
 3. Write the sixth lesson. Its sources are already in `web/src/claims/claims.ts`.

@@ -18,7 +18,7 @@ npm ci
 npm run dev        # http://localhost:5173  (the camera needs localhost or https)
 ```
 
-The first `dev` or `build` downloads the English OCR model (about 4 MB) from the official [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) repo and copies the OCR engine out of `node_modules` into `web/public/tesseract/` (git-ignored). See `web/scripts/prepare-ocr-assets.mjs`.
+The first `dev` or `build` downloads the label reading models (PP-OCRv6 tiny, about 6 MB, Apache-2.0) from a fixed version on [Hugging Face](https://huggingface.co/snowfluke/ppu-paddle-ocr-models), checks them and puts them in `web/public/ocr/` (git-ignored).
 
 | Command | What it does |
 | --- | --- |
@@ -32,7 +32,7 @@ CI runs the same checks on every pull request (`.github/workflows/ci.yml`).
 ## How it works
 
 ```
-photo or camera frame -> clean up (crop, greyscale, contrast) -> tesseract.js (in a worker, on-device)
+photo or camera frame -> crop and resize -> PaddleOCR (in a worker, on-device)
 barcode -> Open Food Facts (only the barcode is sent) -> ingredient text
                                    |
                                    v
@@ -44,7 +44,7 @@ web/src/
   matcher/    finds additives in text (codes like "E 330", "INS-471", "E150a", "(322, 471)", OCR slips, names)
   data/       dataset types, index and search
   analysis/   profile, flags (avoid / check), allergen keywords
-  ocr/        image clean-up and the tesseract.js wrapper
+  ocr/        image sizing and the PaddleOCR worker
   barcode/    barcode reading (native BarcodeDetector, falling back to ZXing) and Open Food Facts lookup
   camera/     camera hook
   state/      app state, profile (localStorage), history (IndexedDB)

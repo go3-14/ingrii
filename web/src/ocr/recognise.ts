@@ -1,36 +1,70 @@
-import { createWorker, type Worker } from 'tesseract.js';
+import type { FromWorker, ToWorker } from './paddle.worker';
+import { readAnyWayUp, type PhotoOf } from './quality';
 
-type Progress = (fraction: number, status: string) => void;
+type Message = ToWorker extends infer T ? (T extends { id: number } ? Omit<T, 'id'> : never) : never;
 
-let worker: Promise<Worker> | null = null;
-let onProgress: Progress | null = null;
-let idleTimer: ReturnType<typeof setTimeout> | undefined;
-
-const IDLE_MS = 120_000;
-const abs = (path: string) => new URL(`${import.meta.env.BASE_URL}${path}`, location.href).href.replace(/\/$/, '');
-
-function getWorker(): Promise<Worker> {
-  worker ??= createWorker('eng', 1, {
-    // Everything is self-hosted (see scripts/prepare-ocr-assets.mjs): no CDN, works offline.
-    workerPath: abs('tesseract/worker.min.js'),
-    corePath: abs('tesseract/core'),
-    langPath: abs('tesseract/lang'),
-    gzip: false,
-    logger: (m) => onProgress?.(m.progress, m.status),
-  }).catch((e: unknown) => {
-    worker = null;
-    throw e;
-  });
-  return worker;
+interface Engine {
+  send: (message: Message, transfer?: Transferable[]) => Promise<string>;
+  stop: () => void;
 }
 
-/** Free the ~100 MB the engine holds once it has been idle for a while. */
+const IDLE_MS = 120_000;
+let engine: Promise<Engine> | null = null;
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
+
+async function startEngine(): Promise<Engine> {
+  const worker = new Worker(new URL('./paddle.worker.ts', import.meta.url), { type: 'module' });
+  const waiting = new Map<number, { resolve: (text: string) => void; reject: (e: Error) => void }>();
+  let lastId = 0;
+  const failAll = (reason: string) => {
+    for (const w of waiting.values()) w.reject(new Error(reason));
+    waiting.clear();
+  };
+  worker.onmessage = ({ data }: MessageEvent<FromWorker>) => {
+    const w = waiting.get(data.id);
+    waiting.delete(data.id);
+    if (data.error !== undefined) w?.reject(new Error(data.error));
+    else w?.resolve(data.text ?? '');
+  };
+  worker.onerror = (e) => {
+    engine = null;
+    failAll(e.message || 'The reader stopped');
+  };
+  const send: Engine['send'] = (message, transfer = []) =>
+    new Promise((resolve, reject) => {
+      const id = ++lastId;
+      waiting.set(id, { resolve, reject });
+      worker.postMessage({ ...message, id }, transfer);
+    });
+  const stop = () => {
+    worker.terminate();
+    failAll('The reader was stopped');
+  };
+  try {
+    // Everything is self-hosted (see scripts/prepare-ocr-assets.mjs): no CDN, works offline.
+    await send({ type: 'start', base: new URL(`${import.meta.env.BASE_URL}ocr/`, location.href).href });
+  } catch (e) {
+    stop();
+    throw e;
+  }
+  return { send, stop };
+}
+
+function getEngine(): Promise<Engine> {
+  engine ??= startEngine().catch((e: unknown) => {
+    engine = null;
+    throw e;
+  });
+  return engine;
+}
+
+/** Frees the engine's memory once it has been idle for a while. */
 function scheduleIdleShutdown() {
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
-    const current = worker;
-    worker = null;
-    void current?.then((w) => w.terminate());
+    const current = engine;
+    engine = null;
+    void current?.then((e) => e.stop()).catch(() => undefined);
   }, IDLE_MS);
 }
 
@@ -38,22 +72,37 @@ function scheduleIdleShutdown() {
 export async function warmUpOcr(): Promise<void> {
   clearTimeout(idleTimer);
   try {
-    await getWorker();
+    await getEngine();
   } finally {
     scheduleIdleShutdown();
   }
 }
 
-/** Reads the text in an image, on this device. `progress` gets 0..1 and a status string. */
-export async function recognise(image: HTMLCanvasElement, progress?: Progress): Promise<string> {
+/** Reads the text in a photo, on this device. `onReading` is called once the engine is ready. */
+export async function recognise(image: HTMLCanvasElement, of: PhotoOf, onReading?: () => void): Promise<string> {
   clearTimeout(idleTimer);
-  onProgress = progress ?? null;
   try {
-    const w = await getWorker();
-    const { data } = await w.recognize(image);
-    return data.text;
+    const { send } = await getEngine();
+    onReading?.();
+    return await readAnyWayUp(async (degrees) => {
+      const turned = await createImageBitmap(turn(image, degrees));
+      return send({ type: 'read', image: turned }, [turned]);
+    }, of);
   } finally {
-    onProgress = null;
     scheduleIdleShutdown();
   }
+}
+
+function turn(image: HTMLCanvasElement, degrees: number): HTMLCanvasElement {
+  if (degrees === 0) return image;
+  const sideways = degrees % 180 !== 0;
+  const canvas = document.createElement('canvas');
+  canvas.width = sideways ? image.height : image.width;
+  canvas.height = sideways ? image.width : image.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas is not available in this browser');
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate((degrees * Math.PI) / 180);
+  ctx.drawImage(image, -image.width / 2, -image.height / 2);
+  return canvas;
 }

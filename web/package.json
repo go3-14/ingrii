@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "lint": "oxlint --ignore-pattern public/tesseract --ignore-pattern dist",
+    "lint": "oxlint --ignore-pattern dist",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -20,10 +20,11 @@
     "@fontsource-variable/outfit": "^5.3.1",
     "@zxing/browser": "^0.2.1",
     "idb": "^8.0.4",
+    "onnxruntime-web": "1.31.1",
+    "ppu-paddle-ocr": "6.12.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8",
-    "tesseract.js": "^7.0.0"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

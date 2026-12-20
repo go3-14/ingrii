@@ -495,9 +495,12 @@ p {
   background: rgba(255, 255, 255, 0.25);
   overflow: hidden;
 }
-.bar > b {
+.bar::after {
+  content: '';
   display: block;
+  width: 40%;
   height: 100%;
+  border-radius: 3px;
   background: var(--saffron);
 }
 .controls {
@@ -962,8 +965,13 @@ textarea {
   z-index: 5;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bar > b {
-    transition: width 0.2s;
+  .bar::after {
+    animation: working 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes working {
+  to {
+    transform: translateX(150%);
   }
 }
 

@@ -33,21 +33,21 @@ npx vitest run src/matcher/matcher.test.ts            # one file
 npx vitest run src/matcher/matcher.test.ts -t 'E1000' # tests matching a name
 npm run typecheck
 npm run lint             # oxlint, not ESLint
-npm run format           # prettier --write; Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs device` or `paddle`. Passing a Claude model ID instead of `device` sends the photos to the Claude API and costs money.
-
-CI runs format:check
+npm run format           # prettier --write
 ```
+
+Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs browser` (the app's own scan code in Chromium, about a minute). Passing a Claude model ID instead of `browser` sends the photos to the Claude API and costs money.
 
 CI runs format:check, lint, typecheck, test and build on every PR. Changes go on a branch with a PR into `main`.
 
-`dev` and `build` first run `scripts/prepare-ocr-assets.mjs`, which copies the tesseract engine out of `node_modules` and downloads `eng.traineddata` (about 4 MB, needs network the first time) into the git-ignored `public/tesseract/`.
+`dev` and `build` first run `scripts/prepare-ocr-assets.mjs`, which downloads the PP-OCRv6 tiny models (about 6 MB, needs network the first time) from a fixed version, checks their hashes and puts them in the git-ignored `public/ocr/`. Vite bundles the engine (`.wasm`) from `node_modules`.
 
 ## Architecture
 
 Every input becomes a draft that the person checks, and everything on the results page is derived from what they confirm:
 
 ```
-camera/photo -> ocr/image.ts (crop, enhance) -> ocr/recognise.ts -> text, parseNutrition --+
+camera/photo -> ocr/image.ts (crop, resize) -> ocr/recognise.ts -> text, parseNutrition --+
 barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutrition, sizes) -+-> draft -> CheckPage -> scan
 "Type a label in" -------------------------------------------------------------------------+                          |
                        findAdditives + flagAdditive / findAllergens, findWords, summarise (nutrition) <- ResultsPage <-+
@@ -97,7 +97,7 @@ Plain explanations of words such as maida, palmolein and "nature identical", wit
 
 ## Constraints
 
-- **Privacy:** photos and label text never leave the device, and photos are never stored. The OCR worker, wasm and language file are self-hosted rather than loaded from tesseract.js's default CDN. The only third-party runtime request is the Open Food Facts lookup, which sends just the barcode.
+- **Privacy:** photos and label text never leave the device, and photos are never stored. The OCR models and engine are self-hosted: `ppu-paddle-ocr` would otherwise fetch them from Hugging Face and jsDelivr, so always pass it our own addresses (`ocr/paddle.worker.ts`). The only third-party runtime request is the Open Food Facts lookup, which sends just the barcode.
 - **Untrusted input:** OCR and product text is rendered as React elements, never as HTML strings. Stored profile data goes through `parseProfile`, which must be extended when `Profile` gains a field.
 - **Wording:** the app gives information, not medical or religious advice. Flags state only facts held in the dataset; avoid terms like "safe" or "dangerous", and never imply a product is safe for an allergy.
 - `diet.vegetarian` and `diet.vegan` exist in `Profile` but are deliberately not evaluated or shown in the UI, because the dataset has no such fields.
@@ -106,7 +106,7 @@ Plain explanations of words such as maida, palmolein and "nature identical", wit
 
 - Vitest only picks up `*.test.ts` (not `.tsx`) under `src/` and `label-test/` and runs in the `node` environment, so there are no component tests.
 - A label photo and a nutrition photo use the same guide frame. `GUIDE` in `ScanPage.tsx` must match the `.guide` percentages in `styles.css`; it decides which part of the video is sent to OCR.
-- The OCR engine is excluded from the PWA precache and cached on first use (`vite.config.ts`). The worker is a module-level singleton that shuts down after 2 minutes idle.
+- The OCR engine is excluded from the PWA precache and cached on first use (`vite.config.ts`). The worker is a module-level singleton that shuts down after 2 minutes idle. A photo with too little found is read again turned (`ocr/quality.ts`).
 - `web/test-fixtures/` has a synthetic label and barcode for manual testing through the Scan screen's gallery button; its README lists the expected results.
 
 ## Background docs
