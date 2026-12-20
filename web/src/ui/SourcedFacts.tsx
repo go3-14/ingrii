@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { UNCHECKED, aboutChecked } from '../data/reviews';
 import type { IndiaAdditive, IndiaDataset, SourceKey } from '../data/india';
 
 const UNCLEAR = new Set<string | null>([null, 'plant-or-animal', 'fats-or-oils']);
@@ -33,7 +34,8 @@ export function SourcedFacts({ additive: a, data }: { additive: IndiaAdditive; d
     <>
       <section className="prose">
         <h2 className="h2">What it is</h2>
-        <p>{about?.text ?? 'We have not written a checked description yet.'}</p>
+        <p>{about?.text ?? 'We have not written a description from a source yet.'}</p>
+        {about && !aboutChecked(a.code, about.text) && <p className="note">{UNCHECKED}</p>}
       </section>
 
       {a.jobs.length > 0 && (

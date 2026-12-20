@@ -3,14 +3,14 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 21 December 2026, after the privacy page and report links.
+**Last updated:** 21 December 2026, after marks on unchecked explanations.
 
 ## Where each phase stands
 
 | Phase | Built | Still missing |
 | --- | --- | --- |
 | 1. Scan test (#13) | Test set, scorer, PaddleOCR in the app | Scores on our own phone photos. Pack answers not checked by a person |
-| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines |
+| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs | Real pairs, with photos of both packs |
@@ -74,8 +74,8 @@ For a person:
 2. Take about 10 clear phone photos of Indian packs (ingredients and nutrition table), so the reader can be scored on them.
 3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
 4. Read the privacy page (`/privacy`) and check every statement against how you use the app.
+5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
 
 For Claude:
 
 1. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.
-2. Colours written only as words, before adding a real India vs abroad pair.

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom';
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
+import { UNCHECKED, aboutChecked, wordChecked } from '../data/reviews';
 import { WORD_SOURCES, findWords } from '../data/words';
 import { detectClaims } from '../claims/claims';
 import { LESSONS_SHOWN, lessonsFor, type Lesson } from '../lessons/lessons';
@@ -170,6 +171,9 @@ export function ResultsPage() {
           )}
 
           {scan.text && <h2 className="h2">Additives</h2>}
+          {rows.some(({ additive: a }) => a.india?.about && !aboutChecked(a.code, a.india.about.text)) && (
+            <p className="note">Short descriptions come from FSSAI, EU and FAO documents. {UNCHECKED}</p>
+          )}
           {scan.text && rows.length === 0 && (
             <p className="empty card">
               No known additives were found in this text. Check the text below, or search a code by hand.
@@ -231,6 +235,7 @@ export function ResultsPage() {
                   <div key={w.id} className="fact">
                     <b>{w.term}</b>
                     <span>{w.text}</span>
+                    {!wordChecked(w.id, w.text) && <small>{UNCHECKED}</small>}
                     <small>
                       Source:{' '}
                       <a href={WORD_SOURCES[w.source].url} target="_blank" rel="noopener noreferrer">
