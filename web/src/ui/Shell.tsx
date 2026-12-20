@@ -20,6 +20,9 @@ export function Shell() {
         ))}
       </nav>
       <main>
+        <p className="testbar">
+          <b>Test version.</b> Not reviewed yet, so always check the pack.
+        </p>
         <Outlet />
       </main>
     </div>
