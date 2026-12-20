@@ -9,6 +9,7 @@ import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { pairFor } from '../compare/pairs';
 import { saveScan } from '../state/history';
+import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
 import { Tag } from '../ui/Tag';
@@ -181,6 +182,7 @@ export function ResultsPage() {
             ))}
           </div>
 
+          <ClaimCheck scan={scan} />
           {lessons.length > 0 && (
             <>
               <h2 className="h2">Learn what this label shows</h2>

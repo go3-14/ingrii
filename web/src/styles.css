@@ -967,6 +967,60 @@ textarea {
   }
 }
 
+/* Claim check */
+.claimcheck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.claimbox {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.claimfacts {
+  width: 100%;
+  margin: 0;
+}
+.claimfacts > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 1.6fr;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.claimfacts dt {
+  font-weight: 600;
+}
+.claimfacts dd {
+  margin: 0;
+}
+.claimrule {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.claimrule p {
+  padding: 8px 0 2px;
+}
+.claimrule details {
+  padding-bottom: 8px;
+}
+.claimrule summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.claimbox h3 {
+  padding-top: 4px;
+}
+
 /* Lessons */
 .lesson {
   padding: 4px 16px;
