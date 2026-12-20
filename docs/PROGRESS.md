@@ -30,7 +30,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Compare** (`web/src/compare/colours.ts`)
 
-- Colours written only as words, such as "caramel color", are not matched. Solve this before adding a real pair.
+- Colours written only as words, such as "Caramel Color", are shown as printed, marked "not in our data", with no code. Only names the label itself calls a colour are found; a colour named with no colour word nearby is still missed.
 
 **Sources**
 

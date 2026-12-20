@@ -70,7 +70,7 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Compare (`compare/`)
 
-`comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
+`comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a colour the label names only in words ("Caramel Color", "Colour (Caramel IV)") is kept as printed in `named`, never given a code; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
 
 ### Share picture (`share/`)
 

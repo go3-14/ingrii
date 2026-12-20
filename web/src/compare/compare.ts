@@ -93,6 +93,7 @@ export function comparePacks(a: ComparedPack, b: ComparedPack, index: AdditiveIn
   return {
     rows,
     colours: { a: coloursA.found, b: coloursB.found },
+    colourNames: { a: coloursA.named, b: coloursB.named },
     colourUnmatched: { a: coloursA.unmatched, b: coloursB.unmatched },
     mainIngredient: {
       a: mainA,
