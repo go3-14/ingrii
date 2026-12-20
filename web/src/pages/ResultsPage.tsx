@@ -3,6 +3,7 @@ import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom'
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
 import { WORD_SOURCES, findWords } from '../data/words';
+import { lessonsFor } from '../lessons/lessons';
 import { findAdditives } from '../matcher/matcher';
 import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
@@ -36,6 +37,19 @@ export function ResultsPage() {
   const words = useMemo(
     () => (scan ? [...new Map(findWords(scan.text).map((m) => [m.word.id, m.word])).values()] : []),
     [scan],
+  );
+
+  const lessons = useMemo(
+    () =>
+      scan
+        ? lessonsFor({
+            hasText: scan.text.trim().length > 0,
+            hasNutrition: Boolean(scan.nutrition),
+            hasServing: Boolean(scan.pack.servingSize),
+            wordKinds: words.map((w) => w.kind),
+          })
+        : [],
+    [scan, words],
   );
 
   if (!scan) return <Navigate to="/" replace />;
@@ -167,6 +181,21 @@ export function ResultsPage() {
             ))}
           </div>
 
+          {lessons.length > 0 && (
+            <>
+              <h2 className="h2">Learn what this label shows</h2>
+              <div className="rows">
+                {lessons.map((l) => (
+                  <Link key={l.id} to={`/learn/${l.id}`} className="row">
+                    <span className="grow">
+                      <span className="name">{l.title}</span>
+                      <span className="sub">{l.summary}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
           {pair && (
             <Link className="btn ghost" to={`/compare/${pair.id}`}>
               See how this pack differs in {pair.india.country === 'India' ? pair.abroad.country : pair.india.country}

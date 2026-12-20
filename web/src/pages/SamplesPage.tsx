@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/context';
 import { SAMPLES } from '../state/samples';
 import { BackIcon } from '../ui/icons';
@@ -30,6 +30,9 @@ export function SamplesPage() {
           </button>
         ))}
       </div>
+      <Link to="/learn" className="btn ghost">
+        Learn to read a label
+      </Link>
     </div>
   );
 }
