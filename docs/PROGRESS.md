@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 21 December 2026, after marks on unchecked explanations.
+**Last updated:** 21 December 2026, after searching Open Food Facts for India vs abroad pairs.
 
 ## Where each phase stands
 
@@ -13,7 +13,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
-| 5. India vs abroad (#17) | Comparison screen with made-up pairs | Real pairs, with photos of both packs |
+| 5. India vs abroad (#17) | Comparison screen with made-up pairs. Candidate pairs from Open Food Facts in `docs/research/india-abroad-candidates.md` | A person checks the candidates against real packs; then add them to `CHECKED_PAIRS` |
 | 6. Extras (#18) | Compare two scans (#9), claim check (#8), share picture (#10) | Wording review of the claim check. Send us a pack (#11) |
 | 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
@@ -62,6 +62,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 - Additive data is based on foods sold in India, with FSSAI documents first. This replaced the format proposed in #2.
 - Unsourced facts from the older data are hidden.
 - Made-up pairs are never labelled as confirmed or checked.
+- India vs abroad candidates come from Open Food Facts (open licence), not from scraping shops or brand sites. The abroad side is the UK, which prints per 100 g like India.
 - Mistake reports go through GitHub issues while only testers use the app. Before the public launch, add an email link, so people without a GitHub account can report (decided 21 December 2026). The address is not chosen yet.
 
 **Open, for both maintainers:** whether PaddleOCR is good enough to keep, and whether photos may ever go to an AI service (#13).
@@ -75,6 +76,7 @@ For a person:
 3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
 4. Read the privacy page (`/privacy`) and check every statement against how you use the app.
 5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
+6. Check the India vs abroad candidates against real packs or recent photos. Strongest leads: Sprite, Fanta, KitKat, Doritos, Lay's, Coca-Cola, Coke Zero, Horlicks, Corn Flakes. Check KitKat India's saturated fat, which looks mistyped.
 
 For Claude:
 

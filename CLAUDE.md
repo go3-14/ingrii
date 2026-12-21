@@ -36,6 +36,8 @@ npm run lint             # oxlint, not ESLint
 npm run format           # prettier --write
 ```
 
+India vs abroad candidates: `node scripts/find-india-abroad-candidates.mjs --cache <dir>` searches Open Food Facts (about 10 minutes; its search server is often busy, and a second run repeats only failed searches) and writes `docs/research/india-abroad-candidates.md`. Add `--offline` to rebuild from the cache. Candidates are research only: a pair goes into `CHECKED_PAIRS` only after a person checks the real packs.
+
 Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs browser` (the app's own scan code in Chromium, about a minute). Passing a Claude model ID instead of `browser` sends the photos to the Claude API and costs money.
 
 CI runs format:check, lint, typecheck, test and build on every PR. Changes go on a branch with a PR into `main`. Every push to `main` that passes is published to https://gopi.is-a.dev/ingrii/ by the `deploy` job in `ci.yml`.
