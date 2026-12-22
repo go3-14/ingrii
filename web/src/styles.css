@@ -71,6 +71,7 @@ p {
 
 /* Shown on every screen until the wording has been reviewed */
 .testbar {
+  text-wrap: pretty;
   flex: none;
   position: sticky;
   top: 0;
@@ -274,6 +275,13 @@ p {
   color: var(--muted);
   line-height: 1.5;
   padding: 0 4px;
+  text-wrap: pretty;
+}
+/* An empty box reads differently from a typed value: muted, still above 4.5:1 on white. Not italic, which clips in a right-aligned box. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .note a,
 .link {
@@ -857,6 +865,7 @@ textarea {
   background: #fff;
   text-align: right;
   font-size: 16px;
+  text-overflow: ellipsis;
 }
 .field input[aria-invalid='true'] {
   border-color: var(--avoid-fg);

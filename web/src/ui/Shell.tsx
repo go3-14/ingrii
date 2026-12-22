@@ -1,9 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { ClockIcon, ScanIcon, UserIcon } from './icons';
+import { BookIcon, ClockIcon, ScanIcon, UserIcon } from './icons';
 
 const TABS = [
   { to: '/', label: 'Scan', icon: <ScanIcon />, end: true },
   { to: '/history', label: 'History', icon: <ClockIcon />, end: false },
+  { to: '/learn', label: 'Learn', icon: <BookIcon />, end: false },
   { to: '/profile', label: 'Profile', icon: <UserIcon />, end: false },
 ];
 

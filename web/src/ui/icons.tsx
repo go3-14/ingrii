@@ -51,6 +51,12 @@ export const UserIcon = (p: P) => (
     <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
   </Svg>
 );
+export const BookIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 6c-1.5-1.5-4-2-8-2v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2V4c-4 0-6.5.5-8 2Z" />
+    <path d="M12 6v14" />
+  </Svg>
+);
 export const ImageIcon = (p: P) => (
   <Svg {...p}>
     <rect x="3" y="3" width="18" height="18" rx="3" />
