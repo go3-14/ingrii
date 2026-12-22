@@ -1297,6 +1297,94 @@ textarea {
 .cmp-line {
   display: block;
 }
+
+/* India and abroad */
+.lead {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 0 4px;
+}
+.pair-row {
+  align-items: flex-start;
+  padding: 14px;
+}
+.pair-line {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.pair-draft {
+  display: block;
+}
+.pair-draft summary {
+  padding: 0;
+  cursor: pointer;
+  margin-top: 6px;
+  font-weight: 600;
+}
+.pair-draft ul,
+.pair-list {
+  padding-left: 32px;
+}
+.pair-draft ul {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+.pair-draft li + li,
+.pair-list li + li,
+.pair-why p + p {
+  margin-top: 8px;
+}
+.pair-why a {
+  color: var(--brand);
+}
+.pair-diff,
+.pair-why,
+.pair-list {
+  padding-block: 14px;
+}
+.pair-diff,
+.pair-why {
+  padding-inline: 16px;
+}
+.pair .fold > p:not(.note) {
+  padding: 0 14px 10px;
+}
+.pair-diff h3 {
+  font: 700 18px/1.2 var(--display);
+}
+.pair-diff dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 10px 0 0;
+}
+.pair-side + .pair-side {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.pair-side {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pair-side dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pair-side dd {
+  margin: 2px 0 0;
+}
+.pair-side b,
+.pair-side q {
+  display: block;
+}
+.pair-side q {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pair-diff .chips {
+  margin-top: 12px;
+}
 .pick {
   display: flex;
   flex-direction: column;

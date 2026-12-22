@@ -7,7 +7,6 @@ import { US_COLOURS } from '../data/usColours';
 import { findAdditives } from '../matcher/matcher';
 import { coloursIn } from './colours';
 import { comparePacks } from './compare';
-import { EXAMPLE_PAIRS } from './pairs';
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../../public/data/${f}`, import.meta.url), 'utf8'));
 const index = buildIndex(read('additives.json') as Dataset, read('additives-india.json') as IndiaDataset);
@@ -83,9 +82,13 @@ describe('coloursIn', () => {
     expect(named('Sugar, Salt, Contains added colour. Colour may vary.')).toEqual([]);
     expect(named('Sugar, Salt, Spices (Chilli, Coriander)')).toEqual([]);
   });
-  it('finds the same dye on both sides of the orange drink example', () => {
-    const pair = EXAMPLE_PAIRS.find((p) => p.id === 'example-orange-drink')!;
-    const { colours } = comparePacks(pair.india, pair.abroad, index);
+  it('finds the same dye under its Indian and US names', () => {
+    const pack = (text: string) => ({ name: 'Orange drink', text, nutrition: null, pack: {} });
+    const { colours } = comparePacks(
+      pack('Carbonated Water, Sugar, Acidity Regulator (330), Preservative (211), Colour (110).'),
+      pack('Carbonated Water, High Fructose Corn Syrup, Citric Acid, Sodium Benzoate, Yellow 6.'),
+      index,
+    );
     expect(colours.a.map((c) => c.code)).toEqual(['E110']);
     expect(colours.b).toEqual(colours.a);
   });

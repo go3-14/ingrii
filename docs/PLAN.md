@@ -10,7 +10,7 @@ This replaces the seven-phase plan. The work lives in GitHub issues, which still
 - **Ingredients:** on our typed-out packs, about 38% of named ingredients get an explanation (184 of 479, a rough count).
 - **Photos:** 54% of nutrition numbers and 55% of additive codes are read correctly on the test photos. Larger PaddleOCR models did no better (#13).
 - **Claims:** 16 are covered, including whole wheat against maida. "Baked" has no FSSAI rule, and "high protein" needs ICMR's daily amounts, so both always answer "cannot tell".
-- **India vs abroad:** no checked pair yet, only two made-up examples.
+- **India vs abroad:** nine drafts read from pack photos. None is checked by a person yet.
 
 ## Order of work
 
@@ -22,7 +22,7 @@ Each step is one or more pull requests. Design and animation come last.
 4. **Reading (#3, #13).** Warn about blur and glare before reading, join several photos, ask "Did you mean Lecithin (322)?" for near matches, and highlight doubtful numbers. *Done when scores beat today's and no guess is used without a Yes.*
 5. **Claims (#8).** Add whole wheat, fruit juice, no preservatives, no artificial colours or flavours, natural, zero trans fat and high fibre. *Done when each quotes its rule and has tests for agrees, does not match and cannot tell.*
 6. **Nutrition by portion (#5).** Lead with the amount a person will eat. Add sourced facts per substance: FSSAI limits, daily intake, required warnings, restrictions elsewhere.
-7. **Same snack abroad (#6, #17).** Written into the app by hand, 8 to 10 products, 2 to 4 ingredient differences each, no nutrient tables. *Done when 8 pairs are checked by a person against the packs.*
+7. **Same snack abroad (#6, #17).** Written into the app by hand, 8 to 10 products, up to 4 differences each, no nutrient tables. *Done when 8 pairs are checked by a person against the packs. The section is built, with nine drafts.*
 8. **Design, real phones and launch (#19).**
 
 Parked: sugar quiz and posters (#12). The share picture (#10) and comparing two scans (#9) stay as they are until step 8.
@@ -31,7 +31,8 @@ Parked: sugar quiz and posters (#12). The share picture (#10) and comparing two 
 
 - **Scan:** camera, barcode, photos, typing, and recent scans.
 - **Explore:** search any ingredient or code, browse by job, lessons (#7).
-- **Compare:** the same snack abroad, or two of your own scans.
+- **Abroad:** the same snack in India and abroad. It needs no scan.
+- **Two of your own scans:** "Compare with another pack" on the results.
 - **Me:** saved scans, allergens and avoid list, added items, theme, privacy.
 - **Results:** the three points most worth knowing, then Ingredients, Nutrition or Claims, one at a time. An ingredient opens in a bottom sheet on phones and a side panel on laptops.
 
@@ -44,7 +45,7 @@ Parked: sugar quiz and posters (#12). The share picture (#10) and comparing two 
 - **Hide halal results** until there is a proper source: 391 of the 588 older entries say "doubtful".
 - **Daily amounts are for an average adult.** Say so, and never apply them to children. UK levels stay labelled as UK.
 - **Claims:** "Label agrees", "Label does not match" or "Cannot tell from the label". Describe the label, never accuse a brand.
-- **Comparisons state facts.** Each side names its country, variant and date. No winner, and never "cheaper" or "lower quality". Made-up pairs are never shown as checked, and go once three real ones are.
+- **Comparisons state facts.** Each side names its country, variant and date. No winner, and never "cheaper" or "lower quality". Pairs nobody has checked are shown as drafts. The made-up pairs are gone.
 - **Allergens:** never present "not found" as an all-clear. Say "check the pack".
 - **Photos stay on the device** and are never stored.
 - **Calm words.** No "toxic", "safe" or "dangerous".

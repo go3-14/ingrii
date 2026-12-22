@@ -3,9 +3,9 @@ import { Backdrop } from './Backdrop';
 import { CompareIcon, ScanIcon, SearchIcon, UserIcon } from './icons';
 
 const TABS = [
-  { to: '/', label: 'Scan', icon: <ScanIcon />, also: /^\/(?:check|results)/ },
+  { to: '/', label: 'Scan', icon: <ScanIcon />, also: /^\/(?:check|results|compare)/ },
   { to: '/explore', label: 'Explore', icon: <SearchIcon />, also: /^\/lessons/ },
-  { to: '/compare', label: 'Compare', icon: <CompareIcon />, also: null },
+  { to: '/abroad', label: 'Abroad', icon: <CompareIcon />, also: null },
   { to: '/me', label: 'Me', icon: <UserIcon />, also: /^\/privacy/ },
 ];
 

@@ -2,7 +2,7 @@
 /**
  * Finds candidate India vs abroad pairs (#6) in Open Food Facts and writes them to
  * docs/research/india-abroad-candidates.md. A research aid only: nothing here goes into the app.
- * A person checks every pair against real packs before it is added to CHECKED_PAIRS.
+ * A person checks every pair against real packs before it gets a `checkedOn` date in src/compare/pairs.ts.
  *
  *   node scripts/find-india-abroad-candidates.mjs [--cache <dir>]
  *
@@ -240,7 +240,7 @@ function render(report) {
     '',
     `Made by \`web/scripts/find-india-abroad-candidates.mjs\` on ${today.toISOString().slice(0, 10)}. Research for #6: **none of these is checked.**`,
     '',
-    '- Every pair is a "closest match" found by name. A person must compare the real packs (or current photos of both) before a pair goes into `CHECKED_PAIRS`, and only then may it be called the same product.',
+    '- Every pair is a "closest match" found by name. A person must compare the real packs (or current photos of both) before a pair gets a `checkedOn` date, and only then may it be called the same product.',
     '- India side: barcodes starting 890 (GS1 India), so packs made for India. Abroad side: sold in the UK, which prints values per 100 g as India does.',
     '- Values are as Open Food Facts holds them, per 100 g. They may be old or typed wrongly: check them against the photos.',
     '- Data from [Open Food Facts](https://world.openfoodfacts.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/); photos under CC BY-SA.',
