@@ -1,7 +1,7 @@
 import { layoutCard, type ShareInput, type TextStyle } from './card';
 
 const font = ({ size, weight, display }: TextStyle) =>
-  `${weight} ${size}px ${display ? "'Outfit Variable', " : ''}'Inter Variable', system-ui, sans-serif`;
+  `${weight} ${size}px ${display ? "'Baloo 2 Variable', " : ''}'Inter Variable', system-ui, sans-serif`;
 
 /** Draws the share picture on this device. Nothing is sent anywhere. */
 export async function drawShareImage(input: ShareInput): Promise<Blob> {

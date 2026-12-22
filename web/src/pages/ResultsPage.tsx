@@ -118,7 +118,7 @@ export function ResultsPage() {
           </div>
           <h1>{headline}</h1>
           {scan.title !== SOURCE_LABEL[scan.source] && (
-            <div style={{ fontSize: 14, color: '#b9cec3' }}>{scan.title}</div>
+            <div style={{ fontSize: 14, color: 'var(--muted)' }}>{scan.title}</div>
           )}
           {(avoid > 0 || check > 0 || allergens.length > 0) && (
             <div className="chips">
@@ -165,8 +165,13 @@ export function ResultsPage() {
             </p>
           )}
           <div className="rows">
-            {rows.map(({ additive: a, flag }) => (
-              <Link key={a.code} to={`/results/${a.code}`} className="row">
+            {rows.map(({ additive: a, flag }, i) => (
+              <Link
+                key={a.code}
+                to={`/results/${a.code}`}
+                className={`row lvl-${flag.level}`}
+                style={{ '--i': Math.min(i, 8) } as React.CSSProperties}
+              >
                 <span className="code">{a.code}</span>
                 <span className="grow">
                   <span className="name">{a.name}</span>

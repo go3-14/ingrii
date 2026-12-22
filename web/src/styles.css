@@ -1,25 +1,26 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/baloo-2';
 
 :root {
   color-scheme: light;
-  --basil: #123d2c;
-  --basil-2: #1b2c24;
-  --saffron: #f2a93b;
-  --yellow: #f6c445;
-  --bg: #f4f5f0;
+  --teal: #0b7476;
+  --teal-2: #12323a;
+  --coral: #ff6f59;
+  --aqua: #9fe3dc;
+  --blush: #ffd9d0;
+  --bg: #e6f6f4;
   --card: #fff;
-  --ink: #1b211e;
-  --muted: #5a6660;
-  --line: #e3e6e1;
-  --avoid-bg: #f9dede;
-  --avoid-fg: #8c1d18;
-  --check-bg: #fcebd7;
-  --check-fg: #7a3d00;
-  --none-bg: #e3eef9;
-  --none-fg: #134e85;
+  --ink: #12323a;
+  --muted: #3f6b73;
+  --line: #bfe3de;
+  --avoid-bg: #ffe3dc;
+  --avoid-fg: #8a2b17;
+  --check-bg: #fff1c9;
+  --check-fg: #6b4a00;
+  --none-bg: #cdeee9;
+  --none-fg: #0b4d52;
   --font: 'Inter Variable', Inter, system-ui, sans-serif;
-  --display: 'Outfit Variable', Outfit, var(--font);
+  --display: 'Baloo 2 Variable', 'Baloo 2', var(--font);
 }
 * {
   box-sizing: border-box;
@@ -32,7 +33,13 @@ body,
   margin: 0;
 }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.8%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .07  0 0 0 0 .2  0 0 0 0 .23  0 0 0 .09 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'),
+    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(255, 201, 77, 0.5), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 38%, rgba(255, 160, 140, 0.38), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 20% 100%, rgba(120, 214, 204, 0.6), transparent 70%);
+  background-attachment: fixed;
   color: var(--ink);
   font: 16px/1.5 var(--font);
   -webkit-text-size-adjust: 100%;
@@ -57,7 +64,7 @@ p {
   margin: 0;
 }
 :focus-visible {
-  outline: 3px solid var(--saffron);
+  outline: 3px solid var(--coral);
   outline-offset: 2px;
 }
 .sr-only {
@@ -121,8 +128,15 @@ p {
   font-weight: 500;
 }
 .tab[aria-current='page'] {
-  color: var(--basil);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
+}
+.tab[aria-current='page'] svg {
+  background: var(--coral);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin: -4px 0;
+  box-sizing: content-box;
 }
 .brand {
   display: none;
@@ -150,13 +164,13 @@ p {
     font-size: 15px;
   }
   .tab[aria-current='page'] {
-    background: #e4ebe5;
+    background: #cdeee9;
   }
   .brand {
     display: block;
     font: 700 28px var(--display);
     letter-spacing: -0.5px;
-    color: var(--basil);
+    color: var(--teal);
     padding: 0 12px 20px;
   }
 }
@@ -173,7 +187,7 @@ p {
 }
 .title {
   font: 700 32px/1.05 var(--display);
-  color: var(--basil);
+  color: var(--teal);
   padding: 0 4px;
 }
 .h2 {
@@ -184,7 +198,8 @@ p {
 }
 .card {
   background: var(--card);
-  border-radius: 14px;
+  border-radius: 20px;
+  box-shadow: 0 3px 0 var(--line);
 }
 .btn {
   display: inline-flex;
@@ -195,15 +210,15 @@ p {
   padding: 0 20px;
   border: 0;
   border-radius: 14px;
-  background: var(--basil);
+  background: var(--teal);
   color: #fff;
   font-weight: 600;
   font-size: 15px;
 }
 .btn.ghost {
   background: transparent;
-  color: var(--basil);
-  border: 1.5px solid var(--basil);
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -229,13 +244,13 @@ p {
   padding: 0 12px;
   border-radius: 18px;
   border: 0;
-  background: #e4ebe5;
-  color: var(--basil);
+  background: #cdeee9;
+  color: var(--teal);
   font-size: 13px;
   font-weight: 600;
 }
 .chip.on {
-  background: var(--basil);
+  background: var(--teal);
   color: #fff;
 }
 .chip.avoid {
@@ -244,7 +259,7 @@ p {
 }
 .chip.add {
   background: transparent;
-  border: 1.5px dashed var(--basil);
+  border: 1.5px dashed var(--teal);
 }
 .chips {
   display: flex;
@@ -285,7 +300,7 @@ textarea::placeholder {
 }
 .note a,
 .link {
-  color: var(--basil);
+  color: var(--teal);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -329,7 +344,7 @@ textarea::placeholder {
   width: 58px;
   flex: none;
   font: 700 17px var(--display);
-  color: var(--basil);
+  color: var(--teal);
 }
 .row .grow {
   flex: 1;
@@ -379,7 +394,7 @@ textarea::placeholder {
   position: relative;
   flex: 1;
   min-height: 0;
-  background: #0d1713;
+  background: #0b1f24;
   color: #fff;
   overflow: hidden;
   display: flex;
@@ -395,7 +410,7 @@ textarea::placeholder {
 .scan .fallback {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 20%, #1b2c24, #0d1713 70%);
+  background: radial-gradient(circle at 30% 20%, #12323a, #0b1f24 70%);
 }
 .scan .top {
   position: relative;
@@ -434,7 +449,7 @@ textarea::placeholder {
 }
 .modes button[aria-pressed='true'] {
   background: #fff;
-  color: var(--basil);
+  color: var(--teal);
   font-weight: 600;
 }
 .guide {
@@ -506,7 +521,7 @@ textarea::placeholder {
   border-radius: 16px;
 }
 .hint .alert {
-  background: var(--saffron);
+  background: var(--coral);
   color: #1e1405;
   font-weight: 600;
 }
@@ -523,7 +538,7 @@ textarea::placeholder {
   width: 40%;
   height: 100%;
   border-radius: 3px;
-  background: var(--saffron);
+  background: var(--coral);
 }
 .controls {
   position: absolute;
@@ -639,8 +654,9 @@ textarea::placeholder {
   }
 }
 .head {
-  background: var(--basil);
-  color: #fff;
+  background: var(--aqua);
+  color: var(--ink);
+  border-radius: 0 0 28px 28px;
   padding: 12px 20px 22px;
   display: flex;
   flex-direction: column;
@@ -651,10 +667,10 @@ textarea::placeholder {
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: #b9cec3;
+  color: #3f6b73;
 }
 .head .iconbtn {
-  color: #fff;
+  color: var(--ink);
   margin: 0 -10px;
 }
 .head h1 {
@@ -690,8 +706,8 @@ textarea::placeholder {
   overflow-wrap: anywhere;
 }
 mark {
-  background: rgba(242, 169, 59, 0.35);
-  border-bottom: 2px solid var(--saffron);
+  background: rgba(255, 111, 89, 0.25);
+  border-bottom: 2px solid var(--coral);
   border-radius: 3px;
   padding: 0 2px;
   color: inherit;
@@ -705,8 +721,9 @@ details summary {
   min-height: 44px;
 }
 .dhead {
-  background: var(--yellow);
-  color: #2a2105;
+  background: var(--blush);
+  color: #12323a;
+  border-radius: 0 0 28px 28px;
   padding: 12px 20px 20px;
   display: flex;
   flex-direction: column;
@@ -745,7 +762,7 @@ details summary {
   flex-direction: column;
   gap: 2px;
   padding: 11px 14px;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
 }
 .fact:last-child {
   border-bottom: 0;
@@ -778,7 +795,7 @@ details summary {
   color: var(--muted);
 }
 .fact a {
-  color: var(--basil);
+  color: var(--teal);
   font-size: 14px;
   text-decoration: underline;
   overflow-wrap: anywhere;
@@ -789,7 +806,7 @@ details summary {
   gap: 10px;
   min-height: 52px;
   padding: 8px 14px;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
   font-size: 15px;
 }
 .nutrient:last-child {
@@ -835,7 +852,7 @@ details summary {
 textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid #d5dad3;
+  border: 1.5px solid #a9d3ce;
   border-radius: 14px;
   background: #fff;
   resize: vertical;
@@ -847,7 +864,7 @@ textarea {
   gap: 12px;
   min-height: 52px;
   padding: 4px 14px;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
   font-size: 15px;
 }
 .field:last-child {
@@ -860,7 +877,7 @@ textarea {
   width: 46%;
   min-height: 44px;
   padding: 0 10px;
-  border: 1.5px solid #d5dad3;
+  border: 1.5px solid #a9d3ce;
   border-radius: 10px;
   background: #fff;
   text-align: right;
@@ -875,7 +892,7 @@ textarea {
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: var(--basil);
+  color: var(--teal);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -884,7 +901,7 @@ textarea {
   align-items: center;
   gap: 10px;
   background: #fff;
-  border: 1.5px solid #d5dad3;
+  border: 1.5px solid #a9d3ce;
   border-radius: 14px;
   padding: 0 14px;
   min-height: 52px;
@@ -905,7 +922,7 @@ textarea {
   min-height: 54px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
   background: transparent;
   text-align: left;
   font-size: 15px;
@@ -919,7 +936,7 @@ textarea {
   width: 46px;
   height: 28px;
   border-radius: 14px;
-  background: #bfc6bf;
+  background: #9dc4bf;
   position: relative;
   flex: none;
 }
@@ -935,7 +952,7 @@ textarea {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .switch[aria-checked='true'] .track {
-  background: var(--basil);
+  background: var(--teal);
 }
 .switch[aria-checked='true'] .track::after {
   left: 21px;
@@ -950,7 +967,7 @@ textarea {
   gap: 12px;
   padding: 14px;
   font-size: 15px;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
 }
 .kv:last-child {
   border-bottom: 0;
@@ -970,7 +987,7 @@ textarea {
   min-height: 48px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 1px solid #eef0eb;
+  border-bottom: 1px solid #e1f1ee;
   background: transparent;
   text-align: left;
   font-size: 15px;
@@ -980,7 +997,7 @@ textarea {
   left: 50%;
   bottom: 96px;
   transform: translateX(-50%);
-  background: var(--basil);
+  background: var(--teal);
   color: #fff;
   padding: 10px 18px;
   border-radius: 20px;
@@ -1108,8 +1125,8 @@ textarea {
   font: inherit;
 }
 .packline.on {
-  border: 1.5px solid var(--saffron);
-  background: #fff8ea;
+  border: 1.5px solid var(--coral);
+  background: #fff6dc;
 }
 
 /* Compare */
@@ -1222,4 +1239,138 @@ textarea {
 .sharebtns .btn {
   flex: 1;
   padding: 0 12px;
+}
+
+/* Additive moods. They follow the person's own profile (avoid list, halal),
+   never a rating of the additive: calm = nothing to flag, cautious = check, alert = avoid. */
+.row.lvl-none {
+  box-shadow: inset 6px 0 0 var(--aqua);
+}
+.row.lvl-check {
+  box-shadow: inset 6px 0 0 #f2b705;
+}
+.row.lvl-avoid {
+  box-shadow: inset 6px 0 0 #e5533d;
+  background: #fff4f1;
+}
+.row.lvl-none .code {
+  color: var(--teal);
+}
+.row.lvl-check .code {
+  color: var(--check-fg);
+}
+.row.lvl-avoid .code {
+  color: var(--avoid-fg);
+}
+.dhead.lvl-check {
+  background: #ffe9a8;
+}
+.dhead.lvl-avoid {
+  background: #ffcabf;
+}
+.dhead.lvl-none {
+  background: var(--aqua);
+}
+
+/* Motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  70% {
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 6px 0 0 #f2b705,
+      0 0 0 0 rgba(242, 183, 5, 0.45);
+  }
+  50% {
+    box-shadow:
+      inset 6px 0 0 #f2b705,
+      0 0 0 6px rgba(242, 183, 5, 0);
+  }
+}
+.head h1,
+.dhead h1 {
+  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.row,
+.body > .card,
+.body > section {
+  animation: rise 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+.row.lvl-avoid {
+  animation:
+    rise 0.4s ease-out both,
+    nudge 0.5s 0.5s ease-in-out;
+  animation-delay: calc(var(--i, 0) * 55ms), calc(var(--i, 0) * 55ms + 0.4s);
+}
+.row.lvl-check {
+  animation:
+    rise 0.4s ease-out both,
+    breathe 1.6s 0.6s ease-out 2;
+  animation-delay: calc(var(--i, 0) * 55ms), calc(var(--i, 0) * 55ms + 0.4s);
+}
+.btn,
+.chip,
+.row,
+.tab,
+.iconbtn {
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+.btn:active,
+.chip:active,
+.iconbtn:active {
+  transform: scale(0.94);
+}
+a.row:active {
+  transform: scale(0.98);
+}
+.tab[aria-current='page'] svg {
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
