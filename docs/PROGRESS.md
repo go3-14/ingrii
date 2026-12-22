@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 22 December 2026, after the claims step.
+**Last updated:** 23 December 2026, after the India vs abroad section.
 
 **The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names), 3 (tabs and results) and 5 (claims) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
 
@@ -15,7 +15,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 35 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
-| 5. India vs abroad (#17) | Comparison screen with made-up pairs. Candidate pairs from Open Food Facts in `docs/research/india-abroad-candidates.md` | A person checks the candidates against real packs; then add them to `CHECKED_PAIRS` |
+| 5. India vs abroad (#17) | The Abroad tab, with three drafts: Fanta Orange, KitKat, salted crisps. More candidates in `docs/research/india-abroad-candidates.md` | A person checks each draft against both packs and fills in `checkedOn` in `web/src/compare/pairs.ts`. Five more products |
 | 6. Extras (#18) | Compare two scans (#9), claim check (#8), share picture (#10) | Wording review of the claim check. Send us a pack (#11) |
 | 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
@@ -45,6 +45,12 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 **Compare** (`web/src/compare/colours.ts`)
 
 - Colours written only as words, such as "Caramel Color", are shown as printed, marked "not in our data", with no code. Only names the label itself calls a colour are found; a colour named with no colour word nearby is still missed.
+
+**India vs abroad** (`web/src/compare/pairs.ts`)
+
+- All three pairs are drafts read from volunteers' photos on Open Food Facts. The UK Fanta photos are from 2022 and its recipe seems to have changed since.
+- Its typed-in values did not match the photos on several packs, so read the photos. The candidates file still holds the typed-in values.
+- Sharing a pair as a picture is not built. It should wait until pairs are checked.
 
 **Sources**
 
@@ -84,7 +90,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 - Additive data is based on foods sold in India, with FSSAI documents first. This replaced the format proposed in #2.
 - Unsourced facts from the older data are hidden.
-- Made-up pairs are never labelled as confirmed or checked.
+- India vs abroad has its own tab. A pair nobody has checked is shown as a draft, with what to check first.
 - India vs abroad candidates come from Open Food Facts (open licence), not from scraping shops or brand sites. The abroad side is the UK, which prints per 100 g like India.
 - Mistake reports go through GitHub issues while only testers use the app. Before the public launch, add an email link, so people without a GitHub account can report (decided 21 December 2026). The address is not chosen yet.
 
@@ -99,7 +105,7 @@ For a person:
 3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
 4. Read the privacy page (`/privacy`) and check every statement against how you use the app.
 5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
-6. Check the India vs abroad candidates against real packs or recent photos. Strongest leads: Sprite, Fanta, KitKat, Doritos, Lay's, Coca-Cola, Coke Zero, Horlicks, Corn Flakes. Check KitKat India's saturated fat, which looks mistyped.
+6. Check the three India vs abroad drafts against real packs; each page lists what to look at first. Next leads: Sprite, Doritos, Coca-Cola, Coke Zero, Horlicks, Corn Flakes.
 
 For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what to change. Then the issues are updated to match.
 

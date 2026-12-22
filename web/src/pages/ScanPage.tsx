@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createBarcodeReader } from '../barcode/scan';
 import { lookupBarcode } from '../barcode/lookup';
 import { useCamera } from '../camera/useCamera';
@@ -290,6 +290,14 @@ export function ScanPage() {
             >
               Try it with a made-up pack
             </button>
+          )}
+          {!add && (
+            <Link className="row slim" to="/abroad">
+              <span className="grow">
+                <span className="name">What we eat vs abroad</span>
+                <span className="sub">See how familiar snacks differ. No pack needed.</span>
+              </span>
+            </Link>
           )}
           <p className="note">Photos stay on this device and are never saved. English labels only for now.</p>
         </section>

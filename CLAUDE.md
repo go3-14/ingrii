@@ -36,7 +36,7 @@ npm run lint             # oxlint, not ESLint
 npm run format           # prettier --write
 ```
 
-India vs abroad candidates: `node scripts/find-india-abroad-candidates.mjs --cache <dir>` searches Open Food Facts (about 10 minutes; its search server is often busy, and a second run repeats only failed searches) and writes `docs/research/india-abroad-candidates.md`. Add `--offline` to rebuild from the cache. Candidates are research only: a pair goes into `CHECKED_PAIRS` only after a person checks the real packs.
+India vs abroad candidates: `node scripts/find-india-abroad-candidates.mjs --cache <dir>` searches Open Food Facts (about 10 minutes; its search server is often busy, and a second run repeats only failed searches) and writes `docs/research/india-abroad-candidates.md`. Add `--offline` to rebuild from the cache. Candidates are research only: a pair gets a `checkedOn` date only after a person checks the real packs.
 
 Label reading test (see `web/label-test/README.md`): `node label-test/fetch-photos.mjs`, then `node label-test/run.mjs browser` (the app's own scan code in Chromium, about a minute). Passing a Claude model ID instead of `browser` sends the photos to the Claude API and costs money.
 
@@ -58,7 +58,7 @@ barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutritio
 - `ScanPage` sets `draft` and goes to `/check`. `CheckPage` turns the draft into `scan` and goes to `/results/ingredients`; it can send the person back to `/` with `state: { add }` for one more photo. `ResultsPage` derives everything from `scan` with `useMemo`; results are never stored. `CurrentScan.photos` is in memory only: never save it. Saved scans (IndexedDB, max 100) keep the text, nutrition values, sizes and the names the person said to keep, so reopened scans reflect the current dataset, matcher and profile.
 - `state/app.tsx` is the single provider: it loads both datasets, builds the index, and holds the profile, draft and current scan. Use `useApp()` from `state/context.ts`.
 - `matcher/`, `data/` and `analysis/` are pure TypeScript with no React or DOM use in their logic. Keep them that way; they hold most of the tests.
-- Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. Four tabs: Scan `/`, Explore `/explore/:id?`, Compare `/compare`, Me `/me`. Results are `/results/:section` (`ingredients`, `nutrition`, `claims`), and `?item=E322` or `?item=maida` opens the ingredient panel. `ui/IngredientPanel.tsx` is the one panel for every ingredient: a sheet on phones, a column from 960 px. Old addresses redirect in `App.tsx`.
+- Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. Four tabs: Scan `/`, Explore `/explore/:id?`, Abroad `/abroad/:id?`, Me `/me`. Two of the person's own scans are compared at `/compare/scans`, reached from the results. Results are `/results/:section` (`ingredients`, `nutrition`, `claims`), and `?item=E322` or `?item=maida` opens the ingredient panel. `ui/IngredientPanel.tsx` is the one panel for every ingredient: a sheet on phones, a column from 960 px. Old addresses redirect in `App.tsx`.
 
 ### Themes and motion (`theme/`, `motion/`)
 
@@ -82,7 +82,9 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Compare (`compare/`)
 
-`comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a colour the label names only in words ("Caramel Color", "Colour (Caramel IV)") is kept as printed in `named`, never given a code; a label that mentions colour with no match must say so, never "none". Made-up pairs are never labelled as confirmed or checked (`matchLabel`).
+`comparePacks` sets two packs side by side per 100 g and names no winner. `colours.ts` counts an additive as a colour when Indian packs, FDA's list or the label itself calls it one; a colour the label names only in words ("Caramel Color", "Colour (Caramel IV)") is kept as printed in `named`, never given a code; a label that mentions colour with no match must say so, never "none". It is used for two scans only.
+
+`pairs.ts` holds the India vs abroad products shown in the Abroad tab, written by hand. Read the values from the pack photos: Open Food Facts' typed-in values were wrong on several packs. Every difference quotes the label (`printed`), which `pairProblems` checks. A pair with `checkedOn: null` is a draft and is shown as one; only the person who compared it with both packs may fill in the date. Each pair also says what is alike, and never names a winner. A rule abroad is given with its source, never as the reason for a difference.
 
 ### Share picture (`share/`)
 

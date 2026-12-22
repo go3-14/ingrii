@@ -1,176 +1,349 @@
-import { sodiumFromSalt } from '../nutrition/convert';
-import type { ComparedPack } from './types';
-
-/** One pack in a pair, with where and when it was bought. */
-export interface PairedProduct extends ComparedPack {
-  brand: string;
-  /** Country the pack was sold in, as printed on it or on the shop's page. */
+/** One side of a pair, copied from photos of the pack. */
+export interface PairedPack {
+  /** Name on the front of the pack. */
+  name: string;
+  /** Pack size, when a photo shows it. */
+  size: string | null;
+  /** Country the pack was made for. */
   country: string;
-  /** Day the pack was checked, `YYYY-MM-DD`. */
-  checkedOn: string;
-  /** Links to photos of the front, ingredient list and nutrition table. Needed for every pair that is not an example. */
-  photos: string[];
+  /** The ingredient words as printed, without allergen notes. */
+  text: string;
+  /** Printed lines of the nutrition table that a difference uses, per `per`. */
+  table: string[];
+  per: '100 g' | '100 ml';
+  /** Oldest day the photos used here were uploaded, `YYYY-MM-DD`. The pack may be older. */
+  photosFrom: string;
+  /** Where the photos are. */
+  photos: string;
+}
+
+export interface PairSide {
+  /** What we tell people. */
+  say: string;
+  /** The exact words it rests on, from `text` or `table`. `null` when the point is that nothing is listed. */
+  printed: string | null;
+}
+
+export interface PairDifference {
+  topic: string;
+  india: PairSide;
+  abroad: PairSide;
+  /** Ingredients people can read more about: a code or a word id, with the name to show. */
+  more: { id: string; name: string }[];
+}
+
+/** A rule abroad that may matter. It is never given as the reason for a difference. */
+export interface PairRule {
+  text: string;
+  /** The source's exact words. */
+  evidence: string;
+  source: { title: string; url: string; checkedOn: string };
 }
 
 export interface ProductPair {
   id: string;
-  /** Shown as such: "same product" is only for packs a person has confirmed to be one product. */
-  match: 'same' | 'closest';
-  /** Made up, to show how the screen works. Never counts as a claim about a real product. */
-  example: boolean;
-  india: PairedProduct;
-  abroad: PairedProduct;
+  /** Short name for the list. */
+  name: string;
+  /** Titles a scan may have that mean this product. Compared whole, so other flavours do not match. */
+  names: string[];
+  /** The main difference, in one sentence that names both countries. */
+  headline: string;
+  /**
+   * Day a person compared every line here with both packs, `YYYY-MM-DD`. `null` is a draft, and is shown as one.
+   * Only that person may fill it in. Git records who it was.
+   */
+  checkedOn: string | null;
+  india: PairedPack;
+  abroad: PairedPack;
+  differences: PairDifference[];
+  /** What the two labels have in common. Never empty, so the page does not show one side of the story. */
+  alike: string[];
+  rules: PairRule[];
+  /** What the person checking should look at first. Shown while the pair is a draft. */
+  toCheck: string[];
 }
 
+const off = (code: string) => `https://world.openfoodfacts.org/product/${code}`;
+
 /**
- * Pairs checked by a person against photos of both packs. Empty until the first one is confirmed:
- * add a pair only with current photos of both packs (see issue #6).
+ * The same food in India and abroad. Read from pack photos on Open Food Facts, not from its typed-in values,
+ * which did not match the photos on several packs.
  */
-export const CHECKED_PAIRS: ProductPair[] = [];
-
-const made = { brand: 'Sample Foods (made up)', checkedOn: '2026-12-19', photos: [] as string[] };
-
-/** Invented packs, for trying the comparison. Not real products. */
-export const EXAMPLE_PAIRS: ProductPair[] = [
+export const PAIRS: ProductPair[] = [
   {
-    id: 'example-corn-sticks',
-    match: 'closest',
-    example: true,
+    id: 'fanta-orange',
+    name: 'Fanta Orange',
+    names: ['Fanta', 'Fanta Orange', 'Fanta Orange Flavour'],
+    headline: 'The UK version lists orange juice. The India version lists a colour and flavours, and no juice.',
+    checkedOn: null,
     india: {
-      ...made,
-      name: 'Crunchy corn sticks (India)',
+      name: 'Fanta, Added Orange Flavour',
+      size: '750 ml',
       country: 'India',
-      foodType: 'savoury snack',
-      text: 'Corn Meal, Refined Palmolein, Salt, Sugar, Spices and Condiments, Flavour Enhancer (635), Colour (150d).',
-      nutrition: {
-        basis: '100g',
-        values: {
-          energy: 520,
-          protein: 6,
-          carbohydrate: 56,
-          sugars: 4,
-          addedSugars: 3,
-          fat: 29,
-          saturatedFat: 13,
-          transFat: 0.1,
-          sodium: 780,
-        },
-      },
-      pack: { servingSize: 30, packSize: 60, kind: 'food' },
+      text: 'CARBONATED WATER, SUGAR, ACIDITY REGULATOR (330), STABILIZERS (414, 445), PRESERVATIVE (211), COLOUR (110), FLAVOURS (NATURAL & NATURE-IDENTICAL FLAVORING SUBSTANCES).',
+      table: ['TOTAL SUGARS 13.7 g', 'SODIUM 22.3 mg'],
+      per: '100 ml',
+      photosFrom: '2023-04-17',
+      photos: off('8901764022272'),
     },
     abroad: {
-      ...made,
-      name: 'Crunchy corn sticks (UK)',
+      name: 'Fanta Orange',
+      size: '330 ml',
       country: 'United Kingdom',
-      foodType: 'savoury snack',
-      text: 'Corn Meal, Sunflower Oil, Salt, Sugar, Paprika Powder.',
-      nutrition: {
-        basis: '100g',
-        values: {
-          energy: 505,
-          protein: 6,
-          carbohydrate: 58,
-          sugars: 3.5,
-          // UK labels often leave added sugars out: it stays not listed, never zero.
-          addedSugars: null,
-          fat: 26,
-          saturatedFat: 3.2,
-          transFat: null,
-          // The UK label prints salt, 1.4 g.
-          sodium: sodiumFromSalt(1.4),
+      text: 'Carbonated Water, Sugar, Orange Juice From Concentrate (3.7%), Citrus Fruit From Concentrate (1.3%), Acids (Citric Acid, Malic Acid), Vegetable Extracts (Carrot, Pumpkin), Sweeteners (Acesulfame K, Sucralose), Preservative (Potassium Sorbate), Acidity Regulator (Sodium Citrates), Stabiliser (Guar Gum), Natural Orange Flavourings With Other Natural Flavourings, Antioxidant (Ascorbic Acid).',
+      table: ['of which sugars: 4.5g', 'Salt: 0g'],
+      per: '100 ml',
+      photosFrom: '2022-05-13',
+      photos: off('5000112552119'),
+    },
+    differences: [
+      {
+        topic: 'Orange juice',
+        india: { say: 'None listed', printed: null },
+        abroad: { say: '3.7% orange juice', printed: 'Orange Juice From Concentrate (3.7%)' },
+        more: [],
+      },
+      {
+        topic: 'Colour',
+        india: { say: 'Colour 110, sunset yellow', printed: 'COLOUR (110)' },
+        abroad: {
+          say: 'No colour named. It lists carrot and pumpkin extracts.',
+          printed: 'Vegetable Extracts (Carrot, Pumpkin)',
+        },
+        more: [{ id: 'E110', name: 'Sunset yellow (110)' }],
+      },
+      {
+        topic: 'Sugar',
+        india: { say: '13.7 g in 100 ml', printed: 'TOTAL SUGARS 13.7 g' },
+        abroad: { say: '4.5 g in 100 ml', printed: 'of which sugars: 4.5g' },
+        more: [],
+      },
+      {
+        topic: 'Sweeteners',
+        india: { say: 'None listed', printed: null },
+        abroad: { say: 'Two, as well as sugar', printed: 'Sweeteners (Acesulfame K, Sucralose)' },
+        more: [],
+      },
+    ],
+    alike: [
+      'Carbonated water comes first and sugar second on both.',
+      'Both have a preservative and a stabiliser, though not the same ones.',
+    ],
+    rules: [
+      {
+        text: 'In the UK, makers pay a levy on soft drinks with added sugar once they reach 5 g of sugar in 100 ml.',
+        evidence:
+          'it contains at least 5 grams (g) of sugar per 100 millilitres (ml) in its ready to drink or diluted form',
+        source: {
+          title: 'Check if your drink is liable for the Soft Drinks Industry Levy, GOV.UK',
+          url: 'https://www.gov.uk/guidance/check-if-your-drink-is-liable-for-the-soft-drinks-industry-levy',
+          checkedOn: '2026-12-23',
         },
       },
-      pack: { servingSize: 25, packSize: 50, kind: 'food' },
-    },
+      {
+        text: 'In the UK, food and drink with sunset yellow must print this: “May have an adverse effect on activity and attention in children”.',
+        evidence: 'Food and drink containing any of these six colours must carry a warning on the packaging.',
+        source: {
+          title: 'Food additives, Food Standards Agency',
+          url: 'https://www.gov.uk/government/publications/food-additives/food-additives',
+          checkedOn: '2026-12-23',
+        },
+      },
+    ],
+    toCheck: [
+      'The UK photos are from 2022, and a newer UK bottle seems to have a changed recipe. Find a current UK pack.',
+      'The India photos are from 2023. A 2025 photo of the 2 litre bottle shows the same ingredients.',
+    ],
   },
   {
-    id: 'example-orange-drink',
-    match: 'same',
-    example: true,
+    id: 'kitkat',
+    name: 'KitKat',
+    names: ['KitKat', 'Kit Kat', 'Nestle KitKat', 'Nestle Kit Kat', 'Nestlé KitKat'],
+    headline: 'The UK pack calls it milk chocolate and lists cocoa butter. The India pack calls it a coated wafer.',
+    checkedOn: null,
     india: {
-      ...made,
-      name: 'Fizzy orange drink (India)',
+      name: 'KitKat',
+      size: '22.1 g',
       country: 'India',
-      foodType: 'fizzy drink',
-      text: 'Carbonated Water, Sugar, Acidity Regulator (330), Preservative (211), Colour (110).',
-      nutrition: {
-        basis: '100ml',
-        values: {
-          energy: 46,
-          protein: 0,
-          carbohydrate: 11.5,
-          sugars: 11.5,
-          addedSugars: 11.5,
-          fat: 0,
-          saturatedFat: 0,
-          transFat: 0,
-          sodium: 12,
-        },
-      },
-      pack: { servingSize: 250, packSize: 750, kind: 'drink' },
+      text: 'Coated Wafer. Sugar, Milk solids (16.2%), Fractionated vegetable fat, Hydrogenated vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent (500(ii)), Artificial (Vanilla) flavouring substance, Iodised salt, Flour treatment agent (516) and Nature identical flavouring substance.',
+      table: ['Total Sugars (g) 35.1', 'Saturated Fat (g) (not more than) 24.5', 'Sodium (mg) 97.4'],
+      per: '100 g',
+      photosFrom: '2025-04-02',
+      photos: off('8901058015171'),
     },
     abroad: {
-      ...made,
-      name: 'Fizzy orange drink (US)',
-      country: 'United States',
-      foodType: 'fizzy drink',
-      text: 'Carbonated Water, High Fructose Corn Syrup, Citric Acid, Sodium Benzoate, Yellow 6.',
-      // US labels give one serving (a 355 ml can), not 100 ml.
-      nutrition: {
-        basis: 'serving',
-        values: {
-          energy: 160,
-          protein: 0,
-          carbohydrate: 43,
-          sugars: 43,
-          addedSugars: 43,
-          fat: 0,
-          saturatedFat: 0,
-          transFat: 0,
-          sodium: 55,
-        },
-      },
-      pack: { servingSize: 355, packSize: 355, kind: 'drink' },
+      name: 'KitKat, four fingers',
+      size: '41.5 g',
+      country: 'United Kingdom',
+      text: 'Four crispy wafer fingers covered with milk chocolate (66%). sugar, WHEAT flour (WHEAT flour, calcium, niacin, iron, folic acid, thiamin), whole MILK powder, cocoa mass, cocoa butter, vegetable fats (palm, shea, palm kernel, sal), whey powder product (MILK), skimmed MILK powder, emulsifier (lecithins), yeast, raising agent (sodium bicarbonate), glucose syrup, butterfat (MILK), whey powder (MILK), natural flavourings.',
+      table: ['of which: sugars 49.6g', 'of which: saturates 13.8g', 'Salt 0.22g'],
+      per: '100 g',
+      photosFrom: '2026-03-07',
+      photos: off('7613035220126'),
     },
+    differences: [
+      {
+        topic: 'What the pack calls it',
+        india: { say: 'Coated wafer', printed: 'Coated Wafer' },
+        abroad: { say: 'Wafer covered with milk chocolate', printed: 'covered with milk chocolate (66%)' },
+        more: [],
+      },
+      {
+        topic: 'Fats',
+        india: {
+          say: 'Fractionated and hydrogenated vegetable fats',
+          printed: 'Fractionated vegetable fat, Hydrogenated vegetable fats',
+        },
+        abroad: {
+          say: 'Cocoa butter, then palm, shea, palm kernel and sal fats',
+          printed: 'cocoa butter, vegetable fats (palm, shea, palm kernel, sal)',
+        },
+        more: [
+          { id: 'hydrogenated-fat', name: 'Hydrogenated fat' },
+          { id: 'fractionated-fat', name: 'Fractionated fat' },
+          { id: 'cocoa-butter', name: 'Cocoa butter' },
+        ],
+      },
+      {
+        topic: 'Flavourings',
+        india: { say: 'Artificial vanilla and nature identical', printed: 'Artificial (Vanilla) flavouring substance' },
+        abroad: { say: 'Natural', printed: 'natural flavourings' },
+        more: [
+          { id: 'artificial-flavour', name: 'Artificial flavour' },
+          { id: 'nature-identical-flavour', name: 'Nature identical flavour' },
+        ],
+      },
+      {
+        topic: 'Sugar',
+        india: { say: '35.1 g in 100 g', printed: 'Total Sugars (g) 35.1' },
+        abroad: { say: '49.6 g in 100 g', printed: 'of which: sugars 49.6g' },
+        more: [],
+      },
+    ],
+    alike: [
+      'Sugar is the first ingredient on both.',
+      'Both use lecithin as the emulsifier, and sodium bicarbonate (500) to make the wafer rise.',
+      'Salt is about the same: 0.24 g in India and 0.22 g in the UK, in 100 g.',
+    ],
+    rules: [],
+    toCheck: [
+      'The India ingredient photo is blurred. Read “Cocoa solids (4.5%)”, “500(ii)” and the flavouring words on a real pack.',
+      'The India pack gives saturated fat as “not more than” 24.5 g. That is a limit, not an amount, so we do not compare it.',
+    ],
+  },
+  {
+    id: 'lays-salted',
+    name: 'Lay’s Classic Salted and Walkers Ready Salted',
+    names: ['Lay’s Classic Salted', "Lay's Classic Salted", 'Lays Classic Salted', 'Walkers Ready Salted'],
+    headline: 'The India pack lists palmolein and rice bran oil. The UK pack lists sunflower and rapeseed oil.',
+    checkedOn: null,
+    india: {
+      name: 'Lay’s Classic Salted',
+      size: '35 g',
+      country: 'India',
+      text: 'Potato, Edible Vegetable Oil (Palmolein, Rice Bran Oil), Iodised Salt (0.9%).',
+      table: ['Total Sugars 0.6 g', 'Total Fat 35.1 g', 'Saturated Fat 13.2 g', 'Sodium 500 mg'],
+      per: '100 g',
+      photosFrom: '2025-06-09',
+      photos: off('8901491503013'),
+    },
+    abroad: {
+      name: 'Walkers Ready Salted',
+      size: null,
+      country: 'United Kingdom',
+      text: 'Potatoes, Vegetable Oils (Sunflower, Rapeseed, in varying proportions), Salt, Antioxidants (Rosemary Extract, Ascorbic Acid, Tocopherol Rich Extract, Citric Acid).',
+      table: ['of which Sugars 0.4g', 'Fat 31g', 'of which Saturates 2.5g', 'Salt 1.3g'],
+      per: '100 g',
+      photosFrom: '2025-07-24',
+      photos: off('5000328036588'),
+    },
+    differences: [
+      {
+        topic: 'Oil',
+        india: { say: 'Palmolein and rice bran oil', printed: 'Edible Vegetable Oil (Palmolein, Rice Bran Oil)' },
+        abroad: {
+          say: 'Sunflower and rapeseed oil',
+          printed: 'Vegetable Oils (Sunflower, Rapeseed, in varying proportions)',
+        },
+        more: [{ id: 'palmolein', name: 'Palmolein' }],
+      },
+      {
+        topic: 'Saturated fat',
+        india: { say: '13.2 g in 100 g', printed: 'Saturated Fat 13.2 g' },
+        abroad: { say: '2.5 g in 100 g', printed: 'of which Saturates 2.5g' },
+        more: [],
+      },
+      {
+        topic: 'Antioxidants',
+        india: { say: 'None listed', printed: null },
+        abroad: {
+          say: 'Four, including rosemary extract',
+          printed: 'Antioxidants (Rosemary Extract, Ascorbic Acid, Tocopherol Rich Extract, Citric Acid)',
+        },
+        more: [],
+      },
+    ],
+    alike: [
+      'Both are potato, oil and salt, in that order.',
+      'Salt is about the same: 1.25 g in India and 1.3 g in the UK, in 100 g.',
+      'Both have less than 1 g of sugar in 100 g.',
+    ],
+    rules: [],
+    toCheck: [
+      'Glare hides the second oil on the India photo. “Rice Bran” comes from the text typed in by a volunteer.',
+      'We picked Walkers as the closest UK pack. We have no source that says it is the same product.',
+    ],
   },
 ];
 
-export const ALL_PAIRS: ProductPair[] = [...CHECKED_PAIRS, ...EXAMPLE_PAIRS];
+export const isChecked = (p: ProductPair) => p.checkedOn !== null;
 
-/** How closely the two packs match, in words. A made-up pair is never called confirmed. */
-export function matchLabel(pair: ProductPair): string {
-  if (pair.example) return 'These packs are made up, to show how the comparison works.';
-  return pair.match === 'same' ? 'Same product, confirmed.' : 'Closest match, not confirmed as the same product.';
-}
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/** What is missing from a pair. Empty when it is complete. Used by the data test. */
+/** What is missing or unsupported in a pair. Empty when it is complete. Used by the data test. */
 export function pairProblems(pair: ProductPair): string[] {
   const out: string[] = [];
-  for (const [side, p] of [
+  const sides = [
     ['india', pair.india],
     ['abroad', pair.abroad],
-  ] as const) {
+  ] as const;
+  for (const [side, p] of sides) {
     if (!p.name.trim()) out.push(`${side}: no name`);
     if (!p.country.trim()) out.push(`${side}: no country`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checkedOn)) out.push(`${side}: no date`);
-    if (!pair.example && p.photos.length === 0) out.push(`${side}: no photos`);
-    for (const url of p.photos) if (!/^https:\/\//.test(url)) out.push(`${side}: photo link is not https`);
+    if (!p.text.trim()) out.push(`${side}: no ingredients`);
+    if (!DAY.test(p.photosFrom)) out.push(`${side}: no photo date`);
+    if (!p.photos.startsWith('https://')) out.push(`${side}: photo link is not https`);
+    for (const d of pair.differences) {
+      const { printed } = d[side];
+      if (printed !== null && !p.text.includes(printed) && !p.table.includes(printed)) {
+        out.push(`${side}: "${printed}" is not on the label`);
+      }
+    }
   }
   if (pair.india.country.trim().toLowerCase() === pair.abroad.country.trim().toLowerCase()) {
     out.push('both packs are from the same country');
   }
+  if (pair.india.per !== pair.abroad.per) out.push('the tables are not per the same amount');
+  if (pair.differences.length < 2 || pair.differences.length > 4) out.push('needs 2 to 4 differences');
+  if (pair.alike.length === 0) out.push('nothing in common is listed');
+  if (pair.checkedOn !== null && !DAY.test(pair.checkedOn)) out.push('the check has no date');
+  for (const r of pair.rules) {
+    if (!r.evidence.trim() || !r.source.url.startsWith('https://') || !DAY.test(r.source.checkedOn)) {
+      out.push(`rule without a source: ${r.text}`);
+    }
+  }
   return out;
 }
 
-/** The pair a scanned or typed pack belongs to, by its name. Names are compared without case or brackets. */
-export function pairFor(title: string, pairs: ProductPair[] = ALL_PAIRS): ProductPair | undefined {
-  const key = (s: string) =>
-    s
-      .replace(/\([^)]*\)/g, ' ')
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .trim();
+const key = (s: string) =>
+  s
+    .replace(/\([^)]*\)/g, ' ')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+/** The pair a scanned or typed pack belongs to, by its whole name. "Fanta Apple" is not "Fanta". */
+export function pairFor(title: string, pairs: ProductPair[] = PAIRS): ProductPair | undefined {
   const wanted = key(title);
-  if (!wanted) return undefined;
-  return pairs.find((p) => key(p.india.name) === wanted || key(p.abroad.name) === wanted);
+  return wanted ? pairs.find((p) => p.names.some((n) => key(n) === wanted)) : undefined;
 }

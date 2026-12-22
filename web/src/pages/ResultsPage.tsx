@@ -444,15 +444,19 @@ export function ResultsPage() {
             </Link>
           )}
           {pair && (
-            <Link className="row slim" to={`/compare/${pair.id}`}>
+            <Link className="row slim" to={`/abroad/${pair.id}`}>
               <span className="grow">
                 <span className="name">Sold abroad too</span>
-                <span className="sub">
-                  See how it differs in {pair.india.country === 'India' ? pair.abroad.country : pair.india.country}
-                </span>
+                <span className="sub">See how the label differs in the {pair.abroad.country}</span>
               </span>
             </Link>
           )}
+          <Link className="row slim" to="/compare/scans">
+            <span className="grow">
+              <span className="name">Compare with another pack</span>
+              <span className="sub">Side by side with one you saved</span>
+            </span>
+          </Link>
           <div className="btnrow">
             <button className="btn ghost" onClick={edit}>
               Edit
