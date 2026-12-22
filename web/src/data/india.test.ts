@@ -93,9 +93,14 @@ describe('on top of the older data', () => {
   it('covers every India additive and shows its sourced name', () => {
     for (const a of data.additives) expect(index.byCode.get(a.code), a.code).toMatchObject({ name: a.name, india: a });
   });
-  it('does not change what is matched by name', () => {
-    expect(index.byAlias.size).toBe(plain.byAlias.size);
-    for (const [alias, a] of plain.byAlias) expect(index.byAlias.get(alias)?.code, alias).toBe(a.code);
+  it('keeps the older names, except where FSSAI gives the name to another code', () => {
+    const moved = [...plain.byAlias].filter(([alias, a]) => index.byAlias.get(alias)?.code !== a.code);
+    expect(moved.map(([alias, a]) => [alias, a.code, index.byAlias.get(alias)?.code])).toEqual([
+      ['thiodipropionicacid', 'E313', 'E388'],
+      ['amidatedpectin', 'E440b', 'E440'],
+      ['dicalciumdiphosphate', 'E540', 'E450'],
+      ['polydimethylsiloxane', 'E900a', 'E900'],
+    ]);
   });
   it('still finds an additive by its older name', () => {
     for (const a of plain.byCode.values())

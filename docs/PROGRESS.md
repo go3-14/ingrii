@@ -5,14 +5,14 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Last updated:** 22 December 2026, after the dark themes and the new plan.
 
-**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. None has started. The table below still uses the old phases, as the issues do.
+**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Step 1 (names) is built; the rest have not started. The table below still uses the old phases, as the issues do.
 
 ## Where each phase stands
 
 | Phase | Built | Still missing |
 | --- | --- | --- |
 | 1. Scan test (#13) | Test set, scorer, PaddleOCR in the app | Scores on our own phone photos. Pack answers not checked by a person |
-| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines, recording each in `web/src/data/reviews.ts` |
+| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 35 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs. Candidate pairs from Open Food Facts in `docs/research/india-abroad-candidates.md` | A person checks the candidates against real packs; then add them to `CHECKED_PAIRS` |
@@ -20,6 +20,12 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
 ## Known problems
+
+**Names** (`web/src/data/names.ts`, `web/src/data/words.ts`)
+
+- 103 of 107 names picked as common on labels are recognised, up from 54. Missing, for want of an official definition: monoglycerides, inulin, taurine and edible gum.
+- On our typed-out packs about 45% of named ingredients are explained (217 of 479, a rough count). Most of the rest are plain foods, spices and flavourings, which step 2 covers.
+- 13 of the ingredient word lines are new and nobody has checked them yet.
 
 **Claim check** (`web/src/claims/`)
 
@@ -93,5 +99,5 @@ For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what 
 
 For Claude:
 
-1. Step 1 of the plan: make the matcher recognise the FSSAI, sub-code and everyday names (baking soda, MSG, TBHQ).
+1. Step 2 of the plan: one substance list, with unknown items shown and a person's own notes.
 2. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.

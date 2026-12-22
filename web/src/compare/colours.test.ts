@@ -29,7 +29,7 @@ describe('US colour names', () => {
     ]);
   });
   it('does not take an amount or another number for a colour', () => {
-    for (const t of ['Beet Red 3%', 'Red 3.5 g', 'Red 40 g', 'Yellow 60', 'Blue 12', 'Red 30', 'Bored 3']) {
+    for (const t of ['Bright Red 3%', 'Red 3.5 g', 'Red 40 g', 'Yellow 60', 'Blue 12', 'Red 30', 'Bored 3']) {
       expect(findAdditives(t, index).matches, t).toEqual([]);
     }
   });
@@ -54,9 +54,9 @@ describe('coloursIn', () => {
   it('keeps colours written only as words, as printed, without a code', () => {
     expect(named('Sugar, Caramel Color, Salt')).toEqual(['Caramel Color']);
     expect(named('Sugar, Colour (Caramel IV), Salt')).toEqual(['Caramel IV']);
-    expect(named('Wheat, Natural Colour (Beta-Carotene), Sugar')).toEqual(['Beta-Carotene']);
+    expect(named('Wheat, Natural Colour (Safflower), Sugar')).toEqual(['Safflower']);
     expect(named('Contains Added Natural Colours (Caramel)')).toEqual(['Caramel']);
-    expect(named('Sugar, Colour: Paprika Extract, Salt')).toEqual(['Paprika Extract']);
+    expect(named('Sugar, Colour: Spirulina Extract, Salt')).toEqual(['Spirulina Extract']);
     expect(named('Rice, Turmeric (for colour), Salt')).toEqual(['Turmeric']);
     expect(named('Sugar, Colour (Mystery Purple)')).toEqual(['Mystery Purple']);
     expect(coloursIn('Sugar, Caramel Color', index).unmatched).toBe(false);
@@ -68,8 +68,13 @@ describe('coloursIn', () => {
     expect(named('Sugar, Annatto (color), Salt')).toEqual([]);
   });
 
+  it('gives a code to colours whose names we hold', () => {
+    expect(codes('Wheat, Natural Colour (Beta-Carotene), Sugar')).toEqual(['E160a']);
+    expect(codes('Sugar, Colour: Paprika Extract, Salt')).toEqual(['E160c']);
+  });
+
   it('does not list a matched colour again as a name', () => {
-    expect(named('Sugar, Colours (Curcumin, Paprika Extract)')).toEqual(['Paprika Extract']);
+    expect(named('Sugar, Colours (Curcumin, Spirulina Extract)')).toEqual(['Spirulina Extract']);
     expect(named('Sugar, Artificial Colors (Red 40, Yellow 5)')).toEqual([]);
     expect(named('Sugar, Colour (150d)')).toEqual([]);
   });

@@ -16,7 +16,7 @@ This replaces the seven-phase plan. The work lives in GitHub issues, which still
 
 Each step is one or more pull requests. Design and animation come last.
 
-1. **Names (#4).** Match the FSSAI names, sub-code names and everyday names. *Done when all 107 test names are recognised.*
+1. **Names (#4).** Match the FSSAI names, sub-code names and everyday names. *Built: 103 of the 107 are recognised. Monoglycerides, inulin, taurine and edible gum wait for a source that defines them.*
 2. **One substance list (#4).** It replaces the two additive files and the word list, and adds uncoded ingredients such as flavourings, starches and oils. Unknown items are always listed, and a person can add their own note, kept on their device. An optional send button (#11) shows exactly what is sent. *Done when 95% of named ingredients on the test packs are explained.*
 3. **Tabs and results (#15).** Four tabs, and results in three sections. See below.
 4. **Reading (#3, #13).** Warn about blur and glare before reading, join several photos, ask "Did you mean Lecithin (322)?" for near matches, and highlight doubtful numbers. *Done when scores beat today's and no guess is used without a Yes.*

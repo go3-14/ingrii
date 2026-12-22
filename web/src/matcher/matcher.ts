@@ -60,6 +60,9 @@ const US_COLOUR = new RegExp(
   `(?<![a-z0-9])(?:fd\\s*&\\s*c\\s+)?(${[...new Set(US_COLOURS.map((c) => c.name.split(' ')[0]))].join('|')})\\s+(?:no\\.?\\s*|#\\s*)?(\\d{1,2})(?![0-9a-z]|[.,]\\d)${UNIT}`,
   'gi',
 );
+// "No added MSG", "free from MSG": the label says it is not there.
+const ABSENT_BEFORE = /(?:^|[^a-z])(?:no|without|zero|free\s+(?:from|of))\s+(?:(?:added|artificial|any)\s+)*$/i;
+const ABSENT_AFTER = /^[\s-]*free(?![a-z])/i;
 /** How far to look for the closing bracket, which text readers sometimes miss. */
 const MAX_BRACKET = 120;
 
@@ -159,7 +162,12 @@ export function findAdditives(text: string, index: AdditiveIndex): MatchResult {
       const range = { start: n.index, end: n.index + n[0].length };
       // "Lactic acid cultures" are bacteria, not the acid.
       if (/^\s+(?:cultures?|bacteria)\b/i.test(text.slice(range.end, range.end + 12))) continue;
+      // "Marketed by Ajinomoto India" is the company.
+      if (/^aji/i.test(n[0]) && /^[\s.]*(?:india|co\b|group|foods?)/i.test(text.slice(range.end, range.end + 12)))
+        continue;
       if (overlaps(range, taken)) continue;
+      if (ABSENT_AFTER.test(text.slice(range.end, range.end + 8))) continue;
+      if (ABSENT_BEFORE.test(text.slice(Math.max(0, range.start - 40), range.start))) continue;
       const additive = aliasLookup(index, n[0]);
       if (additive) matches.push({ additive, via: 'name', ...range, text: n[0] });
     }

@@ -21,7 +21,13 @@ export function searchAdditives(index: AdditiveIndex, query: string, limit = 30)
     return [...(exact ? [exact] : []), ...starts].slice(0, limit);
   }
   const needle = q.toLowerCase();
-  const names = (a: Additive) => [a.name, a.alsoCalled ?? ''].map((n) => n.toLowerCase());
+  const names = (a: Additive) =>
+    [
+      a.name,
+      a.alsoCalled ?? '',
+      ...(a.india?.variants.map((v) => v.name) ?? []),
+      ...(index.otherNames.get(a.code) ?? []),
+    ].map((n) => n.toLowerCase());
   const hits = index.all.filter((a) => names(a).some((n) => n.includes(needle)));
   const starts = (a: Additive) => (names(a).some((n) => n.startsWith(needle)) ? 0 : 1);
   return firstPerCode(hits.sort((a, b) => starts(a) - starts(b) || byCodeOrder(a, b))).slice(0, limit);
