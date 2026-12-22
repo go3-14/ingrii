@@ -1,3 +1,4 @@
+import { CLAIM_IDS } from '../claims/claims';
 import { parseProfile, type Profile } from '../analysis/profile';
 import { NUTRIENTS, type NutritionReading, type NutritionValues } from '../nutrition/types';
 import type { PackDetails } from '../nutrition/facts';
@@ -62,6 +63,8 @@ function parseScan(raw: unknown): SavedScan | null {
     nutrition: parseNutritionReading(raw.nutrition),
     pack: parsePack(raw.pack),
     kept: Array.isArray(raw.kept) ? raw.kept.filter((k): k is string => typeof k === 'string').slice(0, 100) : [],
+    ...(Array.isArray(raw.claims) ? { claims: CLAIM_IDS.filter((c) => (raw.claims as unknown[]).includes(c)) } : {}),
+    ...(amount(raw.fibre) === null ? {} : { fibre: amount(raw.fibre) }),
   };
 }
 

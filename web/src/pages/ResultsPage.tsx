@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ALLERGENS, findAllergens } from '../analysis/flags';
-import { detectClaims } from '../claims/claims';
+import { CLAIMS, checkClaim, detectClaims } from '../claims/claims';
 import { pairFor } from '../compare/pairs';
 import { jobsOf } from '../data/index';
 import { UNCHECKED, aboutChecked, wordChecked } from '../data/reviews';
@@ -71,7 +71,20 @@ export function ResultsPage() {
     [scan, portion],
   );
   const portions = useMemo(() => (scan?.nutrition ? portionsFor(scan.nutrition, scan.pack) : []), [scan]);
-  const points = useMemo(() => highlights(entries, allergens, overall), [entries, allergens, overall]);
+  const mismatches = useMemo(
+    () =>
+      index && scan
+        ? (scan.claims ?? [])
+            .map((id) => checkClaim(id, scan, index))
+            .filter((f) => f.answer === 'mismatch')
+            .map((f) => ({ name: CLAIMS[f.claim].name, why: f.headline }))
+        : [],
+    [index, scan],
+  );
+  const points = useMemo(
+    () => highlights(entries, allergens, overall, mismatches),
+    [entries, allergens, overall, mismatches],
+  );
   const questions = useMemo(
     () => (index && scan ? questionsFor(entries, index, scan.kept ?? []) : []),
     [entries, index, scan],
@@ -82,7 +95,7 @@ export function ResultsPage() {
         ? lessonsFor({
             hasText: scan.text.trim().length > 0,
             hasNutrition: Boolean(scan.nutrition),
-            hasClaim: detectClaims(scan.text).length > 0,
+            hasClaim: Boolean(scan.claims?.length) || detectClaims(scan.text).length > 0,
             perServing: scan.nutrition?.basis === 'serving',
             wordKinds: findWords(scan.text).map((m) => m.word.kind),
           })
@@ -137,6 +150,8 @@ export function ResultsPage() {
         nutrition: scan.nutrition,
         pack: scan.pack,
         kept: scan.kept,
+        claims: scan.claims,
+        fibre: scan.fibre,
       });
       setScan({ ...scan, savedId: id });
       say('Saved');
@@ -412,7 +427,13 @@ export function ResultsPage() {
                 </button>
               </div>
             ))}
-          {section === 'claims' && <ClaimCheck scan={scan} />}
+          {section === 'claims' && (
+            <ClaimCheck
+              scan={scan}
+              index={index}
+              onChange={(claims) => setScan({ ...scan, savedId: undefined, claims })}
+            />
+          )}
 
           {lesson && (
             <Link to={`/lessons/${lesson.id}`} className="row slim">

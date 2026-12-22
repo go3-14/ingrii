@@ -1180,20 +1180,12 @@ textarea {
 .claimrule p {
   padding: 8px 0 2px;
 }
-.claimrule details {
-  padding-bottom: 8px;
-}
 .claimrule summary {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
+  padding: 12px 0;
 }
 .claimbox h3 {
-  padding-top: 4px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .lesson {

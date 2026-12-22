@@ -9,7 +9,7 @@ This replaces the seven-phase plan. The work lives in GitHub issues, which still
 - **Names:** of 107 names picked as common on labels, the app knew 54. It missed baking soda, MSG, TBHQ, glycerine and vanillin. The matcher searches only the older dataset's names, not the FSSAI names or sub-code names we already hold.
 - **Ingredients:** on our typed-out packs, about 38% of named ingredients get an explanation (184 of 479, a rough count).
 - **Photos:** 54% of nutrition numbers and 55% of additive codes are read correctly on the test photos. Larger PaddleOCR models did no better (#13).
-- **Claims:** five are covered. Whole wheat against maida is not one of them.
+- **Claims:** 16 are covered, including whole wheat against maida. "Baked" has no FSSAI rule, and "high protein" needs ICMR's daily amounts, so both always answer "cannot tell".
 - **India vs abroad:** no checked pair yet, only two made-up examples.
 
 ## Order of work
@@ -53,7 +53,7 @@ Parked: sugar quiz and posters (#12). The share picture (#10) and comparing two 
 
 - Every fact needs a person to check it. Start with the substances most common on packs, and mark the rest "Not yet checked".
 - Rules and recipes change. Show the checked date and flag entries older than a year.
-- To verify: newer FSSAI orders on claims, including "100% fruit juice", and what Open Food Facts' licence asks when its data is copied into ours.
+- To verify: the text of FSSAI's 2025 advisory on "100%" claims (its site was down), and what Open Food Facts' licence asks when its data is copied into ours.
 - Hindi and regional labels are untested. Cheap phones are untested.
 - Saved scans stay on the old address when the site moves. Export and import must come first.
 - No tests cover the screens yet.

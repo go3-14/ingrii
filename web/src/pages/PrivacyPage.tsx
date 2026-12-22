@@ -38,8 +38,8 @@ export function PrivacyPage() {
         <h2 className="h2">What is saved on this device</h2>
         <p>
           Your lists (additives and allergens to flag) and the notes you add about ingredients are saved in this
-          browser. So are the scans you choose to save to history: their text, nutrition values and pack sizes, up to
-          100 scans. The colour theme you pick is saved too.
+          browser. So are the scans you choose to save to history: their text, nutrition values, pack sizes and the
+          claims you ticked, up to 100 scans. The colour theme you pick is saved too.
         </p>
         <p>
           Nothing of this is sent to us or anyone else. You can delete scans and notes under Me. Export puts all of it

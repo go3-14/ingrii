@@ -94,7 +94,7 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Lessons and claim check (`lessons/`, `claims/`)
 
-`lessons.ts` holds the lessons, whose quotes come from the two regulations in `CLAIM_SOURCES`, and `samplePack.ts` the invented pack; a lesson with no source stays empty (`needs-source`). `claims.ts` sets a front-of-pack claim beside FSSAI's rule and the label's facts, and never says a claim is right or wrong. `ingredients.ts` reads the list as nested items and leaves out claims, dates and flavours; add new words to the searches in `claims.ts`, with what they must not match. In both, every statement carries the regulation's exact words in `evidence`.
+`lessons.ts` holds the lessons, whose quotes come from the two regulations in `CLAIM_SOURCES`, and `samplePack.ts` the invented pack; a lesson with no source stays empty (`needs-source`). `claims/rules.ts` holds each front-of-pack claim with FSSAI's rule, and `claims.ts` compares it with the label: `agrees`, `mismatch` or `cannot-tell`. Describe the label, never the brand. An answer that rests on *not* finding something must go through `notFound`, which turns it into `cannot-tell` when any ingredient is unknown to us. The person ticks the claims on the check page (`ui/ClaimPicker.tsx`); they are kept in `CurrentScan.claims`. After a change, read the answers on the real packs, not only the made-up tests. `ingredients.ts` reads the list as nested items and leaves out claims, dates and flavours; add new words to the searches in `claims.ts`, with what they must not match. In both, every statement carries the regulation's exact words in `evidence`.
 
 ### Dataset (`public/data/additives.json`)
 

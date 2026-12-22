@@ -17,6 +17,8 @@ export function ScanList({ scans, onDelete }: { scans: SavedScan[]; onDelete?: (
       nutrition: s.nutrition ?? null,
       pack: s.pack ?? {},
       kept: s.kept,
+      claims: s.claims,
+      fibre: s.fibre,
       photos: [],
       savedId: s.id,
     });
