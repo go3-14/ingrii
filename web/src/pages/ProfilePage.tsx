@@ -40,18 +40,6 @@ export function ProfilePage() {
             </span>
             <span className="track" />
           </button>
-          <button className="switch" role="switch" aria-checked="false" disabled>
-            <span>
-              Vegetarian<small>Needs the next data update</small>
-            </span>
-            <span className="track" />
-          </button>
-          <button className="switch" role="switch" aria-checked="false" disabled>
-            <span>
-              Vegan<small>Needs the next data update</small>
-            </span>
-            <span className="track" />
-          </button>
           {profile.diet.halal && (
             <div className="kv">
               <span>Halal rulings from</span>
@@ -150,7 +138,7 @@ export function ProfilePage() {
         </div>
       </div>
       <p className="note">
-        Your profile stays on this phone. No account needed. <Link to="/privacy">Privacy</Link>
+        Your profile stays on this device. No account needed. <Link to="/privacy">Privacy</Link>
       </p>
     </div>
   );

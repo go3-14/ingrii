@@ -2,21 +2,20 @@ import { useMemo, useState } from 'react';
 import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom';
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
-import { UNCHECKED, aboutChecked, wordChecked } from '../data/reviews';
-import { WORD_SOURCES, findWords } from '../data/words';
-import { detectClaims } from '../claims/claims';
-import { LESSONS_SHOWN, lessonsFor, type Lesson } from '../lessons/lessons';
-import { findAdditives } from '../matcher/matcher';
+import { UNCHECKED, aboutChecked } from '../data/reviews';
+import { LESSONS_SHOWN, type Lesson } from '../lessons/lessons';
 import { summarise } from '../nutrition/summary';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { pairFor } from '../compare/pairs';
 import { saveScan } from '../state/history';
+import { useScanFacts } from '../state/useScanFacts';
 import { reportUrl } from '../report/report';
 import { publicSite } from '../share/card';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
 import { ShareDialog } from '../ui/ShareDialog';
+import { WordFacts } from '../ui/WordFacts';
 import { Tag } from '../ui/Tag';
 import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
 
@@ -45,7 +44,7 @@ export function ResultsPage() {
   const [sharing, setSharing] = useState<Date | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const result = useMemo(() => (scan && index ? findAdditives(scan.text, index) : null), [scan, index]);
+  const { result, words, lessons } = useScanFacts(scan, index);
   const rows = useMemo(
     () =>
       (result?.additives ?? [])
@@ -57,24 +56,6 @@ export function ResultsPage() {
 
   const pair = useMemo(() => (scan ? pairFor(scan.title) : undefined), [scan]);
   const nutrition = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
-  const words = useMemo(
-    () => (scan ? [...new Map(findWords(scan.text).map((m) => [m.word.id, m.word])).values()] : []),
-    [scan],
-  );
-
-  const lessons = useMemo(
-    () =>
-      scan
-        ? lessonsFor({
-            hasText: scan.text.trim().length > 0,
-            hasNutrition: Boolean(scan.nutrition),
-            hasClaim: detectClaims(scan.text).length > 0,
-            perServing: scan.nutrition?.basis === 'serving',
-            wordKinds: words.map((w) => w.kind),
-          })
-        : [],
-    [scan, words],
-  );
 
   if (!scan) return <Navigate to="/" replace />;
   if (dataError) return <div className="center">{dataError}</div>;
@@ -86,7 +67,9 @@ export function ResultsPage() {
   const headline =
     rows.length === 0
       ? scan.text
-        ? 'No additives found'
+        ? scan.source === 'label'
+          ? 'No additives recognised in this reading'
+          : 'No additives found'
         : 'Nutrition facts'
       : flagged > 0
         ? `${flagged} of ${rows.length} additive${rows.length === 1 ? '' : 's'} need a look`
@@ -135,7 +118,7 @@ export function ResultsPage() {
           </div>
           <h1>{headline}</h1>
           {scan.title !== SOURCE_LABEL[scan.source] && (
-            <div style={{ fontSize: 14, color: '#b9cec3' }}>{scan.title}</div>
+            <div style={{ fontSize: 14, color: 'var(--muted)' }}>{scan.title}</div>
           )}
           {(avoid > 0 || check > 0 || allergens.length > 0) && (
             <div className="chips">
@@ -176,12 +159,19 @@ export function ResultsPage() {
           )}
           {scan.text && rows.length === 0 && (
             <p className="empty card">
-              No known additives were found in this text. Check the text below, or search a code by hand.
+              {scan.source === 'label'
+                ? 'No known additives were recognised in this reading, which may have missed or misread some words. Check the text below, or search a code by hand.'
+                : 'No known additives were found in this text. Check the text below, or search a code by hand.'}
             </p>
           )}
           <div className="rows">
-            {rows.map(({ additive: a, flag }) => (
-              <Link key={a.code} to={`/results/${a.code}`} className="row">
+            {rows.map(({ additive: a, flag }, i) => (
+              <Link
+                key={a.code}
+                to={`/results/${a.code}`}
+                className={`row lvl-${flag.level}`}
+                style={{ '--i': Math.min(i, 8) } as React.CSSProperties}
+              >
                 <span className="code">{a.code}</span>
                 <span className="grow">
                   <span className="name">{a.name}</span>
@@ -230,22 +220,7 @@ export function ResultsPage() {
               <h2 className="h2" style={{ marginBottom: 8 }}>
                 Other words on this label
               </h2>
-              <div className="card">
-                {words.map((w) => (
-                  <div key={w.id} className="fact">
-                    <b>{w.term}</b>
-                    <span>{w.text}</span>
-                    {!wordChecked(w.id, w.text) && <small>{UNCHECKED}</small>}
-                    <small>
-                      Source:{' '}
-                      <a href={WORD_SOURCES[w.source].url} target="_blank" rel="noopener noreferrer">
-                        {WORD_SOURCES[w.source].short}
-                      </a>
-                      , checked {WORD_SOURCES[w.source].checked}
-                    </small>
-                  </div>
-                ))}
-              </div>
+              <WordFacts words={words} />
             </section>
           )}
 

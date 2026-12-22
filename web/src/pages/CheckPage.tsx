@@ -186,7 +186,7 @@ export function CheckPage() {
       <button className="btn" onClick={finish}>
         See what it means
       </button>
-      {start.photos.length > 0 && <p className="note">Photos stay on this phone and are not saved.</p>}
+      {start.photos.length > 0 && <p className="note">Photos stay on this device and are never saved.</p>}
     </div>
   );
 }

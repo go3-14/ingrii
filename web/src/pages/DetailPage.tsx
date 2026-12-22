@@ -47,7 +47,7 @@ export function DetailPage() {
 
   return (
     <article>
-      <header className="dhead">
+      <header className={`dhead lvl-${flag.level}`}>
         <button className="iconbtn" onClick={back} aria-label="Back">
           <BackIcon />
         </button>

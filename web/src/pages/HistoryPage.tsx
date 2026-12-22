@@ -144,7 +144,7 @@ export function HistoryPage() {
               Compare two packs
             </Link>
           )}
-          <p className="note">Saved on this phone only. Photos are never kept.</p>
+          <p className="note">Saved on this device only. Photos are never saved.</p>
           {scans && scans.length > 0 && (
             <button className="btn ghost" onClick={() => void clearAll()}>
               {confirmClear ? 'Tap again to delete everything' : 'Clear history'}

@@ -42,14 +42,14 @@ const WIDTH = 1080;
 const PAD = 64;
 const INNER = WIDTH - 2 * PAD;
 const COLOR = {
-  basil: '#123d2c',
-  pale: '#b9cec3',
-  saffron: '#f2a93b',
-  bg: '#f4f5f0',
+  basil: '#0b7476',
+  pale: '#cdeee9',
+  saffron: '#ff6f59',
+  bg: '#e6f6f4',
   card: '#ffffff',
-  ink: '#1b211e',
-  muted: '#5a6660',
-  line: '#e3e6e1',
+  ink: '#12323a',
+  muted: '#3f6b73',
+  line: '#bfe3de',
 };
 const ROWS = ['sugars', 'addedSugars', 'salt', 'saturatedFat', 'fat'];
 const MAX_ADDITIVES = 8;
