@@ -689,6 +689,51 @@ textarea::placeholder {
 .point.tone-avoid b {
   color: var(--avoid-fg);
 }
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+.answer h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.answer p {
+  margin: 0;
+  line-height: 1.45;
+}
+.answer ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.answer-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.own {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.own input {
+  width: 110px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  text-align: right;
+  font-size: 16px;
+}
+.own input[aria-invalid='true'] {
+  border-color: var(--avoid-fg);
+}
 .seg {
   display: flex;
   gap: 4px;
@@ -1004,6 +1049,28 @@ details summary {
   color: var(--muted);
   font-weight: 400;
   font-size: 14px;
+}
+
+.nutrient-more {
+  border-bottom: 1px solid var(--line);
+}
+.nutrient-more:last-child {
+  border-bottom: 0;
+}
+.nutrient-more > summary {
+  border-bottom: 0;
+  cursor: pointer;
+}
+.nutrient-why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.nutrient-why p {
+  margin: 0;
 }
 
 /* Forms */

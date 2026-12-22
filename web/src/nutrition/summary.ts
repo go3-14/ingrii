@@ -1,5 +1,14 @@
 import type { ProblemKind } from './checks';
-import { nutritionFacts, type Level, type PackDetails } from './facts';
+import {
+  nutritionFacts,
+  sharesOf,
+  spoonsOf,
+  type Amounts,
+  type Level,
+  type NutritionFacts,
+  type PackDetails,
+} from './facts';
+import type { DailyNutrient } from './limits';
 import type { Nutrient, NutritionReading } from './types';
 
 export const NUTRIENT_NAME: Record<Nutrient, string> = {
@@ -83,11 +92,11 @@ export function formatShare(n: number): string {
   return `${percent === 0 && n > 0 ? 'under 1' : percent}% of an adult's day`;
 }
 
-/** How much of the pack the amounts are for. */
-export type Portion = 'pack' | 'serving' | '100';
+/** How much of the pack the amounts are for. A number is the person's own amount, in g or ml. */
+export type Portion = 'pack' | 'serving' | '100' | number;
 
-/** The portions we can work out for this label, starting with the one shown first: what a person is likeliest to eat. */
-export function portionsFor(reading: NutritionReading, pack: PackDetails): Portion[] {
+/** The portions we can work out for this label. Any amount works too when '100' is among them. */
+export function portionsFor(reading: NutritionReading, pack: PackDetails): Exclude<Portion, number>[] {
   if (reading.basis === null) return [];
   const hasPack = pack.packSize != null && pack.packSize > 0 && (reading.basis !== 'serving' || !!pack.servingSize);
   const hasServing = reading.basis === 'serving' || (pack.servingSize != null && pack.servingSize > 0);
@@ -99,24 +108,76 @@ export function portionsFor(reading: NutritionReading, pack: PackDetails): Porti
   ];
 }
 
-/** The nutrition part of the results: for the whole pack if we know its size, else a serving, else 100 g. */
-export function summarise(reading: NutritionReading, pack: PackDetails, wanted?: Portion): NutritionSummary | null {
-  if (reading.basis === null) return null;
+/** Our own cut-offs for a pack that one person is unlikely to finish at once. They only choose what is shown first. */
+const SHARED_PACK = { servings: 4, g: 250, ml: 750 };
+
+export const unitOf = (reading: NutritionReading, pack: PackDetails): 'g' | 'ml' =>
+  reading.basis === '100ml' || (reading.basis === 'serving' && pack.kind === 'drink') ? 'ml' : 'g';
+
+/** The portion shown first: the whole pack, unless it is clearly for sharing. */
+export function defaultPortion(reading: NutritionReading, pack: PackDetails): Portion | undefined {
   const portions = portionsFor(reading, pack);
-  const portion = wanted && portions.includes(wanted) ? wanted : portions[0];
+  const { packSize, servingSize } = pack;
+  if (portions[0] !== 'pack' || packSize == null) return portions[0];
+  const shared = servingSize
+    ? packSize / servingSize >= SHARED_PACK.servings
+    : packSize > SHARED_PACK[unitOf(reading, pack)];
+  return shared ? portions[1] : 'pack';
+}
+
+export interface PortionAmounts {
+  portion: Portion;
+  scope: string;
+  amounts: Amounts;
+  /** `null` for plain 100 g or ml: nobody said that is what is eaten. */
+  shares: Record<DailyNutrient, number | null> | null;
+  spoons: { sugars: number | null; salt: number | null } | null;
+}
+
+/** The amounts in a portion. A portion this label cannot give falls back to the default. */
+export function amountsIn(
+  reading: NutritionReading,
+  pack: PackDetails,
+  facts: NutritionFacts,
+  wanted?: Portion,
+): PortionAmounts | null {
+  const portions = portionsFor(reading, pack);
+  const unit = unitOf(reading, pack);
+  const { per100 } = facts;
+  if (typeof wanted === 'number' && wanted > 0 && portions.includes('100')) {
+    const amounts = Object.fromEntries(
+      Object.entries(per100).map(([k, v]) => [k, v === null ? null : (v * wanted) / 100]),
+    ) as Amounts;
+    return {
+      portion: wanted,
+      scope: `${wanted} ${unit}`,
+      amounts,
+      shares: sharesOf(amounts),
+      spoons: spoonsOf(amounts),
+    };
+  }
+  const portion = typeof wanted === 'string' && portions.includes(wanted) ? wanted : defaultPortion(reading, pack);
+  if (portion === undefined) return null;
+  if (portion === '100') return { portion, scope: `100 ${unit}`, amounts: per100, shares: null, spoons: null };
+  const key = portion === 'pack' ? 'perPack' : 'perServing';
+  return {
+    portion,
+    scope:
+      portion === 'pack'
+        ? `the whole pack (${pack.packSize} ${unit})`
+        : `one serving${pack.servingSize ? ` (${pack.servingSize} ${unit})` : ''}`,
+    amounts: facts[key],
+    shares: facts.dailyShare[key],
+    spoons: facts.teaspoons[key],
+  };
+}
+
+/** The nutrition part of the results, for what a person is likeliest to eat or for the portion they picked. */
+export function summarise(reading: NutritionReading, pack: PackDetails, wanted?: Portion): NutritionSummary | null {
   const facts = nutritionFacts(reading, pack);
-  const unit = reading.basis === '100ml' || (reading.basis === 'serving' && pack.kind === 'drink') ? 'ml' : 'g';
-  const [scope, amounts, shares, spoons] =
-    portion === 'pack'
-      ? [`the whole pack (${pack.packSize} ${unit})`, facts.perPack, facts.dailyShare.perPack, facts.teaspoons.perPack]
-      : portion === 'serving'
-        ? [
-            `one serving${pack.servingSize ? ` (${pack.servingSize} ${unit})` : ''}`,
-            facts.perServing,
-            facts.dailyShare.perServing,
-            facts.teaspoons.perServing,
-          ]
-        : [`100 ${unit}`, facts.per100, null, null];
+  const chosen = amountsIn(reading, pack, facts, wanted);
+  if (!chosen) return null;
+  const { scope, amounts, shares, spoons } = chosen;
 
   const row = (
     key: keyof typeof amounts,

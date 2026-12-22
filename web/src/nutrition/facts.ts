@@ -52,6 +52,12 @@ const AMOUNTS = [...NUTRIENTS, 'salt'] as const;
 const DAILY_NUTRIENTS = Object.keys(DAILY) as DailyNutrient[];
 const LEVEL_NUTRIENTS = ['fat', 'saturatedFat', 'sugars', 'salt'] as const;
 
+export const sharesOf = (a: Amounts) => mapRecord(DAILY_NUTRIENTS, (n) => divide(a[n], DAILY[n]));
+export const spoonsOf = (a: Amounts) => ({
+  sugars: divide(a.sugars, TEASPOON.sugar),
+  salt: divide(a.salt, TEASPOON.salt),
+});
+
 /** Works out everything the results page says about a nutrition table. Results are not rounded. */
 export function nutritionFacts(reading: NutritionReading, pack: PackDetails = {}): NutritionFacts {
   const { basis } = reading;
@@ -90,14 +96,12 @@ export function nutritionFacts(reading: NutritionReading, pack: PackDetails = {}
     return amount <= limits[n].low ? 'low' : 'medium';
   };
 
-  const share = (a: Amounts) => mapRecord(DAILY_NUTRIENTS, (n) => divide(a[n], DAILY[n]));
-  const spoons = (a: Amounts) => ({ sugars: divide(a.sugars, TEASPOON.sugar), salt: divide(a.salt, TEASPOON.salt) });
   return {
     per100,
     perServing,
     perPack,
-    dailyShare: { perServing: share(perServing), perPack: share(perPack) },
-    teaspoons: { perServing: spoons(perServing), perPack: spoons(perPack) },
+    dailyShare: { perServing: sharesOf(perServing), perPack: sharesOf(perPack) },
+    teaspoons: { perServing: spoonsOf(perServing), perPack: spoonsOf(perPack) },
     levels: mapRecord(LEVEL_NUTRIENTS, level),
     problems,
   };
