@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Ingrii is a React PWA that reads a food label (OCR) or barcode, finds the additives in it, and flags them against a user profile. There is no backend: everything runs in the browser.
 
-The goal, rules and phases are in `docs/PLAN.md`; tasks and progress notes are in the GitHub issues it links. Read the plan and the relevant issue before starting a phase.
+The goal, rules and order of work are in `docs/PLAN.md`; tasks and progress notes are in the GitHub issues it links. Read the plan and the relevant issue before starting a step.
 
 Current state, known problems and what is next (loaded automatically):
 
@@ -59,6 +59,10 @@ barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutritio
 - `state/app.tsx` is the single provider: it loads both datasets, builds the index, and holds the profile, draft and current scan. Use `useApp()` from `state/context.ts`.
 - `matcher/`, `data/` and `analysis/` are pure TypeScript with no React or DOM use in their logic. Keep them that way; they hold most of the tests.
 - Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. `DetailPage` is mounted both nested under `/results/:code` (split view) and standalone at `/additive/:code`.
+
+### Themes and motion (`theme/`, `motion/`)
+
+Colours are semantic tokens in `styles.css`, one block per theme; use them rather than raw colours. A new theme goes in `theme/themes.ts` and `styles.css`, and the small script in `index.html` that sets the theme before the first paint must know the same storage key. `contrast.test.ts` checks every theme. Timings and springs come from `motion/config.ts`.
 
 ### Matcher (`matcher/matcher.ts`)
 

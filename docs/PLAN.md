@@ -1,34 +1,65 @@
 # Ingrii plan
 
-Ingrii helps anyone in India understand a food label: what the ingredients and codes mean, what the nutrition table says, and how the same brand differs abroad. It is for awareness. It does not count calories, score foods, plan diets or need an account. English only.
+Ingrii shows people in India what is really in their packaged food. It decodes the small print, puts the nutrition table in context, tests front-of-pack claims against FSSAI rules, and shows how the same snack differs abroad. It is for awareness: no calorie counting, food scores, diet plans or accounts. English only for now. Everything runs on the device, with no LLM.
 
-The work lives in GitHub issues: one per phase (`phase` label) and one per feature (`feature` label). This page holds the rules and the order. Where things stand now is in [PROGRESS.md](PROGRESS.md).
+This replaces the seven-phase plan. The work lives in GitHub issues, which still use the old phases until both maintainers agree to this page. Where things stand now is in [PROGRESS.md](PROGRESS.md).
 
-## Phases
+## Why the plan changed (checked 22 December 2026)
 
-1. Scan test (#13): measure how well real labels can be read, then choose the reader.
-2. Label logic (#14): sourced additives (#4) and nutrition facts (#5).
-3. Website (#15): the new results inside the existing app.
-4. Lessons (#16): learn to read a label (#7).
-5. India vs abroad (#17): checked product pairs (#6).
-6. Extras (#18): claim check (#8), compare packs (#9), share (#10), send us a pack (#11).
-7. Public launch (#19).
+- **Names:** of 107 names picked as common on labels, the app knew 54. It missed baking soda, MSG, TBHQ, glycerine and vanillin. The matcher searches only the older dataset's names, not the FSSAI names or sub-code names we already hold.
+- **Ingredients:** on our typed-out packs, about 38% of named ingredients get an explanation (184 of 479, a rough count).
+- **Photos:** 54% of nutrition numbers and 55% of additive codes are read correctly on the test photos. Larger PaddleOCR models did no better (#13).
+- **Claims:** five are covered. Whole wheat against maida is not one of them.
+- **India vs abroad:** no checked pair yet, only two made-up examples.
 
-Parked: sugar quiz and posters (#12).
+## Order of work
+
+Each step is one or more pull requests. Design and animation come last.
+
+1. **Names (#4).** Match the FSSAI names, sub-code names and everyday names. *Done when all 107 test names are recognised.*
+2. **One substance list (#4).** It replaces the two additive files and the word list, and adds uncoded ingredients such as flavourings, starches and oils. Unknown items are always listed, and a person can add their own note, kept on their device. An optional send button (#11) shows exactly what is sent. *Done when 95% of named ingredients on the test packs are explained.*
+3. **Tabs and results (#15).** Four tabs, and results in three sections. See below.
+4. **Reading (#3, #13).** Warn about blur and glare before reading, join several photos, ask "Did you mean Lecithin (322)?" for near matches, and highlight doubtful numbers. *Done when scores beat today's and no guess is used without a Yes.*
+5. **Claims (#8).** Add whole wheat, fruit juice, no preservatives, no artificial colours or flavours, natural, zero trans fat and high fibre. *Done when each quotes its rule and has tests for agrees, does not match and cannot tell.*
+6. **Nutrition by portion (#5).** Lead with the amount a person will eat. Add sourced facts per substance: FSSAI limits, daily intake, required warnings, restrictions elsewhere.
+7. **Same snack abroad (#6, #17).** Written into the app by hand, 8 to 10 products, 2 to 4 ingredient differences each, no nutrient tables. *Done when 8 pairs are checked by a person against the packs.*
+8. **Design, real phones and launch (#19).**
+
+Parked: sugar quiz and posters (#12). The share picture (#10) and comparing two scans (#9) stay as they are until step 8.
+
+## What goes where
+
+- **Scan:** camera, barcode, photos, typing, and recent scans.
+- **Explore:** search any ingredient or code, browse by job, lessons (#7).
+- **Compare:** the same snack abroad, or two of your own scans.
+- **Me:** saved scans, allergens and avoid list, added items, theme, privacy.
+- **Results:** the three points most worth knowing, then Ingredients, Nutrition or Claims, one at a time. An ingredient opens in a bottom sheet on phones and a side panel on laptops.
 
 ## Rules
 
-- **Keep the existing app.** New work goes into `web/` (React, Vite). No rewrite.
-- **Reading is copying.** Whatever reads a photo only copies printed text. Explanations, maths and comparisons come from our own code and data.
-- **Blank beats wrong.** Unreadable or missing values stay `null` and show as "not listed", never zero or a guess.
-- **Every claim has a source and date.** Additive data is based on foods sold in India: FSSAI documents first, then what Indian packs print. Format: `web/src/data/india.ts`. It builds on the proposal in #2.
-- **Photos stay on the phone.** Sending them to an AI service would change a promise the app makes, so it needs agreement from both maintainers first (#13).
-- **Comparisons state facts.** Say what differs between packs. Never "cheaper" or "lower quality", which a label cannot prove. Show matches too.
+- **Blank beats wrong.** Missing or unreadable values stay `null`, never zero or a guess.
+- **Suggest, never assume.** A near match raises no flags until the person says Yes. Codes are never corrected: 211 and 221 are both real.
+- **Every claim has a source and date.** FSSAI documents first.
+- **No harm scores.** We hold no sourced ones. "Worth knowing" always names its reason and source.
+- **Hide halal results** until there is a proper source: 391 of the 588 older entries say "doubtful".
+- **Daily amounts are for an average adult.** Say so, and never apply them to children. UK levels stay labelled as UK.
+- **Claims:** "Label agrees", "Label does not match" or "Cannot tell from the label". Describe the label, never accuse a brand.
+- **Comparisons state facts.** Each side names its country, variant and date. No winner, and never "cheaper" or "lower quality". Made-up pairs are never shown as checked, and go once three real ones are.
+- **Allergens:** never present "not found" as an all-clear. Say "check the pack".
+- **Photos stay on the device** and are never stored.
 - **Calm words.** No "toxic", "safe" or "dangerous".
+
+## Open risks
+
+- Every fact needs a person to check it. Start with the substances most common on packs, and mark the rest "Not yet checked".
+- Rules and recipes change. Show the checked date and flag entries older than a year.
+- To verify: newer FSSAI orders on claims, including "100% fruit juice", and what Open Food Facts' licence asks when its data is copied into ours.
+- Hindi and regional labels are untested. Cheap phones are untested.
+- Saved scans stay on the old address when the site moves. Export and import must come first.
+- No tests cover the screens yet.
 
 ## Working on it
 
-- One chat or sitting per phase, or per feature when a phase is big. Start by reading this page, the phase issue and its linked features.
 - One branch and pull request per piece of work, linked to its issue.
 - Before stopping, push the work and update the issue's Progress section: done, decided, next.
 - With Claude Code: the main model handles design, data formats, health wording and review. Haiku subagents handle small, well-specified tasks. They never approve a health fact or a brand comparison.
