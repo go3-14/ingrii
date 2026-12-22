@@ -1,4 +1,5 @@
 import { openDB, type DBSchema } from 'idb';
+import type { ClaimId } from '../claims/claims';
 import type { PackDetails } from '../nutrition/facts';
 import type { NutritionReading } from '../nutrition/types';
 import type { ScanSource } from './context';
@@ -14,6 +15,9 @@ export interface SavedScan {
   nutrition?: NutritionReading | null;
   pack?: PackDetails;
   kept?: string[];
+  /** Claims the person ticked, and the fibre amount they typed for one of them. */
+  claims?: ClaimId[];
+  fibre?: number | null;
 }
 
 interface Schema extends DBSchema {

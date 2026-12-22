@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { Profile } from '../analysis/profile';
+import type { ClaimId } from '../claims/claims';
 import type { AdditiveIndex } from '../data/index';
 import type { PackDetails } from '../nutrition/facts';
 import type { Addition } from './additions';
@@ -25,6 +26,10 @@ export interface CurrentScan {
   photos: string[];
   /** Names that look misread but that the person said to keep as printed. */
   kept?: string[];
+  /** What the person says is printed on the front. Missing until they have seen the question. */
+  claims?: ClaimId[];
+  /** Dietary fibre per 100 g or ml. Asked only for the high fibre claim. */
+  fibre?: number | null;
   /** Set once saved, or when opened from history. */
   savedId?: string;
 }

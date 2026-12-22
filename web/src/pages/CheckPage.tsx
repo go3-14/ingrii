@@ -1,12 +1,14 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { detectClaims } from '../claims/claims';
 import { explain } from '../explain/explain';
 import { applyAnswer, questionsFor } from '../explain/questions';
 import { findProblems } from '../nutrition/checks';
-import { fromForm, toForm, type NutritionForm } from '../nutrition/form';
+import { fromForm, parseAmount, toForm, type NutritionForm } from '../nutrition/form';
 import { NUTRIENT_NAME, NUTRIENT_UNIT, problemText } from '../nutrition/summary';
 import { NUTRIENTS } from '../nutrition/types';
 import { SOURCE_LABEL, blankScan, useApp, type CurrentScan } from '../state/context';
+import { ClaimPicker } from '../ui/ClaimPicker';
 import { DidYouMean } from '../ui/DidYouMean';
 import { BackIcon } from '../ui/icons';
 import type { ScanState } from './ScanPage';
@@ -28,6 +30,9 @@ export function CheckPage() {
   const [text, setText] = useState(start.text);
   const [form, setForm] = useState(() => toForm(start.nutrition, start.pack));
   const [kept, setKept] = useState(start.kept ?? []);
+  /** `null` until the person changes it: then we go by the words in the text. */
+  const [ticked, setTicked] = useState(start.claims ?? null);
+  const [fibre, setFibre] = useState(start.fibre == null ? '' : String(start.fibre));
   const [tried, setTried] = useState(false);
 
   // Ask only about names that look misread. Typing stays quick because this follows a moment behind.
@@ -37,16 +42,20 @@ export function CheckPage() {
     [settled, index, profile, additions, kept],
   );
 
+  const claims = ticked ?? detectClaims(settled);
+  const fibreAmount = claims.includes('high-fibre') ? parseAmount(fibre) : null;
+
   const { reading, pack, invalid, needsBasis } = fromForm(form);
   const problems = reading ? findProblems(reading) : [];
   const empty = !text.trim() && !reading;
-  const blocker = invalid.length
-    ? 'Use plain numbers only, such as 12.5.'
-    : needsBasis
-      ? 'Choose what the nutrition values are for.'
-      : empty
-        ? 'Add the ingredients or the nutrition table first.'
-        : null;
+  const blocker =
+    invalid.length || fibreAmount === undefined
+      ? 'Use plain numbers only, such as 12.5.'
+      : needsBasis
+        ? 'Choose what the nutrition values are for.'
+        : empty
+          ? 'Add the ingredients or the nutrition table first.'
+          : null;
 
   const current = (): CurrentScan => ({
     ...start,
@@ -54,6 +63,8 @@ export function CheckPage() {
     title: title.trim() || SOURCE_LABEL[start.source],
     text: text.trim(),
     kept,
+    claims: ticked ?? undefined,
+    fibre: fibreAmount ?? null,
     nutrition: reading,
     pack,
   });
@@ -65,7 +76,7 @@ export function CheckPage() {
   }
   function finish() {
     if (blocker) return setTried(true);
-    const scan = current();
+    const scan = { ...current(), claims: ticked ?? detectClaims(text) };
     setDraft(scan);
     setScan(scan);
     navigate('/results/ingredients');
@@ -73,7 +84,7 @@ export function CheckPage() {
 
   const unit = form.basis === '100ml' || (form.basis === 'serving' && form.kind === 'drink') ? 'ml' : 'g';
   const number = (
-    key: (typeof invalid)[number],
+    key: (typeof invalid)[number] | 'fibre',
     label: string,
     u: string,
     value: string,
@@ -88,7 +99,7 @@ export function CheckPage() {
         autoComplete="off"
         value={value}
         placeholder="Not listed"
-        aria-invalid={invalid.includes(key)}
+        aria-invalid={key === 'fibre' ? fibreAmount === undefined : invalid.includes(key)}
         onChange={(e) => change(e.target.value)}
       />
     </label>
@@ -183,6 +194,15 @@ export function CheckPage() {
         <button className="btn ghost" onClick={() => addPhoto('nutrition')}>
           {reading ? 'Scan the table again' : 'Scan the table'}
         </button>
+      </section>
+
+      <section className="stack">
+        <h2 className="h2">What does the front say?</h2>
+        <p className="note">Tick the words printed on the front of the pack. We compare them with the label.</p>
+        <ClaimPicker picked={claims} onChange={setTicked} />
+        {claims.includes('high-fibre') && (
+          <div className="card">{number('fibre', `Fibre per 100 ${unit}`, 'g', fibre, setFibre)}</div>
+        )}
       </section>
 
       <section className="stack">

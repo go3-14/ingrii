@@ -24,6 +24,8 @@ export function highlights(
   entries: Entry[],
   allergens: AllergenHit[],
   nutrition: NutritionSummary | null,
+  /** Ticked claims that the label does not match, with the reason. */
+  mismatches: { name: string; why: string }[] = [],
 ): Highlight[] {
   const out: Highlight[] = [];
   const additives = entriesOf(entries, 'additive');
@@ -45,6 +47,16 @@ export function highlights(
       why: 'On your allergen list. Always check the pack too.',
       section: 'ingredients',
       tone: 'avoid',
+    });
+  }
+
+  if (mismatches.length) {
+    out.push({
+      id: 'claim',
+      title: `The label does not match ${list(mismatches.map((m) => `“${m.name}”`))}`,
+      why: mismatches[0].why,
+      section: 'claims',
+      tone: 'check',
     });
   }
 

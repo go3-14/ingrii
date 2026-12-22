@@ -11,6 +11,8 @@ const scan: SavedScan = {
   nutrition: null,
   pack: { packSize: 70 },
   kept: ['lecthin'],
+  claims: ['whole-wheat', 'high-fibre'],
+  fibre: 4,
 };
 const full = makeBackup(
   { avoid: ['E621'], allergens: ['milk'] },
@@ -32,10 +34,14 @@ describe('parseBackup', () => {
       ...scan,
       nutrition: { basis: 'cup', values: { sugars: -4, fat: 'x', sodium: 9 } },
       pack: { packSize: 'big' },
+      claims: ['whole-wheat', '__proto__', 7],
+      fibre: -1,
     };
     const b = parseBackup(JSON.stringify({ ...full, scans: [{}, null, { ...scan, source: '__proto__' }, odd] }));
     expect(b?.scans).toHaveLength(1);
     expect(b?.scans[0].nutrition).toMatchObject({ basis: null, values: { sugars: null, fat: null, sodium: 9 } });
     expect(b?.scans[0].pack).toEqual({});
+    expect(b?.scans[0].claims).toEqual(['whole-wheat']);
+    expect(b?.scans[0].fibre).toBeUndefined();
   });
 });

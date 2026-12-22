@@ -36,7 +36,7 @@ const HOW = words(`
   sea big small baby bengal french sweet sour hot degermed toned double full skimmed pasteurised pasteurized homogenised
   standardised carbonated purified drinking treated mineral mixed mix blend assorted other extract
   premix less than a b c d e k
-  contains with of from and the added
+  contains with of from and the added sweetened unsweetened
 `);
 
 const wordsOf = (name: string) =>

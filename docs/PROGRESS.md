@@ -3,9 +3,9 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 22 December 2026, after the names fix, the four tabs and the new results page.
+**Last updated:** 22 December 2026, after the claims step.
 
-**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names) and 3 (tabs and results) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
+**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names), 3 (tabs and results) and 5 (claims) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
 
 ## Where each phase stands
 
@@ -31,7 +31,11 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Claim check** (`web/src/claims/`)
 
-- The word lists for sugars, grains, fruits and fats are short and written by us, not taken from a source. A word that is missing shows as "None". The screen says so for sugars and fruits.
+- 16 claims. The person ticks them on the check page, and each gets "Label agrees", "Label does not match" or "Cannot tell from the label", with FSSAI's rule.
+- "Baked" (no rule) and "high protein" (needs ICMR's daily amounts, which we do not hold) always answer "cannot tell". Low sodium, immunity and "source of" claims are not covered.
+- "100% fruit juice" rests on the government's press release of June 2024, not on the direction itself. FSSAI's 2025 advisory on "100%" claims has not been read: its site was down.
+- The word lists for sugars, grains, fruits and fats are short and written by us. When any ingredient is unknown to us, nothing is concluded from a word being missing.
+- We chose which dyes count as artificial: those FSSAI's standards give a chemical dye class, and Allura red. The wording is a draft nobody has reviewed.
 - Tested on typed-out packs only, not on photo readings.
 
 **Lessons** (`web/src/lessons/lessons.ts`)
@@ -101,5 +105,5 @@ For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what 
 
 For Claude:
 
-1. Step 5 of the plan: more claims, such as whole wheat against maida, each quoting its FSSAI rule. Then the photo checks of step 4.
+1. The photo checks of step 4 of the plan, once there are phone photos to test on. Then the rest of step 2 (one substance list).
 2. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.
