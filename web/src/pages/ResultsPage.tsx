@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { motion, type Variants } from 'motion/react';
 import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom';
 import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
 import { jobsOf } from '../data/index';
@@ -14,12 +15,17 @@ import { publicSite } from '../share/card';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { NutritionSection } from '../ui/NutritionSection';
 import { Highlighted } from '../ui/Highlighted';
+import { CountUp } from '../ui/CountUp';
+import { Trace } from '../ui/Trace';
+import { SPRING, STAGGER } from '../motion/config';
 import { ShareDialog } from '../ui/ShareDialog';
 import { WordFacts } from '../ui/WordFacts';
 import { Tag } from '../ui/Tag';
 import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
 
 const ORDER: Record<FlagLevel, number> = { avoid: 0, check: 1, none: 2 };
+
+const MotionLink = motion.create(Link);
 
 function LessonRows({ lessons }: { lessons: Lesson[] }) {
   return (
@@ -43,6 +49,10 @@ export function ResultsPage() {
   /** When the share picture was asked for. */
   const [sharing, setSharing] = useState<Date | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  /** A word that was tapped, the additive it names, and the card the line is drawn to. */
+  const [trace, setTrace] = useState<{ code: string; from: HTMLElement; to: HTMLElement } | null>(null);
+  const [openedAt] = useState(() => Date.now());
+  const endTrace = useCallback(() => setTrace(null), []);
 
   const { result, words, lessons } = useScanFacts(scan, index);
   const rows = useMemo(
@@ -57,6 +67,19 @@ export function ResultsPage() {
   const pair = useMemo(() => (scan ? pairFor(scan.title) : undefined), [scan]);
   const nutrition = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
 
+  // The page glow follows the verdict's mood while this page is open.
+  const pageMood: FlagLevel = rows.some((r) => r.flag.level === 'avoid')
+    ? 'avoid'
+    : rows.some((r) => r.flag.level === 'check')
+      ? 'check'
+      : 'none';
+  useEffect(() => {
+    document.documentElement.dataset.mood = pageMood;
+    return () => {
+      delete document.documentElement.dataset.mood;
+    };
+  }, [pageMood]);
+
   if (!scan) return <Navigate to="/" replace />;
   if (dataError) return <div className="center">{dataError}</div>;
   if (!index || !result) return <div className="center">Loading additive data…</div>;
@@ -64,7 +87,10 @@ export function ResultsPage() {
   const avoid = rows.filter((r) => r.flag.level === 'avoid').length;
   const check = rows.filter((r) => r.flag.level === 'check').length;
   const flagged = avoid + check;
-  const headline =
+  const plural = rows.length === 1 ? '' : 's';
+  // The number is split from the rest so it can count up. Together they are the same sentence as before.
+  const count = rows.length === 0 ? null : flagged > 0 ? flagged : rows.length;
+  const tail =
     rows.length === 0
       ? scan.text
         ? scan.source === 'label'
@@ -72,8 +98,36 @@ export function ResultsPage() {
           : 'No additives found'
         : 'Nutrition facts'
       : flagged > 0
-        ? `${flagged} of ${rows.length} additive${rows.length === 1 ? '' : 's'} need a look`
-        : `${rows.length} additive${rows.length === 1 ? '' : 's'} found, none flagged for you`;
+        ? ` of ${rows.length} additive${plural} need a look`
+        : ` additive${plural} found, none flagged for you`;
+  const headline = `${count ?? ''}${tail}`;
+  const mood: FlagLevel = avoid > 0 ? 'avoid' : check > 0 ? 'check' : 'none';
+
+  /** Draw a line from a tapped word to its additive's card, and bring the card into view. */
+  function pick(code: string, from: HTMLElement) {
+    const to = document.getElementById(`add-${code}`);
+    if (!to) return;
+    const r = to.getBoundingClientRect();
+    if (r.top < 80 || r.bottom > window.innerHeight - 90) {
+      to.scrollIntoView({
+        block: 'center',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }
+    setTrace({ code, from, to });
+  }
+
+  const rowVariants: Variants = {
+    hidden: { opacity: 0, y: 22, scale: 0.97 },
+    // Only the first arrival is staggered; changing back from a lift is immediate.
+    show: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { ...SPRING.pop, delay: Date.now() - openedAt < 1500 ? i * STAGGER : 0 },
+    }),
+    lift: { opacity: 1, y: -5, scale: 1.02, transition: SPRING.snap },
+  };
 
   const say = (m: string) => {
     setToast(m);
@@ -116,7 +170,16 @@ export function ResultsPage() {
               <ShareIcon size={22} />
             </button>
           </div>
-          <h1>{headline}</h1>
+          <h1 className={`verdict lvl-${mood}`} aria-label={headline}>
+            {count !== null && (
+              <span className="verdict-n" aria-hidden="true">
+                <CountUp to={count} />
+              </span>
+            )}
+            <span className="verdict-t" aria-hidden="true">
+              {count !== null ? tail.trimStart() : tail}
+            </span>
+          </h1>
           {scan.title !== SOURCE_LABEL[scan.source] && (
             <div style={{ fontSize: 14, color: 'var(--muted)' }}>{scan.title}</div>
           )}
@@ -142,18 +205,21 @@ export function ResultsPage() {
         </div>
 
         <div className="body">
-          {nutrition && <NutritionSection summary={nutrition} />}
-          {!nutrition && (
-            <p className="note">
-              No nutrition table yet.{' '}
-              <button className="textbtn" onClick={edit}>
-                Add it
-              </button>{' '}
-              to see the sugar, salt and fat.
-            </p>
+          {scan.text && (
+            <section>
+              <h2 className="h2 hue-teal" style={{ marginBottom: 8 }}>
+                Ingredient text
+              </h2>
+              <div className="card">
+                <p className="label-text">
+                  <Highlighted text={scan.text} matches={result.matches} onPick={pick} active={trace?.code ?? null} />
+                </p>
+              </div>
+              {result.matches.length > 0 && <p className="note hint">Tap a highlighted word to find its additive.</p>}
+            </section>
           )}
 
-          {scan.text && <h2 className="h2">Additives</h2>}
+          {scan.text && <h2 className={`h2 mood-${mood}`}>Additives</h2>}
           {rows.some(({ additive: a }) => a.india?.about && !aboutChecked(a.code, a.india.about.text)) && (
             <p className="note">Short descriptions come from FSSAI, EU and FAO documents. {UNCHECKED}</p>
           )}
@@ -166,11 +232,15 @@ export function ResultsPage() {
           )}
           <div className="rows">
             {rows.map(({ additive: a, flag }, i) => (
-              <Link
+              <MotionLink
                 key={a.code}
+                id={`add-${a.code}`}
                 to={`/results/${a.code}`}
-                className={`row lvl-${flag.level}`}
-                style={{ '--i': Math.min(i, 8) } as React.CSSProperties}
+                className={`row lvl-${flag.level}${trace?.code === a.code ? ' traced' : ''}`}
+                variants={rowVariants}
+                custom={Math.min(i, 8)}
+                initial="hidden"
+                animate={trace?.code === a.code ? 'lift' : 'show'}
               >
                 <span className="code">{a.code}</span>
                 <span className="grow">
@@ -181,14 +251,25 @@ export function ResultsPage() {
                   {a.india?.about && <span className="say">{a.india.about.text}</span>}
                 </span>
                 {flag.level !== 'none' && <Tag level={flag.level} />}
-              </Link>
+              </MotionLink>
             ))}
           </div>
+
+          {nutrition && <NutritionSection summary={nutrition} />}
+          {!nutrition && (
+            <p className="note">
+              No nutrition table yet.{' '}
+              <button className="textbtn" onClick={edit}>
+                Add it
+              </button>{' '}
+              to see the sugar, salt and fat.
+            </p>
+          )}
 
           <ClaimCheck scan={scan} />
           {lessons.length > 0 && (
             <>
-              <h2 className="h2">Learn what this label shows</h2>
+              <h2 className="h2 hue-violet">Learn what this label shows</h2>
               <LessonRows lessons={lessons.slice(0, LESSONS_SHOWN)} />
               {lessons.length > LESSONS_SHOWN && (
                 <details className="morelessons">
@@ -217,21 +298,13 @@ export function ResultsPage() {
 
           {words.length > 0 && (
             <section>
-              <h2 className="h2" style={{ marginBottom: 8 }}>
+              <h2 className="h2 hue-coral" style={{ marginBottom: 8 }}>
                 Other words on this label
               </h2>
               <WordFacts words={words} />
             </section>
           )}
 
-          {scan.text && (
-            <details className="card">
-              <summary>Ingredient text</summary>
-              <p className="label-text">
-                <Highlighted text={scan.text} matches={result.matches} />
-              </p>
-            </details>
-          )}
           {scan.source === 'barcode' && (
             <p className="note">
               Product details from{' '}
@@ -291,6 +364,7 @@ export function ResultsPage() {
           }}
         />
       )}
+      {trace && <Trace key={trace.code} from={trace.from} to={trace.to} onDone={endTrace} />}
       {toast && (
         <div className="toast" role="status">
           {toast}

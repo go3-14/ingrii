@@ -7,10 +7,10 @@ const LEVEL: Record<Level, string> = { low: 'Low', medium: 'Medium', high: 'High
 export function NutritionSection({ summary }: { summary: NutritionSummary }) {
   return (
     <section>
-      <h2 className="h2" style={{ marginBottom: 8 }}>
+      <h2 className="h2 hue-violet" style={{ marginBottom: 8 }}>
         Nutrition in {summary.scope}
       </h2>
-      <div className="card">
+      <div className="card tint-3">
         {summary.rows.map((r) => (
           <div key={r.key} className="nutrient">
             <span className="grow">

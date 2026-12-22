@@ -3,7 +3,9 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 22 December 2026, after the teal and coral redesign and the scan-aware Learn tab.
+**Last updated:** 22 December 2026, after the dark themes and the new plan.
+
+**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. None has started. The table below still uses the old phases, as the issues do.
 
 ## Where each phase stands
 
@@ -53,7 +55,9 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Look and feel** (`web/src/styles.css`)
 
-- The app was restyled in teal and coral with Baloo 2 headings (self-hosted), rounded cards, entrance and press animations (all off under reduced motion) and a gradient background with grain. Only seen in a headless browser, not on a real phone.
+- Four themes, picked in Profile and kept on the device: Teal & Coral (dark, the default), Plum & Peach, Ink & Sky, and Light. Colours are tokens in `styles.css`; the list is in `web/src/theme/themes.ts`, and `contrast.test.ts` checks text contrast in every theme.
+- Animations use the `motion` package with shared timings in `web/src/motion/config.ts`, and are off under reduced motion. Only seen in a headless browser and on a laptop, not on a real phone.
+- Design work is paused until step 8 of the plan. Only the Results, Profile and shell screens had close attention in the dark themes.
 - Additive rows and the additive page header take a mood from the person's own profile (avoid or not halal, check, nothing flagged), never from a rating of the additive: the data has no sourced harm ratings.
 - There is a fourth tab, Learn, which explains the last scan; the Profile page no longer shows the unused vegetarian and vegan switches.
 - Still green: the PNG app icons (`icon-192`, `icon-512`, `apple-touch-icon`). Not yet looked at closely after the restyle: History with entries, Check, Compare, lessons and the share picture. The planned guide character is not built.
@@ -85,6 +89,9 @@ For a person:
 5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
 6. Check the India vs abroad candidates against real packs or recent photos. Strongest leads: Sprite, Fanta, KitKat, Doritos, Lay's, Coca-Cola, Coke Zero, Horlicks, Corn Flakes. Check KitKat India's saturated fat, which looks mistyped.
 
+For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what to change, before step 1 starts. Then the issues are updated to match.
+
 For Claude:
 
-1. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.
+1. Step 1 of the plan: make the matcher recognise the FSSAI, sub-code and everyday names (baking soda, MSG, TBHQ).
+2. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.

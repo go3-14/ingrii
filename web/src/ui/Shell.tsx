@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { Backdrop } from './Backdrop';
 import { BookIcon, ClockIcon, ScanIcon, UserIcon } from './icons';
 
 const TABS = [
@@ -11,6 +12,7 @@ const TABS = [
 export function Shell() {
   return (
     <div className="shell">
+      <Backdrop />
       <nav className="tabs" aria-label="Main">
         <div className="brand">ingrii</div>
         {TABS.map((t) => (
