@@ -5,6 +5,7 @@ import { ALLERGEN_IDS, type AllergenId } from '../analysis/profile';
 import { searchAdditives } from '../data/search';
 import { useApp } from '../state/context';
 import { CloseIcon } from '../ui/icons';
+import { ThemePicker } from '../ui/ThemePicker';
 
 export function ProfilePage() {
   const { profile, setProfile, index } = useApp();
@@ -102,6 +103,13 @@ export function ProfilePage() {
             )}
           </div>
         )}
+      </section>
+
+      <section>
+        <h2 className="h2" style={{ marginBottom: 8 }}>
+          Theme
+        </h2>
+        <ThemePicker />
       </section>
 
       <section>

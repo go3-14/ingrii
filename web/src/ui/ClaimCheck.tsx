@@ -28,7 +28,7 @@ export function ClaimCheck({ scan }: { scan: CurrentScan }) {
 
   return (
     <section aria-label="Check a claim" className="claimcheck">
-      <h2 className="h2">Check a claim on the front of the pack</h2>
+      <h2 className="h2 hue-coral">Check a claim on the front of the pack</h2>
       <p className="note">Pick the words printed on the front. The label’s own facts appear beside the rule.</p>
       <div className="chips">
         {CLAIM_IDS.map((id) => (

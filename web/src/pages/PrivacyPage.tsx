@@ -38,7 +38,8 @@ export function PrivacyPage() {
         <h2 className="h2">What is saved on this device</h2>
         <p>
           Your profile (additives to avoid, allergens, the halal setting) is saved in this browser. So are the scans you
-          choose to save to history: their text, nutrition values and pack sizes, up to 100 scans.
+          choose to save to history: their text, nutrition values and pack sizes, up to 100 scans. The colour theme you
+          pick is saved too.
         </p>
         <p>
           Nothing of this is sent to us or anyone else. You can delete scans on the History screen. Clearing this site's

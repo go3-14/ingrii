@@ -2,25 +2,135 @@
 @import '@fontsource-variable/baloo-2';
 
 :root {
+  /* Teal & Coral, dark. Tokens are semantic: components never use a raw colour. */
+  color-scheme: dark;
+  --bg: #071417;
+  --ink: #e8f5f3;
+  --muted: #b3d1cd;
+  --title: #e8f5f3;
+  --line: rgba(255, 255, 255, 0.1);
+  --card: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --blur: blur(16px) saturate(1.25);
+  --pop: #0f262a;
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --input-border: rgba(255, 255, 255, 0.2);
+  --chip-bg: rgba(255, 255, 255, 0.09);
+  --toggle-off: rgba(255, 255, 255, 0.24);
+  --brand: #52e4d1;
+  --brand-ink: #03211e;
+  --brand-2: #ff7a63;
+  --accent-3: #9d8cff;
+  --hue-teal: var(--brand);
+  --hue-coral: #ff9c8a;
+  --hue-violet: #b8adff;
+  --cta-ink: #1a0a06;
+  --head-bg: transparent;
+  --head-ink: var(--ink);
+  --tabbar: rgba(7, 20, 23, 0.8);
+  --mark-bg: rgba(61, 217, 197, 0.2);
+  --mark-line: #3dd9c5;
+  /* Flag colours keep their meaning in every theme: red = avoid, amber = check, aqua = nothing flagged. */
+  --avoid-bg: rgba(255, 93, 115, 0.12);
+  --avoid-fg: #ffa9b5;
+  --check-bg: rgba(255, 194, 61, 0.15);
+  --check-fg: #ffdd8c;
+  --none-bg: rgba(61, 217, 197, 0.13);
+  --none-fg: #96f0e4;
+  --stripe-avoid: #ff5d73;
+  --stripe-check: #ffc23d;
+  --stripe-none: #3dd9c5;
+  --glow-1: rgba(61, 217, 197, 0.22);
+  --glow-2: rgba(255, 122, 99, 0.2);
+  --glow-3: rgba(157, 140, 255, 0.2);
+  --glow-avoid: rgba(255, 93, 115, 0.2);
+  --glow-check: rgba(255, 194, 61, 0.16);
+  --grain: 0.07;
+  --font: 'Inter Variable', Inter, system-ui, sans-serif;
+  --display: 'Baloo 2 Variable', 'Baloo 2', var(--font);
+}
+html[data-theme='plum-peach'] {
+  --bg: #140a18;
+  --ink: #f6ecf5;
+  --muted: #d3bdd5;
+  --title: #f6ecf5;
+  --pop: #24132a;
+  --brand: #e2b6ff;
+  --brand-ink: #1e0a2a;
+  --brand-2: #ffb38a;
+  --accent-3: #6fe0cf;
+  --hue-coral: #ffb996;
+  --hue-violet: #8fe8d9;
+  --tabbar: rgba(20, 10, 24, 0.8);
+  --mark-bg: rgba(214, 162, 255, 0.22);
+  --mark-line: #d6a2ff;
+  --glow-1: rgba(214, 162, 255, 0.22);
+  --glow-2: rgba(255, 179, 138, 0.15);
+  --glow-3: rgba(111, 224, 207, 0.15);
+}
+html[data-theme='ink-sky'] {
+  --bg: #060d18;
+  --ink: #e8f1fb;
+  --muted: #b5c9df;
+  --title: #e8f1fb;
+  --pop: #0f1c2e;
+  --brand: #62c8ff;
+  --brand-ink: #041726;
+  --brand-2: #a48bff;
+  --accent-3: #ffb38a;
+  --hue-coral: #bdaeff;
+  --hue-violet: #ffc7a6;
+  --tabbar: rgba(6, 13, 24, 0.8);
+  --mark-bg: rgba(98, 200, 255, 0.2);
+  --mark-line: #62c8ff;
+  --glow-1: rgba(98, 200, 255, 0.2);
+  --glow-2: rgba(164, 139, 255, 0.16);
+  --glow-3: rgba(255, 179, 138, 0.14);
+}
+html[data-theme='light'] {
   color-scheme: light;
-  --teal: #0b7476;
-  --teal-2: #12323a;
-  --coral: #ff6f59;
-  --aqua: #9fe3dc;
-  --blush: #ffd9d0;
   --bg: #e6f6f4;
-  --card: #fff;
   --ink: #12323a;
-  --muted: #3f6b73;
+  --muted: #355c64;
+  --title: #095c5e;
   --line: #bfe3de;
+  --card: #fff;
+  --card-border: transparent;
+  --card-shadow: 0 3px 0 #bfe3de;
+  --blur: none;
+  --pop: #fff;
+  --input-bg: #fff;
+  --input-border: #a9d3ce;
+  --chip-bg: #cdeee9;
+  --toggle-off: #9dc4bf;
+  --brand: #0b7476;
+  --brand-ink: #fff;
+  --brand-2: #ff6f59;
+  --accent-3: #6a58c9;
+  --hue-teal: #095c5e;
+  --hue-coral: #a6341f;
+  --hue-violet: #4f3da8;
+  --head-bg: #9fe3dc;
+  --head-ink: #12323a;
+  --tabbar: #fff;
+  --mark-bg: rgba(255, 111, 89, 0.25);
+  --mark-line: #ff6f59;
   --avoid-bg: #ffe3dc;
   --avoid-fg: #8a2b17;
   --check-bg: #fff1c9;
   --check-fg: #6b4a00;
   --none-bg: #cdeee9;
   --none-fg: #0b4d52;
-  --font: 'Inter Variable', Inter, system-ui, sans-serif;
-  --display: 'Baloo 2 Variable', 'Baloo 2', var(--font);
+  --stripe-avoid: #e5533d;
+  --stripe-check: #f2b705;
+  --stripe-none: #9fe3dc;
+  --glow-1: rgba(255, 201, 77, 0.38);
+  --glow-2: rgba(255, 160, 140, 0.3);
+  --glow-3: rgba(160, 140, 235, 0.3);
+  --glow-avoid: rgba(229, 83, 61, 0.2);
+  --glow-check: rgba(242, 183, 5, 0.26);
+  --grain: 0.09;
 }
 * {
   box-sizing: border-box;
@@ -34,12 +144,6 @@ body,
 }
 body {
   background-color: var(--bg);
-  background-image:
-    url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.8%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .07  0 0 0 0 .2  0 0 0 0 .23  0 0 0 .09 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'),
-    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(255, 201, 77, 0.5), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 38%, rgba(255, 160, 140, 0.38), transparent 70%),
-    radial-gradient(ellipse 80% 50% at 20% 100%, rgba(120, 214, 204, 0.6), transparent 70%);
-  background-attachment: fixed;
   color: var(--ink);
   font: 16px/1.5 var(--font);
   -webkit-text-size-adjust: 100%;
@@ -64,7 +168,7 @@ p {
   margin: 0;
 }
 :focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid var(--brand-2);
   outline-offset: 2px;
 }
 .sr-only {
@@ -110,7 +214,9 @@ p {
   flex: none;
   display: flex;
   justify-content: space-around;
-  background: #fff;
+  background: var(--tabbar);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
@@ -132,7 +238,8 @@ p {
   font-weight: 700;
 }
 .tab[aria-current='page'] svg {
-  background: var(--coral);
+  color: #1a0a06;
+  background: var(--brand-2);
   border-radius: 999px;
   padding: 4px 14px;
   margin: -4px 0;
@@ -164,13 +271,13 @@ p {
     font-size: 15px;
   }
   .tab[aria-current='page'] {
-    background: #cdeee9;
+    background: var(--chip-bg);
   }
   .brand {
     display: block;
     font: 700 28px var(--display);
     letter-spacing: -0.5px;
-    color: var(--teal);
+    color: var(--title);
     padding: 0 12px 20px;
   }
 }
@@ -187,7 +294,7 @@ p {
 }
 .title {
   font: 700 32px/1.05 var(--display);
-  color: var(--teal);
+  color: var(--title);
   padding: 0 4px;
 }
 .h2 {
@@ -198,8 +305,11 @@ p {
 }
 .card {
   background: var(--card);
+  border: 1px solid var(--card-border);
   border-radius: 20px;
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
 }
 .btn {
   display: inline-flex;
@@ -210,15 +320,15 @@ p {
   padding: 0 20px;
   border: 0;
   border-radius: 14px;
-  background: var(--teal);
-  color: #fff;
+  background: var(--brand-2);
+  color: var(--cta-ink);
   font-weight: 600;
   font-size: 15px;
 }
 .btn.ghost {
   background: transparent;
-  color: var(--teal);
-  border: 1.5px solid var(--teal);
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -244,14 +354,14 @@ p {
   padding: 0 12px;
   border-radius: 18px;
   border: 0;
-  background: #cdeee9;
-  color: var(--teal);
+  background: var(--chip-bg);
+  color: var(--brand);
   font-size: 13px;
   font-weight: 600;
 }
 .chip.on {
-  background: var(--teal);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-ink);
 }
 .chip.avoid {
   background: var(--avoid-bg);
@@ -259,7 +369,7 @@ p {
 }
 .chip.add {
   background: transparent;
-  border: 1.5px dashed var(--teal);
+  border: 1.5px dashed var(--brand);
 }
 .chips {
   display: flex;
@@ -300,7 +410,7 @@ textarea::placeholder {
 }
 .note a,
 .link {
-  color: var(--teal);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -335,16 +445,18 @@ textarea::placeholder {
   min-height: 64px;
   padding: 10px 14px;
   background: var(--card);
-  border-radius: 14px;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-radius: 16px;
   width: 100%;
-  border: 0;
+  border: 1px solid var(--card-border);
   text-align: left;
 }
 .row .code {
   width: 58px;
   flex: none;
   font: 700 17px var(--display);
-  color: var(--teal);
+  color: var(--brand);
 }
 .row .grow {
   flex: 1;
@@ -449,7 +561,7 @@ textarea::placeholder {
 }
 .modes button[aria-pressed='true'] {
   background: #fff;
-  color: var(--teal);
+  color: var(--brand);
   font-weight: 600;
 }
 .guide {
@@ -521,7 +633,7 @@ textarea::placeholder {
   border-radius: 16px;
 }
 .hint .alert {
-  background: var(--coral);
+  background: var(--brand-2);
   color: #1e1405;
   font-weight: 600;
 }
@@ -538,7 +650,7 @@ textarea::placeholder {
   width: 40%;
   height: 100%;
   border-radius: 3px;
-  background: var(--coral);
+  background: var(--brand-2);
 }
 .controls {
   position: absolute;
@@ -654,8 +766,8 @@ textarea::placeholder {
   }
 }
 .head {
-  background: var(--aqua);
-  color: var(--ink);
+  background: var(--head-bg);
+  color: var(--head-ink);
   border-radius: 0 0 28px 28px;
   padding: 12px 20px 22px;
   display: flex;
@@ -667,7 +779,7 @@ textarea::placeholder {
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: #3f6b73;
+  color: var(--muted);
 }
 .head .iconbtn {
   color: var(--ink);
@@ -706,8 +818,8 @@ textarea::placeholder {
   overflow-wrap: anywhere;
 }
 mark {
-  background: rgba(255, 111, 89, 0.25);
-  border-bottom: 2px solid var(--coral);
+  background: var(--mark-bg);
+  border-bottom: 2px solid var(--mark-line);
   border-radius: 3px;
   padding: 0 2px;
   color: inherit;
@@ -721,8 +833,8 @@ details summary {
   min-height: 44px;
 }
 .dhead {
-  background: var(--blush);
-  color: #12323a;
+  background: var(--none-bg);
+  color: var(--head-ink);
   border-radius: 0 0 28px 28px;
   padding: 12px 20px 20px;
   display: flex;
@@ -762,7 +874,7 @@ details summary {
   flex-direction: column;
   gap: 2px;
   padding: 11px 14px;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
 }
 .fact:last-child {
   border-bottom: 0;
@@ -795,7 +907,7 @@ details summary {
   color: var(--muted);
 }
 .fact a {
-  color: var(--teal);
+  color: var(--brand);
   font-size: 14px;
   text-decoration: underline;
   overflow-wrap: anywhere;
@@ -806,7 +918,7 @@ details summary {
   gap: 10px;
   min-height: 52px;
   padding: 8px 14px;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 .nutrient:last-child {
@@ -852,9 +964,9 @@ details summary {
 textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid #a9d3ce;
+  border: 1.5px solid var(--input-border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--input-bg);
   resize: vertical;
 }
 .field {
@@ -864,7 +976,7 @@ textarea {
   gap: 12px;
   min-height: 52px;
   padding: 4px 14px;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 .field:last-child {
@@ -877,9 +989,9 @@ textarea {
   width: 46%;
   min-height: 44px;
   padding: 0 10px;
-  border: 1.5px solid #a9d3ce;
+  border: 1.5px solid var(--input-border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--input-bg);
   text-align: right;
   font-size: 16px;
   text-overflow: ellipsis;
@@ -892,7 +1004,7 @@ textarea {
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: var(--teal);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -900,8 +1012,8 @@ textarea {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #fff;
-  border: 1.5px solid #a9d3ce;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
   border-radius: 14px;
   padding: 0 14px;
   min-height: 52px;
@@ -922,7 +1034,7 @@ textarea {
   min-height: 54px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
   background: transparent;
   text-align: left;
   font-size: 15px;
@@ -936,7 +1048,7 @@ textarea {
   width: 46px;
   height: 28px;
   border-radius: 14px;
-  background: #9dc4bf;
+  background: var(--toggle-off);
   position: relative;
   flex: none;
 }
@@ -952,7 +1064,7 @@ textarea {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .switch[aria-checked='true'] .track {
-  background: var(--teal);
+  background: var(--brand);
 }
 .switch[aria-checked='true'] .track::after {
   left: 21px;
@@ -967,7 +1079,7 @@ textarea {
   gap: 12px;
   padding: 14px;
   font-size: 15px;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
 }
 .kv:last-child {
   border-bottom: 0;
@@ -979,7 +1091,8 @@ textarea {
 .suggest {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--pop);
+  border: 1px solid var(--card-border);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -987,7 +1100,7 @@ textarea {
   min-height: 48px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 1px solid #e1f1ee;
+  border-bottom: 1px solid var(--line);
   background: transparent;
   text-align: left;
   font-size: 15px;
@@ -997,8 +1110,8 @@ textarea {
   left: 50%;
   bottom: 96px;
   transform: translateX(-50%);
-  background: var(--teal);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-ink);
   padding: 10px 18px;
   border-radius: 20px;
   font-size: 14px;
@@ -1125,8 +1238,8 @@ textarea {
   font: inherit;
 }
 .packline.on {
-  border: 1.5px solid var(--coral);
-  background: #fff6dc;
+  border: 1.5px solid var(--brand-2);
+  background: var(--check-bg);
 }
 
 /* Compare */
@@ -1144,6 +1257,7 @@ textarea {
 }
 .cmp-table {
   background: var(--card);
+  border: 1px solid var(--card-border);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -1198,7 +1312,7 @@ textarea {
   padding: 0 12px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
-  background: var(--card);
+  background: var(--input-bg);
   color: var(--ink);
   font: inherit;
 }
@@ -1210,7 +1324,7 @@ textarea {
   padding: 20px;
   border: 0;
   border-radius: 20px;
-  background: var(--card);
+  background: var(--pop);
   color: var(--ink);
 }
 .sharebox[open] {
@@ -1244,17 +1358,18 @@ textarea {
 /* Additive moods. They follow the person's own profile (avoid list, halal),
    never a rating of the additive: calm = nothing to flag, cautious = check, alert = avoid. */
 .row.lvl-none {
-  box-shadow: inset 6px 0 0 var(--aqua);
+  border-color: color-mix(in srgb, var(--stripe-none) 30%, transparent);
 }
 .row.lvl-check {
-  box-shadow: inset 6px 0 0 #f2b705;
+  border-color: color-mix(in srgb, var(--stripe-check) 60%, transparent);
+  background: linear-gradient(var(--check-bg), var(--check-bg)), var(--card);
 }
 .row.lvl-avoid {
-  box-shadow: inset 6px 0 0 #e5533d;
-  background: #fff4f1;
+  border-color: color-mix(in srgb, var(--stripe-avoid) 70%, transparent);
+  background: linear-gradient(var(--avoid-bg), var(--avoid-bg)), var(--card);
 }
 .row.lvl-none .code {
-  color: var(--teal);
+  color: var(--brand);
 }
 .row.lvl-check .code {
   color: var(--check-fg);
@@ -1263,92 +1378,30 @@ textarea {
   color: var(--avoid-fg);
 }
 .dhead.lvl-check {
-  background: #ffe9a8;
+  background: var(--check-bg);
 }
 .dhead.lvl-avoid {
-  background: #ffcabf;
+  background: var(--avoid-bg);
 }
 .dhead.lvl-none {
-  background: var(--aqua);
+  background: var(--none-bg);
 }
 
-/* Motion */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.94) translateY(6px);
-  }
-  70% {
-    transform: scale(1.015);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes nudge {
-  0%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  55% {
-    transform: translateX(4px);
-  }
-  80% {
-    transform: translateX(-2px);
-  }
-}
+/* Motion. Springs and timings live in src/motion/config.ts; this is only what plain CSS does well. */
 @keyframes breathe {
   0%,
   100% {
-    box-shadow:
-      inset 6px 0 0 #f2b705,
-      0 0 0 0 rgba(242, 183, 5, 0.45);
+    box-shadow: 0 0 0 0 rgba(242, 183, 5, 0.45);
   }
   50% {
-    box-shadow:
-      inset 6px 0 0 #f2b705,
-      0 0 0 6px rgba(242, 183, 5, 0);
+    box-shadow: 0 0 0 6px rgba(242, 183, 5, 0);
   }
 }
-.head h1,
-.dhead h1 {
-  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-}
-.row,
-.body > .card,
-.body > section {
-  animation: rise 0.4s ease-out both;
-  animation-delay: calc(var(--i, 0) * 55ms);
-}
-.row.lvl-avoid {
-  animation:
-    rise 0.4s ease-out both,
-    nudge 0.5s 0.5s ease-in-out;
-  animation-delay: calc(var(--i, 0) * 55ms), calc(var(--i, 0) * 55ms + 0.4s);
-}
-.row.lvl-check {
-  animation:
-    rise 0.4s ease-out both,
-    breathe 1.6s 0.6s ease-out 2;
-  animation-delay: calc(var(--i, 0) * 55ms), calc(var(--i, 0) * 55ms + 0.4s);
+.row.lvl-check:not(.traced) {
+  animation: breathe 1.6s 1.2s ease-out 2;
 }
 .btn,
 .chip,
-.row,
 .tab,
 .iconbtn {
   transition:
@@ -1360,12 +1413,189 @@ textarea {
 .iconbtn:active {
   transform: scale(0.94);
 }
-a.row:active {
-  transform: scale(0.98);
+
+/* Background layer: glows drift and lean, grain sits on top. Only transform and opacity move. */
+.shell {
+  position: relative;
+  z-index: 1;
 }
-.tab[aria-current='page'] svg {
-  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
+.glow {
+  position: absolute;
+  width: 95vmax;
+  height: 95vmax;
+  will-change: transform;
+}
+.glow i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  will-change: transform;
+}
+.glow.g1 {
+  top: -48vmax;
+  left: -42vmax;
+}
+.glow.g1 i {
+  background: radial-gradient(circle, var(--glow-1), transparent 62%);
+  animation: drift-a 46s ease-in-out infinite alternate;
+}
+.glow.g2 {
+  top: 8vh;
+  right: -55vmax;
+}
+.glow.g2 i {
+  background: radial-gradient(circle, var(--glow-2), transparent 62%);
+  animation: drift-b 58s ease-in-out infinite alternate;
+}
+.glow.g3 {
+  bottom: -55vmax;
+  left: -20vmax;
+}
+.glow.g3 i {
+  background: radial-gradient(circle, var(--glow-3), transparent 62%);
+  animation: drift-c 52s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate3d(9vmax, 6vmax, 0) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-8vmax, 9vmax, 0) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(7vmax, -8vmax, 0) scale(1.08);
+  }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain);
+  background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.8%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');
+}
+
+/* Results: the verdict, tappable words and the line to the card */
+.head h1.verdict {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: var(--display);
+}
+.verdict-n {
+  font: 800 92px/0.78 var(--display);
+  letter-spacing: -3px;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.verdict.lvl-avoid .verdict-n {
+  color: var(--avoid-fg);
+}
+.verdict.lvl-check .verdict-n {
+  color: var(--check-fg);
+}
+.verdict-t {
+  font: 600 24px/1.15 var(--display);
+  padding-bottom: 2px;
+  text-wrap: balance;
+}
+.hit {
+  padding: 1px 4px;
+  margin: 0 -1px;
+  border: 0;
+  border-bottom: 2px solid var(--mark-line);
+  border-radius: 5px;
+  background: var(--mark-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.hit[aria-pressed='true'],
+.hit:hover {
+  background: var(--brand-2);
+  color: #1a0a06;
+}
+.hint {
+  margin-top: 8px;
+}
+.trace {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--brand-2)) drop-shadow(0 0 14px var(--brand-2));
+}
+.trace path {
+  stroke: var(--brand-2);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+.trace circle {
+  fill: var(--brand-2);
+}
+.row.traced {
+  border-color: var(--brand-2);
+  box-shadow:
+    0 0 0 1px var(--brand-2),
+    0 12px 36px -6px color-mix(in srgb, var(--brand-2) 55%, transparent);
+}
+
+/* Theme dots on the profile page */
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.theme-dot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 76px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+}
+.theme-dot[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.theme-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--card-border);
+}
+.theme-ring {
+  position: absolute;
+  top: 2px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid var(--brand-2);
+}
+.theme-name {
+  text-align: center;
+  line-height: 1.2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1373,4 +1603,61 @@ a.row:active {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Room between sections: groups sit well apart, items inside a group stay close. */
+.page {
+  gap: 20px;
+}
+.body {
+  gap: 14px;
+}
+.body > section,
+.body > .h2 {
+  margin-top: 22px;
+}
+.body > :first-child {
+  margin-top: 0;
+}
+.rows {
+  gap: 14px;
+}
+.body > .note {
+  margin-top: 2px;
+}
+.card.tint-3 {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--accent-3) 11%, transparent),
+      color-mix(in srgb, var(--accent-3) 11%, transparent)
+    ),
+    var(--card);
+  border-color: color-mix(in srgb, var(--accent-3) 30%, transparent);
+}
+
+/* The page glow takes the verdict's mood: the same red and amber as the flags, from the person's own profile. */
+html[data-mood='avoid'] {
+  --glow-1: var(--glow-avoid);
+}
+html[data-mood='check'] {
+  --glow-1: var(--glow-check);
+}
+/* Section headings: each section keeps its own hue, so a long page has landmarks. */
+.h2.hue-teal {
+  color: var(--hue-teal);
+}
+.h2.hue-violet {
+  color: var(--hue-violet);
+}
+.h2.hue-coral {
+  color: var(--hue-coral);
+}
+.h2.mood-avoid {
+  color: var(--avoid-fg);
+}
+.h2.mood-check {
+  color: var(--check-fg);
+}
+.h2.mood-none {
+  color: var(--brand);
 }
