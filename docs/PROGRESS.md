@@ -15,7 +15,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 35 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
-| 5. India vs abroad (#17) | The Abroad tab, with three drafts: Fanta Orange, KitKat, salted crisps. More candidates in `docs/research/india-abroad-candidates.md` | A person checks each draft against both packs and fills in `checkedOn` in `web/src/compare/pairs.ts`. Five more products |
+| 5. India vs abroad (#17) | The Abroad tab, with nine drafts: Fanta, KitKat, Coca-Cola, salted crisps, Sprite, Quaker oats, Doritos, Corn Flakes, Horlicks. More candidates in `docs/research/india-abroad-candidates.md` | A person checks each draft against both packs and fills in `checkedOn` in `web/src/compare/pairs.ts` |
 | 6. Extras (#18) | Compare two scans (#9), claim check (#8), share picture (#10) | Wording review of the claim check. Send us a pack (#11) |
 | 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
@@ -48,7 +48,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **India vs abroad** (`web/src/compare/pairs.ts`)
 
-- All three pairs are drafts read from volunteers' photos on Open Food Facts. The UK Fanta photos are from 2022 and its recipe seems to have changed since.
+- All nine pairs are drafts read from volunteers' photos on Open Food Facts. Each lists what to check first. The weakest: UK Fanta (2022, recipe seems to have changed), UK Coca-Cola (2020), Horlicks (UK pack is the instant kind) and Doritos (two different chilli flavours).
 - Its typed-in values did not match the photos on several packs, so read the photos. The candidates file still holds the typed-in values.
 - Sharing a pair as a picture is not built. It should wait until pairs are checked.
 
@@ -105,7 +105,7 @@ For a person:
 3. Review the wording of the six lessons and the claim check. #33 to #36 were merged without a review.
 4. Read the privacy page (`/privacy`) and check every statement against how you use the app.
 5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
-6. Check the three India vs abroad drafts against real packs; each page lists what to look at first. Next leads: Sprite, Doritos, Coca-Cola, Coke Zero, Horlicks, Corn Flakes.
+6. Check the nine India vs abroad drafts against real packs; each page lists what to look at first. Next leads: Heinz ketchup, Maggi, Oreo, Pringles, Dairy Milk.
 
 For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what to change. Then the issues are updated to match.
 

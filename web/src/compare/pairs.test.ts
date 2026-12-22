@@ -34,18 +34,39 @@ describe('pairs data', () => {
     );
   });
   it('says "none listed" only when the label has no such words', () => {
-    const fanta = PAIRS.find((p) => p.id === 'fanta-orange')!;
-    expect(fanta.india.text).not.toMatch(/juice|sweetener/i);
-    const lays = PAIRS.find((p) => p.id === 'lays-salted')!;
-    expect(lays.india.text).not.toMatch(/antioxidant/i);
+    const words: Record<string, RegExp> = {
+      'Orange juice': /juice/i,
+      Sweeteners: /sweetener/i,
+      Antioxidants: /antioxidant/i,
+      Antioxidant: /antioxidant/i,
+      Preservative: /preservative/i,
+      'Palm oil': /palm/i,
+    };
     for (const p of PAIRS)
       for (const d of p.differences)
-        for (const s of [d.india, d.abroad]) if (s.printed === null) expect(s.say).toBe('None listed');
+        for (const side of ['india', 'abroad'] as const) {
+          if (d[side].printed !== null) continue;
+          expect(d[side].say).toBe('None listed');
+          expect(words[d.topic], d.topic).toBeDefined();
+          expect(p[side].text, `${p.id} ${d.topic}`).not.toMatch(words[d.topic]);
+        }
   });
   it('gives the salt that the sodium works out to', () => {
     // KitKat 97.4 mg and Lay's 500 mg of sodium, times 2.5.
     expect((97.4 * 2.5) / 1000).toBeCloseTo(0.24, 2);
     expect((500 * 2.5) / 1000).toBe(1.25);
+    // Sprite 14 mg, Doritos 641 mg, Corn Flakes 490 mg.
+    expect((14 * 2.5) / 1000).toBeCloseTo(0.04, 1);
+    expect((641 * 2.5) / 1000).toBeCloseTo(1.6, 1);
+    expect((490 * 2.5) / 1000).toBeCloseTo(1.2, 1);
+  });
+  it('no name leads to two products', () => {
+    for (const p of PAIRS) for (const n of p.names) expect(PAIRS.filter((q) => pairFor(n, [q]))).toEqual([p]);
+  });
+  it('says so when two labels list the same things', () => {
+    const same = PAIRS.filter((p) => p.differences.length === 0);
+    expect(same.map((p) => p.id)).toEqual(['quaker-oats']);
+    expect(same[0].headline).toMatch(/^The same\./);
   });
   it('keeps text the matcher can read', () => {
     const codes = (t: string) => findAdditives(t, index).additives.map((a) => a.code);
@@ -78,12 +99,10 @@ describe('pairProblems', () => {
       'the tables are not per the same amount',
     ]);
   });
-  it('wants something in common, 2 to 4 differences, and a real check date', () => {
-    expect(pairProblems(pair({ alike: [], differences: [base.differences[0]], checkedOn: 'yes' }))).toEqual([
-      'needs 2 to 4 differences',
-      'nothing in common is listed',
-      'the check has no date',
-    ]);
+  it('wants something in common, at most 4 differences, and a real check date', () => {
+    expect(
+      pairProblems(pair({ alike: [], differences: Array(5).fill(base.differences[0]), checkedOn: 'yes' })),
+    ).toEqual(['more than 4 differences', 'nothing in common is listed', 'the check has no date']);
   });
   it('wants a source for a rule', () => {
     const rule = { ...base.rules[0], evidence: '' };
@@ -98,6 +117,7 @@ describe('pairFor', () => {
     expect(pairFor('Kit-Kat')?.id).toBe('kitkat');
   });
   it('does not take another flavour, an unknown name or an empty one for a match', () => {
-    for (const t of ['Fanta Apple', 'KitKat Dark', 'Masala noodles', '', '()']) expect(pairFor(t), t).toBeUndefined();
+    for (const t of ['Fanta Apple', 'KitKat Dark', 'Coca-Cola Zero', 'Horlicks Chocolate', 'Masala noodles', '', '()'])
+      expect(pairFor(t), t).toBeUndefined();
   });
 });

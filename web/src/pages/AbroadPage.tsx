@@ -30,6 +30,7 @@ function Pack({ pack }: { pack: PairedPack }) {
         {pack.size && `, ${pack.size}`}
       </summary>
       <p>{pack.text}</p>
+      {pack.also && <p>Also printed: {pack.also.join('; ')}</p>}
       <p>
         In {pack.per}: {pack.table.join('; ')}
       </p>
@@ -85,6 +86,7 @@ function PairView({ pair }: { pair: ProductPair }) {
           )}
         </section>
       ))}
+      {pair.differences.length === 0 && <p className="card pair-why">Nothing in the ingredients.</p>}
 
       <h2 className="h2">What is alike</h2>
       <ul className="card pair-list">
@@ -93,22 +95,26 @@ function PairView({ pair }: { pair: ProductPair }) {
         ))}
       </ul>
 
-      <h2 className="h2">Why might they differ?</h2>
-      <div className="card pair-why">
-        {pair.rules.map((r) => (
-          <p key={r.text}>
-            {r.text}{' '}
-            <a href={r.source.url} target="_blank" rel="noopener noreferrer">
-              {r.source.title}
-            </a>
-          </p>
-        ))}
-        <p>
-          {pair.rules.length > 0
-            ? 'These rules may matter, but the labels do not say why the recipes differ.'
-            : 'We do not know. The labels do not say, and we have no official source that does.'}
-        </p>
-      </div>
+      {pair.differences.length > 0 && (
+        <>
+          <h2 className="h2">Why might they differ?</h2>
+          <div className="card pair-why">
+            {pair.rules.map((r) => (
+              <p key={r.text}>
+                {r.text}{' '}
+                <a href={r.source.url} target="_blank" rel="noopener noreferrer">
+                  {r.source.title}
+                </a>
+              </p>
+            ))}
+            <p>
+              {pair.rules.length > 0
+                ? 'These rules may matter, but the labels do not say why the recipes differ.'
+                : 'We do not know. The labels do not say, and we have no official source that does.'}
+            </p>
+          </div>
+        </>
+      )}
 
       <h2 className="h2">The labels</h2>
       <Pack pack={india} />

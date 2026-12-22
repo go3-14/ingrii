@@ -1346,6 +1346,9 @@ textarea {
 .pair-why {
   padding-inline: 16px;
 }
+.pair .fold > p:not(.note) {
+  padding: 0 14px 10px;
+}
 .pair-diff h3 {
   font: 700 18px/1.2 var(--display);
 }
