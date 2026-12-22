@@ -53,6 +53,9 @@ export const ALLERGENS: Record<AllergenId, { label: string; words: string[] }> =
   'tree-nuts': {
     label: 'Tree nuts',
     words: [
+      // The words a pack prints in its own allergen statement.
+      'tree nut',
+      'tree nuts',
       'almond',
       'almonds',
       'cashew',

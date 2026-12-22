@@ -1160,14 +1160,14 @@ textarea {
 .cmp-line {
   display: block;
 }
-.field {
+.pick {
   display: flex;
   flex-direction: column;
   gap: 4px;
   font-size: 14px;
   color: var(--muted);
 }
-.field select {
+.pick select {
   min-height: 48px;
   padding: 0 12px;
   border: 1.5px solid var(--line);
