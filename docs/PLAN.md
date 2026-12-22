@@ -21,7 +21,7 @@ Each step is one or more pull requests. Design and animation come last.
 3. **Tabs and results (#15).** Four tabs, and results in three sections. See below. *Built.*
 4. **Reading (#3, #13).** Warn about blur and glare before reading, join several photos, ask "Did you mean Lecithin (322)?" for near matches, and highlight doubtful numbers. *Done when scores beat today's and no guess is used without a Yes.*
 5. **Claims (#8).** Add whole wheat, fruit juice, no preservatives, no artificial colours or flavours, natural, zero trans fat and high fibre. *Done when each quotes its rule and has tests for agrees, does not match and cannot tell.*
-6. **Nutrition by portion (#5).** Lead with the amount a person will eat. Add sourced facts per substance: FSSAI limits, daily intake, required warnings, restrictions elsewhere.
+6. **Nutrition by portion (#5).** *Results now lead with the amount a person will eat, and each row is explained.* Still to do: add sourced facts per substance: FSSAI limits, daily intake, required warnings, restrictions elsewhere.
 7. **Same snack abroad (#6, #17).** Written into the app by hand, 8 to 10 products, up to 4 differences each, no nutrient tables. *Done when 8 pairs are checked by a person against the packs. The section is built, with nine drafts.*
 8. **Design, real phones and launch (#19).**
 

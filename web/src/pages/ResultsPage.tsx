@@ -12,12 +12,15 @@ import { SECTIONS, highlights, type Section } from '../explain/highlights';
 import { applyAnswer, questionsFor, type Question } from '../explain/questions';
 import { lessonsFor } from '../lessons/lessons';
 import { SPRING } from '../motion/config';
-import { portionsFor, summarise, type Portion } from '../nutrition/summary';
+import { plainAnswer } from '../nutrition/answer';
+import { defaultPortion, portionsFor, summarise, unitOf, type Portion } from '../nutrition/summary';
+import { onThisPack } from '../nutrition/terms';
 import { reportUrl } from '../report/report';
 import { publicSite } from '../share/card';
 import { SOURCE_LABEL, useApp } from '../state/context';
 import { saveScan } from '../state/history';
 import { useExplained } from '../state/useExplained';
+import { AnswerCard } from '../ui/AnswerCard';
 import { ClaimCheck } from '../ui/ClaimCheck';
 import { DidYouMean } from '../ui/DidYouMean';
 import { Highlighted } from '../ui/Highlighted';
@@ -64,10 +67,14 @@ export function ResultsPage() {
   const entries = useMemo(() => explained?.entries ?? [], [explained]);
   const allergens = useMemo(() => (scan ? findAllergens(scan.text, profile.allergens) : []), [scan, profile.allergens]);
   const pair = useMemo(() => (scan ? pairFor(scan.title) : undefined), [scan]);
-  // The points at the top are for what a person is likeliest to eat, whatever portion is picked below.
+  // The share picture is for what a person is likeliest to eat, whatever portion is picked.
   const overall = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
   const nutrition = useMemo(
     () => (scan?.nutrition ? summarise(scan.nutrition, scan.pack, portion) : null),
+    [scan, portion],
+  );
+  const plain = useMemo(
+    () => (scan?.nutrition ? plainAnswer(scan.nutrition, scan.pack, portion) : null),
     [scan, portion],
   );
   const portions = useMemo(() => (scan?.nutrition ? portionsFor(scan.nutrition, scan.pack) : []), [scan]);
@@ -82,8 +89,8 @@ export function ResultsPage() {
     [index, scan],
   );
   const points = useMemo(
-    () => highlights(entries, allergens, overall, mismatches),
-    [entries, allergens, overall, mismatches],
+    () => highlights(entries, allergens, nutrition, mismatches),
+    [entries, allergens, nutrition, mismatches],
   );
   const questions = useMemo(
     () => (index && scan ? questionsFor(entries, index, scan.kept ?? []) : []),
@@ -359,6 +366,15 @@ export function ResultsPage() {
           </button>
         </div>
         <h1 className="title">{named || 'What is in it'}</h1>
+        {plain && scan.nutrition && (
+          <AnswerCard
+            answer={plain}
+            portions={portions}
+            portion={portion ?? defaultPortion(scan.nutrition, scan.pack) ?? '100'}
+            unit={unitOf(scan.nutrition, scan.pack)}
+            onPortion={setPortion}
+          />
+        )}
         {points.length > 0 && (
           <div className="points">
             {points.map((p) => (
@@ -396,27 +412,10 @@ export function ResultsPage() {
           {section === 'nutrition' &&
             (nutrition ? (
               <>
-                {portions.length > 1 && (
-                  <div className="stack">
-                    <h2 className="h2">How much will you eat?</h2>
-                    <div className="chips" role="group" aria-label="Portion">
-                      {portions.map((p) => {
-                        const on = (portion ?? portions[0]) === p;
-                        return (
-                          <button
-                            key={p}
-                            className={`chip${on ? ' on' : ''}`}
-                            aria-pressed={on}
-                            onClick={() => setPortion(p)}
-                          >
-                            {p === 'pack' ? 'Whole pack' : p === 'serving' ? 'One serving' : 'Per 100'}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-                <NutritionSection summary={nutrition} />
+                <NutritionSection
+                  summary={nutrition}
+                  onPack={(key) => (scan.nutrition ? onThisPack(key, scan.nutrition, scan.pack, portion) : [])}
+                />
                 <p className="note">Daily amounts are for an average adult, not a child.</p>
               </>
             ) : (

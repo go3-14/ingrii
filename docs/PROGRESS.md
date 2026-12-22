@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 23 December 2026, after the India vs abroad section.
+**Last updated:** 23 December 2026, after the plain answer on results.
 
 **The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names), 3 (tabs and results) and 5 (claims) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
 
@@ -41,6 +41,12 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 **Lessons** (`web/src/lessons/lessons.ts`)
 
 - The wording of all six lessons is a draft that nobody has reviewed yet.
+
+**Plain answer** (`web/src/nutrition/answer.ts`, `web/src/nutrition/terms.ts`)
+
+- Results open with one sentence for the amount the person will eat, and each nutrition row opens to explain itself. The wording is a draft nobody has reviewed.
+- Which portion shows first, and when something gets its own line, are our own cut-offs. A teaspoon of sugar is taken as 4 g, a kitchen figure with no official source.
+- Protein, carbohydrate and energy have no plain meaning yet: FSSAI's labelling rules do not define them.
 
 **Compare** (`web/src/compare/colours.ts`)
 

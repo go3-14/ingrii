@@ -78,7 +78,7 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Nutrition (`nutrition/`)
 
-`summary.ts` turns the facts into the rows the results page shows, and `form.ts` handles the text boxes on the check page. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
+`summary.ts` turns the facts into the rows the results page shows, and `form.ts` handles the text boxes on the check page. `parse.ts` turns label text into a `NutritionReading`; `facts.ts` turns a reading plus the pack and serving size into amounts, daily shares, teaspoons and levels; `checks.ts` finds impossible values, which both leave out. `answer.ts` writes the plain answer at the top of the results for the portion the person picks, and `terms.ts` explains each row with FSSAI's words and this pack's own numbers; both state amounts, never a verdict. `null` means not listed and never becomes zero. Every outside number (FSSAI daily amounts, UK "high" limits) is in `limits.ts` with its source. Always label the levels as UK limits.
 
 ### Compare (`compare/`)
 
