@@ -8,7 +8,10 @@ import { NUTRIENTS } from '../nutrition/types';
 import { fileToCanvas, guideInVideo, toCanvas, toPreview, type Rect } from '../ocr/image';
 import { recognise, warmUpOcr } from '../ocr/recognise';
 import { blankScan, useApp } from '../state/context';
-import { BoltIcon, ImageIcon, SearchIcon } from '../ui/icons';
+import { SAMPLES } from '../state/samples';
+import { useScans } from '../state/useScans';
+import { ScanList } from '../ui/ScanList';
+import { BoltIcon, ImageIcon } from '../ui/icons';
 
 type Mode = 'label' | 'nutrition' | 'barcode';
 /** Sent by the check screen when it wants one more photo for the reading it already has. */
@@ -21,9 +24,9 @@ interface Busy {
 
 // Must match the .guide CSS (percentages of the preview box).
 const GUIDE: Record<Mode, Rect> = {
-  label: { x: 0.06, y: 0.22, w: 0.88, h: 0.38 },
-  nutrition: { x: 0.06, y: 0.22, w: 0.88, h: 0.38 },
-  barcode: { x: 0.06, y: 0.3, w: 0.88, h: 0.22 },
+  label: { x: 0.05, y: 0.06, w: 0.9, h: 0.74 },
+  nutrition: { x: 0.05, y: 0.06, w: 0.9, h: 0.74 },
+  barcode: { x: 0.08, y: 0.22, w: 0.84, h: 0.4 },
 };
 
 const CAMERA_MESSAGE = {
@@ -41,7 +44,8 @@ const HINT: Record<Mode, string> = {
 export function ScanPage() {
   const navigate = useNavigate();
   const add = (useLocation().state as ScanState | null)?.add;
-  const { draft, setDraft } = useApp();
+  const { draft, setDraft, setScan } = useApp();
+  const { scans } = useScans();
   const cam = useCamera();
   const [mode, setMode] = useState<Mode>(add ?? 'label');
   const [busy, setBusy] = useState<Busy | null>(null);
@@ -167,10 +171,12 @@ export function ScanPage() {
     await readLabel(toCanvas(video, video.videoWidth, video.videoHeight, crop));
   }
 
-  async function onFile(e: ChangeEvent<HTMLInputElement>) {
+  function onFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file) return;
+    if (file) void readFile(file);
+  }
+  async function readFile(file: File) {
     try {
       if (mode !== 'barcode') {
         await readLabel(await fileToCanvas(file));
@@ -198,94 +204,97 @@ export function ScanPage() {
   const ready = cam.status === 'ready';
   const hint = busy ? busy.text : (message ?? (cam.status === 'ready' ? HINT[mode] : CAMERA_MESSAGE[cam.status]));
 
+  const modes: [Mode, string][] = [
+    ['label', 'Ingredients'],
+    ['nutrition', 'Nutrition'],
+    ['barcode', 'Barcode'],
+  ];
   return (
-    <div className="scan" ref={boxRef}>
-      {!ready && <div className="fallback" />}
-      <video
-        ref={cam.videoRef}
-        muted
-        playsInline
-        aria-label="Camera preview"
-        style={{ visibility: ready ? 'visible' : 'hidden' }}
-      />
-
-      <div className="top">
-        <span className="wordmark">ingrii</span>
-        {cam.torchSupported && (
-          <button
-            className="iconbtn glass"
-            onClick={() => void cam.toggleTorch()}
-            aria-pressed={cam.torchOn}
-            aria-label="Torch"
-          >
-            <BoltIcon size={20} />
-          </button>
-        )}
-      </div>
-
-      <div className="modes" role="group" aria-label="What to scan">
-        <button aria-pressed={mode === 'label'} onClick={() => switchMode('label')}>
-          Ingredients
-        </button>
-        <button aria-pressed={mode === 'nutrition'} onClick={() => switchMode('nutrition')}>
-          Nutrition
-        </button>
-        <button aria-pressed={mode === 'barcode'} onClick={() => switchMode('barcode')}>
-          Barcode
-        </button>
-      </div>
-
-      <div className={`guide ${mode}`} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-
-      <div className="scan-foot">
-        <div className="hint" role="status" aria-live="polite">
-          <span className={message && !busy ? 'alert' : undefined}>{hint}</span>
-          {busy && <div className="bar" aria-hidden="true" />}
-        </div>
-        {!busy && (
-          <div className="scan-links">
-            <button className="glass" onClick={typeIn}>
-              {add ? 'Back to the reading' : 'Type a label in'}
-            </button>
-            <button className="glass" onClick={() => navigate('/examples')}>
-              Try an example
-            </button>
+    <div
+      className="page wide"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file && !busy) void readFile(file);
+      }}
+    >
+      <h1 className="title">What’s in your food?</h1>
+      <div className="cols scan-cols">
+        <section className="stack" aria-label="Camera">
+          <div className="cam" ref={boxRef}>
+            <video
+              ref={cam.videoRef}
+              muted
+              playsInline
+              aria-label="Camera preview"
+              style={{ visibility: ready ? 'visible' : 'hidden' }}
+            />
+            {ready && (
+              <div className={`guide ${mode}`} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
+            {cam.torchSupported && (
+              <button
+                className="iconbtn glass torch"
+                onClick={() => void cam.toggleTorch()}
+                aria-pressed={cam.torchOn}
+                aria-label="Torch"
+              >
+                <BoltIcon size={20} />
+              </button>
+            )}
+            <div className="hint-box" role="status" aria-live="polite">
+              <span className={message && !busy ? 'alert' : undefined}>{hint}</span>
+              {busy && <div className="bar" aria-hidden="true" />}
+            </div>
           </div>
-        )}
+          <div className="seg" role="group" aria-label="What to scan">
+            {modes.map(([m, name]) => (
+              <button key={m} aria-pressed={mode === m} onClick={() => switchMode(m)}>
+                {name}
+              </button>
+            ))}
+          </div>
+          {mode !== 'barcode' && ready && (
+            <button className="btn" onClick={() => void capture()} disabled={busy !== null}>
+              {mode === 'nutrition' ? 'Read the nutrition table' : 'Read the ingredients'}
+            </button>
+          )}
+        </section>
+        <section className="stack other-ways" aria-label="Other ways">
+          <button className="btn ghost" onClick={() => fileRef.current?.click()} disabled={busy !== null}>
+            <ImageIcon size={20} /> Choose a photo
+          </button>
+          <button className="btn ghost" onClick={typeIn} disabled={busy !== null}>
+            {add ? 'Back to the reading' : 'Type or paste a label'}
+          </button>
+          <p className="note drop-tip">You can also drop a photo anywhere on this page.</p>
+          {!add && scans && scans.length > 0 && (
+            <>
+              <h2 className="h2">Recent scans</h2>
+              <ScanList scans={scans.slice(0, 3)} />
+            </>
+          )}
+          {!add && (
+            <button
+              className="textbtn"
+              onClick={() => {
+                setScan(SAMPLES[0]);
+                navigate('/results/ingredients');
+              }}
+            >
+              Try it with a made-up pack
+            </button>
+          )}
+          <p className="note">Photos stay on this device and are never saved. English labels only for now.</p>
+        </section>
       </div>
-
-      <div className="controls">
-        <button
-          className="side glass"
-          onClick={() => fileRef.current?.click()}
-          aria-label="Pick a photo from your gallery"
-        >
-          <ImageIcon />
-        </button>
-        {mode !== 'barcode' ? (
-          <button
-            className="shutter"
-            onClick={() => void capture()}
-            disabled={!ready || busy !== null}
-            aria-label={mode === 'nutrition' ? 'Read the nutrition table' : 'Read the label'}
-          />
-        ) : (
-          <span style={{ width: 80 }} />
-        )}
-        <button
-          className="side glass"
-          onClick={() => navigate('/history', { state: { focusSearch: true } })}
-          aria-label="Look up a code"
-        >
-          <SearchIcon size={24} />
-        </button>
-      </div>
-      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void onFile(e)} />
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
     </div>
   );
 }

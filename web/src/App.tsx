@@ -1,19 +1,23 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { AppProvider } from './state/app';
 import { CheckPage } from './pages/CheckPage';
 import { ComparePage } from './pages/ComparePage';
-import { DetailPage } from './pages/DetailPage';
-import { HistoryPage } from './pages/HistoryPage';
-import { LearnPage } from './pages/LearnPage';
+import { ExplorePage } from './pages/ExplorePage';
+import { MePage } from './pages/MePage';
+import { ScansPage } from './pages/ScansPage';
 import { LessonPage } from './pages/LessonPage';
 import { PrivacyPage } from './pages/PrivacyPage';
-import { ProfilePage } from './pages/ProfilePage';
 import { ResultsPage } from './pages/ResultsPage';
-import { SamplesPage } from './pages/SamplesPage';
 import { SamplePackPage } from './pages/SamplePackPage';
 import { ScanPage } from './pages/ScanPage';
 import { Shell } from './ui/Shell';
+
+/** Sends an old address with an id to its new one. */
+function Moved({ to }: { to: string }) {
+  const { id = '' } = useParams();
+  return <Navigate to={`/${to}/${id}`} replace />;
+}
 
 export default function App() {
   return (
@@ -24,19 +28,24 @@ export default function App() {
             <Route element={<Shell />}>
               <Route index element={<ScanPage />} />
               <Route path="check" element={<CheckPage />} />
-              <Route path="examples" element={<SamplesPage />} />
-              <Route path="results" element={<ResultsPage />}>
-                <Route path=":code" element={<DetailPage />} />
-              </Route>
-              <Route path="additive/:code" element={<DetailPage />} />
-              <Route path="learn" element={<LearnPage />} />
-              <Route path="learn/sample" element={<SamplePackPage />} />
-              <Route path="learn/:id" element={<LessonPage />} />
+              <Route path="results" element={<Navigate to="/results/ingredients" replace />} />
+              <Route path="results/:section" element={<ResultsPage />} />
+              <Route path="explore" element={<ExplorePage />} />
+              <Route path="explore/:id" element={<ExplorePage />} />
+              <Route path="lessons/sample" element={<SamplePackPage />} />
+              <Route path="lessons/:id" element={<LessonPage />} />
               <Route path="compare" element={<ComparePage />} />
               <Route path="compare/:id" element={<ComparePage />} />
-              <Route path="history" element={<HistoryPage />} />
-              <Route path="profile" element={<ProfilePage />} />
+              <Route path="me" element={<MePage />} />
+              <Route path="me/scans" element={<ScansPage />} />
               <Route path="privacy" element={<PrivacyPage />} />
+              {/* Addresses from before the four tabs, so shared links keep working. */}
+              <Route path="examples" element={<Navigate to="/" replace />} />
+              <Route path="learn" element={<Navigate to="/explore" replace />} />
+              <Route path="learn/:id" element={<Moved to="lessons" />} />
+              <Route path="additive/:id" element={<Moved to="explore" />} />
+              <Route path="history" element={<Navigate to="/me/scans" replace />} />
+              <Route path="profile" element={<Navigate to="/me" replace />} />
               <Route path="*" element={<div className="center">Page not found</div>} />
             </Route>
           </Routes>

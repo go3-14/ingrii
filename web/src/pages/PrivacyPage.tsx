@@ -37,13 +37,14 @@ export function PrivacyPage() {
       <section className="prose">
         <h2 className="h2">What is saved on this device</h2>
         <p>
-          Your profile (additives to avoid, allergens, the halal setting) is saved in this browser. So are the scans you
-          choose to save to history: their text, nutrition values and pack sizes, up to 100 scans. The colour theme you
-          pick is saved too.
+          Your lists (additives and allergens to flag) and the notes you add about ingredients are saved in this
+          browser. So are the scans you choose to save to history: their text, nutrition values and pack sizes, up to
+          100 scans. The colour theme you pick is saved too.
         </p>
         <p>
-          Nothing of this is sent to us or anyone else. You can delete scans on the History screen. Clearing this site's
-          data in your browser removes everything.
+          Nothing of this is sent to us or anyone else. You can delete scans and notes under Me. Export puts all of it
+          in a file on your device, and where that file goes is up to you. Clearing this site's data in your browser
+          removes everything.
         </p>
       </section>
 
@@ -67,6 +68,11 @@ export function PrivacyPage() {
         <p>
           <b>Reporting a mistake.</b> This opens a public page on GitHub, where you need an account. It fills in only
           which page you were on and the data version, never the label text. What you write there is public.
+        </p>
+        <p>
+          <b>Telling us about an unknown ingredient.</b> This is the one case where a word from your label is filled in:
+          the name of that ingredient, shown to you first. Your note is not included, and nothing is sent until you
+          submit it on GitHub.
         </p>
       </section>
 

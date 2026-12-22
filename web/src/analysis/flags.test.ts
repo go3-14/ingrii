@@ -24,18 +24,10 @@ describe('flagAdditive', () => {
   it('avoids anything on the avoid list', () => {
     expect(flagAdditive(additive({ code: 'E102' }), profile({ avoid: ['E102'] })).level).toBe('avoid');
   });
-  it('avoids not-halal and checks doubtful only when halal is on', () => {
-    const halal = profile({ diet: { halal: true, vegetarian: false, vegan: false } });
-    expect(flagAdditive(additive({ halal: 'not-halal' }), halal).level).toBe('avoid');
-    expect(flagAdditive(additive({ halal: 'doubtful' }), halal).level).toBe('check');
-    expect(flagAdditive(additive({ halal: 'halal' }), halal).level).toBe('none');
-    expect(flagAdditive(additive({ halal: null }), halal).level).toBe('none');
-  });
-  it('keeps the strongest level and every reason', () => {
-    const p = profile({ avoid: ['E100'], diet: { halal: true, vegetarian: false, vegan: false } });
-    const f = flagAdditive(additive({ halal: 'doubtful' }), p);
-    expect(f.level).toBe('avoid');
-    expect(f.reasons).toEqual(['On your avoid list', 'Halal status doubtful']);
+  it('says nothing about halal, because the data has no source for it', () => {
+    for (const halal of ['halal', 'doubtful', 'not-halal', null] as const) {
+      expect(flagAdditive(additive({ halal }), profile({ avoid: ['E102'] }))).toEqual({ level: 'none', reasons: [] });
+    }
   });
 });
 
@@ -67,15 +59,16 @@ describe('parseProfile', () => {
   it('falls back to defaults for junk', () => {
     expect(parseProfile(null)).toEqual(DEFAULT_PROFILE);
     expect(parseProfile('nope')).toEqual(DEFAULT_PROFILE);
-    expect(parseProfile({ diet: 5, avoid: 'E102', allergens: 7 })).toEqual(DEFAULT_PROFILE);
+    expect(parseProfile({ avoid: 'E102', allergens: 7 })).toEqual(DEFAULT_PROFILE);
   });
   it('keeps valid values and drops invalid ones', () => {
     const p = parseProfile({
+      // Saved by an older version, and dropped.
       diet: { halal: true, vegan: 'yes' },
       avoid: ['E102', 'E102', 'bad', 5, 'E150a'],
       allergens: ['milk', 'dust', 'milk'],
     });
-    expect(p.diet).toEqual({ halal: true, vegetarian: false, vegan: false });
+    expect(p).not.toHaveProperty('diet');
     expect(p.avoid).toEqual(['E102', 'E150a']);
     expect(p.allergens).toEqual(['milk']);
   });

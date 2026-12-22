@@ -55,14 +55,20 @@ barcode -> barcode/scan.ts -> barcode/lookup.ts (Open Food Facts: text, nutritio
                        findAdditives + flagAdditive / findAllergens, findWords, summarise (nutrition) <- ResultsPage <-+
 ```
 
-- `ScanPage` sets `draft` and goes to `/check`. `CheckPage` turns the draft into `scan` and goes to `/results`; it can send the person back to `/` with `state: { add }` for one more photo. `SamplesPage` (`/examples`) sets made-up scans directly. `ResultsPage` derives everything from `scan` with `useMemo`; results are never stored. `CurrentScan.photos` is in memory only: never save it. History (IndexedDB, max 100) saves the text, nutrition values and sizes, so reopened scans reflect the current dataset, matcher and profile.
+- `ScanPage` sets `draft` and goes to `/check`. `CheckPage` turns the draft into `scan` and goes to `/results/ingredients`; it can send the person back to `/` with `state: { add }` for one more photo. `ResultsPage` derives everything from `scan` with `useMemo`; results are never stored. `CurrentScan.photos` is in memory only: never save it. Saved scans (IndexedDB, max 100) keep the text, nutrition values, sizes and the names the person said to keep, so reopened scans reflect the current dataset, matcher and profile.
 - `state/app.tsx` is the single provider: it loads both datasets, builds the index, and holds the profile, draft and current scan. Use `useApp()` from `state/context.ts`.
 - `matcher/`, `data/` and `analysis/` are pure TypeScript with no React or DOM use in their logic. Keep them that way; they hold most of the tests.
-- Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. `DetailPage` is mounted both nested under `/results/:code` (split view) and standalone at `/additive/:code`.
+- Routing is `HashRouter` with Vite `base: './'` so the build works from any sub-path. Build asset URLs from `import.meta.env.BASE_URL`, not a leading `/`. Four tabs: Scan `/`, Explore `/explore/:id?`, Compare `/compare`, Me `/me`. Results are `/results/:section` (`ingredients`, `nutrition`, `claims`), and `?item=E322` or `?item=maida` opens the ingredient panel. `ui/IngredientPanel.tsx` is the one panel for every ingredient: a sheet on phones, a column from 960 px. Old addresses redirect in `App.tsx`.
 
 ### Themes and motion (`theme/`, `motion/`)
 
 Colours are semantic tokens in `styles.css`, one block per theme; use them rather than raw colours. A new theme goes in `theme/themes.ts` and `styles.css`, and the small script in `index.html` that sets the theme before the first paint must know the same storage key. `contrast.test.ts` checks every theme. Timings and springs come from `motion/config.ts`.
+
+### Explain (`explain/`)
+
+`explain(text, index, profile, additions)` turns the label text into one entry per ingredient, in label order: `additive`, `word`, `yours` (the person's own note), `food` (an everyday food from `data/foods.ts`, with no explanation) or `unknown`. The results screen reads ingredients only from here. Unknown items are always listed. `explain.test.ts` checks this on the packs in `label-test/answers`, and that at least 95% of their ingredients are recognised. `highlights.ts` picks the three points at the top; each one names its reason. `questions.ts` with `matcher/near.ts` asks "Did you mean lecithin (322)?": a suggestion flags and explains nothing until the person says yes, which corrects the text itself. Codes never get suggestions.
+
+The person's notes are in `state/additions.ts` (localStorage), always labelled "Added by you". `state/backup.ts` exports and imports notes, lists and scans; a file is untrusted, so every part is rebuilt.
 
 ### Matcher (`matcher/matcher.ts`)
 
@@ -80,11 +86,11 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### Share picture (`share/`)
 
-`card.ts` decides what goes on the picture and where, with no canvas, so tests can check that nothing overlaps. `draw.ts` draws it and `ui/ShareDialog.tsx` shows it before it is sent. Never put anything from the profile on it (flags, allergens, halal): `ShareInput` has no field for them on purpose. Barcode results must credit Open Food Facts.
+`card.ts` decides what goes on the picture and where, with no canvas, so tests can check that nothing overlaps. `draw.ts` draws it and `ui/ShareDialog.tsx` shows it before it is sent. Never put anything from the profile on it (flags, allergens): `ShareInput` has no field for them on purpose. Barcode results must credit Open Food Facts.
 
 ### Reporting and privacy (`report/`, `pages/PrivacyPage.tsx`)
 
-`reportUrl` builds the "Report a mistake" link (a new GitHub issue) for additive pages, results and lessons. It takes only the page kind, code or lesson, and data version: never put label text, photos or profile data in it. `PrivacyPage` (`/privacy`) states what is stored and sent; when a change adds storage or a request, update that page in the same pull request.
+`reportUrl` builds the "Report a mistake" link (a new GitHub issue) for additive pages, results and lessons. It takes only the page kind, code or lesson, and data version: never put label text, photos or profile data in it. The one exception is `unknownReport`, which fills in a single unknown ingredient name, shown to the person first. `PrivacyPage` (`/privacy`) states what is stored and sent; when a change adds storage or a request, update that page in the same pull request.
 
 ### Lessons and claim check (`lessons/`, `claims/`)
 
@@ -99,7 +105,7 @@ Invariants: codes match whole (E100 never inside E1000), and unknown codes are r
 
 ### India-first additive data (`public/data/additives-india.json`)
 
-`buildIndex(dataset, india)` puts it on top of the dataset above: its names lead matching and search, the older names fill the gaps, and people see the sourced name and facts (`ui/SourcedFacts.tsx`). The UI never shows the older `info`, `type`, `risk` or `bannedIn`; `halal` is shown with an "unverified" note. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). The `about` line (what it is, what it is made from) comes from FSSAI's Chapter 3, the EU specifications or FAO, with the source's exact words kept as `evidence` in the notes file. `madeFrom` is `null` when the source does not say: never fill it from general knowledge. It has no health claims and no halal field until there are sources.
+`buildIndex(dataset, india)` puts it on top of the dataset above: its names lead matching and search, the older names fill the gaps, and people see the sourced name and facts (`ui/SourcedFacts.tsx`). The UI never shows the older `info`, `type`, `risk` or `bannedIn`; `halal` is not shown or used, because it has no source. The format is in `src/data/india.ts`. Facts come only from FSSAI's own documents (names, food groups that list the additive, mandatory label wording) and from the packs in `label-test/answers` (jobs, foods). The `about` line (what it is, what it is made from) comes from FSSAI's Chapter 3, the EU specifications or FAO, with the source's exact words kept as `evidence` in the notes file. `madeFrom` is `null` when the source does not say: never fill it from general knowledge. It has no health claims and no halal field until there are sources.
 
 - Do not edit the JSON. Change `scripts/india-additives-notes.json` (hand-copied wording, names and `about` lines) or the pack answers, then run `python3 -I scripts/build-india-additives.py <Appendix A pdf>`. It needs `pdftotext` and the exact PDF version named in the notes file.
 - FSSAI's site often returns 502 to `curl`; the web-fetch tool has worked for files under 10 MB.
@@ -118,7 +124,7 @@ Plain explanations of words such as maida, palmolein and "nature identical", wit
 - **Privacy:** photos and label text never leave the device, and photos are never stored. The OCR models and engine are self-hosted: `ppu-paddle-ocr` would otherwise fetch them from Hugging Face and jsDelivr, so always pass it our own addresses (`ocr/paddle.worker.ts`). The only third-party runtime request is the Open Food Facts lookup, which sends just the barcode.
 - **Untrusted input:** OCR and product text is rendered as React elements, never as HTML strings. Stored profile data goes through `parseProfile`, which must be extended when `Profile` gains a field.
 - **Wording:** the app gives information, not medical or religious advice. Flags state only facts held in the dataset; avoid terms like "safe" or "dangerous", and never imply a product is safe for an allergy.
-- `diet.vegetarian` and `diet.vegan` exist in `Profile` but are deliberately not evaluated or shown in the UI, because the dataset has no such fields.
+- `Profile` holds only the avoid list and allergens. Halal, vegetarian and vegan settings were removed because the dataset has no source for them; `parseProfile` drops them from older saved profiles.
 
 ## Gotchas
 

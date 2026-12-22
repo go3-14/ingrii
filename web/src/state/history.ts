@@ -13,6 +13,7 @@ export interface SavedScan {
   /** Missing on scans saved before the app read nutrition tables. */
   nutrition?: NutritionReading | null;
   pack?: PackDetails;
+  kept?: string[];
 }
 
 interface Schema extends DBSchema {

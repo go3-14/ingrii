@@ -19,7 +19,7 @@ export function SamplePackPage() {
   const lesson = picked?.lesson ? lessonById(picked.lesson) : undefined;
   return (
     <div className="page">
-      <button className="iconbtn" onClick={() => navigate('/learn')} aria-label="Back to lessons">
+      <button className="iconbtn" onClick={() => navigate('/explore')} aria-label="Back to lessons">
         <BackIcon />
       </button>
       <h1 className="title">Sample pack</h1>
@@ -51,7 +51,7 @@ export function SamplePackPage() {
           <>
             <p>{picked.note}</p>
             {lesson?.status === 'draft' ? (
-              <Link to={`/learn/${lesson.id}`} className="textbtn">
+              <Link to={`/lessons/${lesson.id}`} className="textbtn">
                 Lesson: {lesson.title}
               </Link>
             ) : (

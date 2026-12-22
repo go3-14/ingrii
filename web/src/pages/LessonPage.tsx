@@ -11,11 +11,15 @@ export function LessonPage() {
   // Go back to wherever the person came from (results or the lesson list); fall back to the list on a direct link.
   const cameFromInApp = useLocation().key !== 'default';
   const lesson = id ? lessonById(id) : undefined;
-  if (!lesson || lesson.status !== 'draft') return <Navigate to="/learn" replace />;
+  if (!lesson || lesson.status !== 'draft') return <Navigate to="/explore" replace />;
   const words = lesson.wordKind ? WORDS.filter((w) => w.kind === lesson.wordKind) : [];
   return (
     <div className="page">
-      <button className="iconbtn" onClick={() => (cameFromInApp ? navigate(-1) : navigate('/learn'))} aria-label="Back">
+      <button
+        className="iconbtn"
+        onClick={() => (cameFromInApp ? navigate(-1) : navigate('/explore'))}
+        aria-label="Back"
+      >
         <BackIcon />
       </button>
       <h1 className="title">{lesson.title}</h1>
@@ -66,7 +70,7 @@ export function LessonPage() {
           Report a mistake
         </a>
       </p>
-      <Link to="/learn" className="btn ghost">
+      <Link to="/explore" className="btn ghost">
         All lessons
       </Link>
     </div>

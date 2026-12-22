@@ -16,6 +16,8 @@ export interface AdditiveIndex {
   acronyms: Set<string>;
   /** Every other name we hold for a code, for search. */
   otherNames: Map<string, string[]>;
+  /** Every name as written in our data -> additive, for "did you mean". */
+  written: Map<string, Additive>;
   /** One case-insensitive, whole-word regex over every alias, longest first. `null` if there are none. */
   aliasPattern: RegExp | null;
 }
@@ -158,11 +160,11 @@ export function buildIndex(dataset: Dataset, india: IndiaDataset | null = null):
 
   const acronyms = new Set<string>();
   const otherNames = new Map<string, string[]>();
-  const written = new Set<string>();
+  const written = new Map<string, Additive>();
   const addAlias = (alias: string, a: Additive) => {
     const key = aliasKey(alias);
     if (!byAlias.has(key)) byAlias.set(key, a);
-    if (byAlias.get(key) === a) written.add(alias);
+    if (byAlias.get(key) === a) written.set(alias, a);
   };
   // Sourced names go first, so they win over an older record that uses the same name for another code.
   for (const a of india ? byCode.values() : []) if (a.india) for (const n of fssaiAliases(a.india)) addAlias(n, a);
@@ -180,7 +182,7 @@ export function buildIndex(dataset: Dataset, india: IndiaDataset | null = null):
     if (a.india && !a.alsoCalled) continue;
     for (const alias of aliasesOf(a.alsoCalled ?? a.name)) addAlias(alias, a);
   }
-  const alternatives = [...written].sort((x, y) => y.length - x.length).map(aliasRegex);
+  const alternatives = [...written.keys()].sort((x, y) => y.length - x.length).map(aliasRegex);
   const aliasPattern = alternatives.length
     ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?:e?s)?(?![\\p{L}\\p{N}])`, 'giu')
     : null;
@@ -193,6 +195,7 @@ export function buildIndex(dataset: Dataset, india: IndiaDataset | null = null):
     byAlias,
     acronyms,
     otherNames,
+    written,
     aliasPattern,
   };
 }

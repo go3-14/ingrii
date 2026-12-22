@@ -420,7 +420,7 @@ export const WORDS: IngredientWord[] = [
     id: 'hydrolysed-vegetable-protein',
     term: 'Hydrolysed vegetable protein',
     kind: 'protein',
-    pattern: 'hydroly[sz]ed (?:vegetable|plant) proteins?|HVP',
+    pattern: 'hydroly[sz]ed (?:vegetable|plant|groundnut|peanut|soya?|wheat|maize|corn) proteins?|HVP',
     text: 'Plant protein that has been broken down. The name does not say which plant it came from.',
     source: 'usFoodCode',
     ref: '21 CFR 102.22',
@@ -437,6 +437,9 @@ export const WORDS: IngredientWord[] = [
     evidence: 'concentration of the solubles of mechanically ruptured cells of a selected strain of yeast',
   },
 ];
+
+const BY_ID = new Map(WORDS.map((w) => [w.id, w]));
+export const wordById = (id: string): IngredientWord | undefined => BY_ID.get(id);
 
 export interface WordMatch {
   word: IngredientWord;

@@ -83,23 +83,40 @@ export function formatShare(n: number): string {
   return `${percent === 0 && n > 0 ? 'under 1' : percent}% of an adult's day`;
 }
 
+/** How much of the pack the amounts are for. */
+export type Portion = 'pack' | 'serving' | '100';
+
+/** The portions we can work out for this label, starting with the one shown first: what a person is likeliest to eat. */
+export function portionsFor(reading: NutritionReading, pack: PackDetails): Portion[] {
+  if (reading.basis === null) return [];
+  const hasPack = pack.packSize != null && pack.packSize > 0 && (reading.basis !== 'serving' || !!pack.servingSize);
+  const hasServing = reading.basis === 'serving' || (pack.servingSize != null && pack.servingSize > 0);
+  const has100 = reading.basis !== 'serving' || !!pack.servingSize;
+  return [
+    ...(hasPack ? ['pack' as const] : []),
+    ...(hasServing ? ['serving' as const] : []),
+    ...(has100 ? ['100' as const] : []),
+  ];
+}
+
 /** The nutrition part of the results: for the whole pack if we know its size, else a serving, else 100 g. */
-export function summarise(reading: NutritionReading, pack: PackDetails): NutritionSummary | null {
+export function summarise(reading: NutritionReading, pack: PackDetails, wanted?: Portion): NutritionSummary | null {
   if (reading.basis === null) return null;
+  const portions = portionsFor(reading, pack);
+  const portion = wanted && portions.includes(wanted) ? wanted : portions[0];
   const facts = nutritionFacts(reading, pack);
   const unit = reading.basis === '100ml' || (reading.basis === 'serving' && pack.kind === 'drink') ? 'ml' : 'g';
-  const perPack = pack.packSize != null && pack.packSize > 0 && (reading.basis !== 'serving' || !!pack.servingSize);
-  const perServing = reading.basis === 'serving' || (pack.servingSize != null && pack.servingSize > 0);
-  const [scope, amounts, shares, spoons] = perPack
-    ? [`the whole pack (${pack.packSize} ${unit})`, facts.perPack, facts.dailyShare.perPack, facts.teaspoons.perPack]
-    : perServing
-      ? [
-          `one serving${pack.servingSize ? ` (${pack.servingSize} ${unit})` : ''}`,
-          facts.perServing,
-          facts.dailyShare.perServing,
-          facts.teaspoons.perServing,
-        ]
-      : [`100 ${unit}`, facts.per100, null, null];
+  const [scope, amounts, shares, spoons] =
+    portion === 'pack'
+      ? [`the whole pack (${pack.packSize} ${unit})`, facts.perPack, facts.dailyShare.perPack, facts.teaspoons.perPack]
+      : portion === 'serving'
+        ? [
+            `one serving${pack.servingSize ? ` (${pack.servingSize} ${unit})` : ''}`,
+            facts.perServing,
+            facts.dailyShare.perServing,
+            facts.teaspoons.perServing,
+          ]
+        : [`100 ${unit}`, facts.per100, null, null];
 
   const row = (
     key: keyof typeof amounts,

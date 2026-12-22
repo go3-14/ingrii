@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { REPO, reportUrl } from './report';
+import { REPO, reportUrl, unknownReport } from './report';
 
 const parse = (url: string) => {
   const u = new URL(url);
@@ -25,6 +25,13 @@ describe('reportUrl', () => {
   it('names the lesson on a lesson page', () => {
     const r = parse(reportUrl({ kind: 'lesson', id: 'sugar', title: 'Sugar' }));
     expect(r.title).toBe('Mistake in a lesson: Sugar');
+  });
+
+  it('fills in one unknown ingredient, exactly as shown to the person, and nothing else', () => {
+    const r = unknownReport('  Karawan\n extract & co ');
+    expect(r.body).toBe('Unknown ingredient: Karawan extract & co');
+    expect(parse(r.url)).toEqual({ base: `${REPO}/issues/new`, title: r.body, body: r.body });
+    expect(unknownReport('x'.repeat(500)).body.length).toBeLessThan(100);
   });
 
   it('sends nothing from the label: a result report is the same for every label', () => {
