@@ -50,7 +50,7 @@ function ScansPicker() {
     return <p className="empty card">Save two scans to history first, then pick them here.</p>;
   }
   const pick = (label: string, value: string, set: (v: string) => void) => (
-    <label className="field">
+    <label className="pick">
       <span>{label}</span>
       <select value={value} onChange={(e) => set(e.target.value)}>
         <option value="">Choose a saved scan</option>

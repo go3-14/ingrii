@@ -1,4 +1,4 @@
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { UNCHECKED, wordChecked } from '../data/reviews';
 import { WORDS } from '../data/words';
 import { lessonById, lessonSources } from '../lessons/lessons';
@@ -8,12 +8,14 @@ import { reportUrl } from '../report/report';
 export function LessonPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  // Go back to wherever the person came from (results or the lesson list); fall back to the list on a direct link.
+  const cameFromInApp = useLocation().key !== 'default';
   const lesson = id ? lessonById(id) : undefined;
   if (!lesson || lesson.status !== 'draft') return <Navigate to="/learn" replace />;
   const words = lesson.wordKind ? WORDS.filter((w) => w.kind === lesson.wordKind) : [];
   return (
     <div className="page">
-      <button className="iconbtn" onClick={() => navigate('/learn')} aria-label="Back to lessons">
+      <button className="iconbtn" onClick={() => (cameFromInApp ? navigate(-1) : navigate('/learn'))} aria-label="Back">
         <BackIcon />
       </button>
       <h1 className="title">{lesson.title}</h1>

@@ -54,6 +54,13 @@ describe('findAllergens', () => {
   it('keeps the word as written on the label', () => {
     expect(findAllergens('Contains MILK solids', ['milk'])[0].word).toBe('MILK');
   });
+  it('finds the phrase "tree nuts" from a pack\u2019s own allergen statement', () => {
+    const text = 'May contain Traces of Peanut and Tree Nuts.';
+    expect(findAllergens(text, ['tree-nuts']).map((h) => h.word)).toEqual(['Tree Nuts']);
+  });
+  it('does not treat shea nut or coconut as tree nuts', () => {
+    expect(findAllergens('Vegetable Oils (Shea Nut/Coconut Fruit)', ['tree-nuts'])).toEqual([]);
+  });
 });
 
 describe('parseProfile', () => {
