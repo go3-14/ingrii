@@ -1,141 +1,128 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion, type Variants } from 'motion/react';
-import { Navigate, Outlet, useMatch, useNavigate, Link } from 'react-router-dom';
-import { findAllergens, flagAdditive, type FlagLevel } from '../analysis/flags';
-import { jobsOf } from '../data/index';
-import { UNCHECKED, aboutChecked } from '../data/reviews';
-import { LESSONS_SHOWN, type Lesson } from '../lessons/lessons';
-import { summarise } from '../nutrition/summary';
-import { SOURCE_LABEL, useApp } from '../state/context';
+import { motion } from 'motion/react';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ALLERGENS, findAllergens } from '../analysis/flags';
+import { detectClaims } from '../claims/claims';
 import { pairFor } from '../compare/pairs';
-import { saveScan } from '../state/history';
-import { useScanFacts } from '../state/useScanFacts';
+import { jobsOf } from '../data/index';
+import { UNCHECKED, aboutChecked, wordChecked } from '../data/reviews';
+import { findWords } from '../data/words';
+import { entriesOf, type Entry } from '../explain/explain';
+import { SECTIONS, highlights, type Section } from '../explain/highlights';
+import { applyAnswer, questionsFor, type Question } from '../explain/questions';
+import { lessonsFor } from '../lessons/lessons';
+import { SPRING } from '../motion/config';
+import { portionsFor, summarise, type Portion } from '../nutrition/summary';
 import { reportUrl } from '../report/report';
 import { publicSite } from '../share/card';
+import { SOURCE_LABEL, useApp } from '../state/context';
+import { saveScan } from '../state/history';
+import { useExplained } from '../state/useExplained';
 import { ClaimCheck } from '../ui/ClaimCheck';
-import { NutritionSection } from '../ui/NutritionSection';
+import { DidYouMean } from '../ui/DidYouMean';
 import { Highlighted } from '../ui/Highlighted';
-import { CountUp } from '../ui/CountUp';
-import { Trace } from '../ui/Trace';
-import { SPRING, STAGGER } from '../motion/config';
+import { IngredientPanel } from '../ui/IngredientPanel';
+import { NutritionSection } from '../ui/NutritionSection';
 import { ShareDialog } from '../ui/ShareDialog';
-import { WordFacts } from '../ui/WordFacts';
-import { Tag } from '../ui/Tag';
-import { AlertIcon, BackIcon, CloseIcon, ShareIcon } from '../ui/icons';
+import { Trace } from '../ui/Trace';
+import { UnknownItem, YourItem } from '../ui/UnknownItem';
+import { AlertIcon, BackIcon, ShareIcon } from '../ui/icons';
 
-const ORDER: Record<FlagLevel, number> = { avoid: 0, check: 1, none: 2 };
+const SECTION_NAME: Record<Section, string> = {
+  ingredients: 'Ingredients',
+  nutrition: 'Nutrition',
+  claims: 'Claims',
+};
+const CODE = /^E\d{3,4}[a-z]?$/;
 
-const MotionLink = motion.create(Link);
-
-function LessonRows({ lessons }: { lessons: Lesson[] }) {
-  return (
-    <div className="rows">
-      {lessons.map((l) => (
-        <Link key={l.id} to={`/learn/${l.id}`} className="row">
-          <span className="grow">
-            <span className="name">{l.title}</span>
-            <span className="sub">{l.summary}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}
+/** What an entry opens in the panel, if anything. */
+const panelId = (e: Entry) => (e.kind === 'additive' ? e.additive.code : e.kind === 'word' ? e.word.id : null);
+const nameOf = (e: Entry) => (e.kind === 'additive' ? e.additive.name : e.kind === 'word' ? e.word.term : e.printed);
+const lineOf = (e: Entry) =>
+  e.kind === 'additive'
+    ? [e.additive.india ? jobsOf(e.additive) : 'Not checked yet', e.group && `in ${e.group}`].filter(Boolean).join(', ')
+    : e.group
+      ? `in ${e.group}`
+      : '';
 
 export function ResultsPage() {
+  const { section: param = '' } = useParams();
+  const [search, setSearch] = useSearchParams();
   const { scan, setScan, setDraft, index, dataError, profile } = useApp();
   const navigate = useNavigate();
-  const open = useMatch('/results/:code');
+  const section = SECTIONS.find((s) => s === param);
+  const item = search.get('item');
   /** When the share picture was asked for. */
   const [sharing, setSharing] = useState<Date | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [portion, setPortion] = useState<Portion | undefined>(undefined);
   /** A word that was tapped, the additive it names, and the card the line is drawn to. */
   const [trace, setTrace] = useState<{ code: string; from: HTMLElement; to: HTMLElement } | null>(null);
-  const [openedAt] = useState(() => Date.now());
   const endTrace = useCallback(() => setTrace(null), []);
 
-  const { result, words, lessons } = useScanFacts(scan, index);
-  const rows = useMemo(
-    () =>
-      (result?.additives ?? [])
-        .map((additive) => ({ additive, flag: flagAdditive(additive, profile) }))
-        .sort((a, b) => ORDER[a.flag.level] - ORDER[b.flag.level]),
-    [result, profile],
-  );
+  const explained = useExplained(scan);
+  const entries = useMemo(() => explained?.entries ?? [], [explained]);
   const allergens = useMemo(() => (scan ? findAllergens(scan.text, profile.allergens) : []), [scan, profile.allergens]);
-
   const pair = useMemo(() => (scan ? pairFor(scan.title) : undefined), [scan]);
-  const nutrition = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
+  // The points at the top are for what a person is likeliest to eat, whatever portion is picked below.
+  const overall = useMemo(() => (scan?.nutrition ? summarise(scan.nutrition, scan.pack) : null), [scan]);
+  const nutrition = useMemo(
+    () => (scan?.nutrition ? summarise(scan.nutrition, scan.pack, portion) : null),
+    [scan, portion],
+  );
+  const portions = useMemo(() => (scan?.nutrition ? portionsFor(scan.nutrition, scan.pack) : []), [scan]);
+  const points = useMemo(() => highlights(entries, allergens, overall), [entries, allergens, overall]);
+  const questions = useMemo(
+    () => (index && scan ? questionsFor(entries, index, scan.kept ?? []) : []),
+    [entries, index, scan],
+  );
+  const lessons = useMemo(
+    () =>
+      scan
+        ? lessonsFor({
+            hasText: scan.text.trim().length > 0,
+            hasNutrition: Boolean(scan.nutrition),
+            hasClaim: detectClaims(scan.text).length > 0,
+            perServing: scan.nutrition?.basis === 'serving',
+            wordKinds: findWords(scan.text).map((m) => m.word.kind),
+          })
+        : [],
+    [scan],
+  );
 
-  // The page glow follows the verdict's mood while this page is open.
-  const pageMood: FlagLevel = rows.some((r) => r.flag.level === 'avoid')
-    ? 'avoid'
-    : rows.some((r) => r.flag.level === 'check')
-      ? 'check'
-      : 'none';
+  // The page glow follows the person's own list while this page is open.
+  const mood = points.some((p) => p.tone === 'avoid') ? 'avoid' : 'none';
   useEffect(() => {
-    document.documentElement.dataset.mood = pageMood;
+    document.documentElement.dataset.mood = mood;
     return () => {
       delete document.documentElement.dataset.mood;
     };
-  }, [pageMood]);
+  }, [mood]);
 
   if (!scan) return <Navigate to="/" replace />;
+  // An old link to an additive inside the results: "/results/E322".
+  if (CODE.test(param)) return <Navigate to={`/results/ingredients?item=${param}`} replace />;
+  if (!section) return <Navigate to="/results/ingredients" replace />;
   if (dataError) return <div className="center">{dataError}</div>;
-  if (!index || !result) return <div className="center">Loading additive data…</div>;
-
-  const avoid = rows.filter((r) => r.flag.level === 'avoid').length;
-  const check = rows.filter((r) => r.flag.level === 'check').length;
-  const flagged = avoid + check;
-  const plural = rows.length === 1 ? '' : 's';
-  // The number is split from the rest so it can count up. Together they are the same sentence as before.
-  const count = rows.length === 0 ? null : flagged > 0 ? flagged : rows.length;
-  const tail =
-    rows.length === 0
-      ? scan.text
-        ? scan.source === 'label'
-          ? 'No additives recognised in this reading'
-          : 'No additives found'
-        : 'Nutrition facts'
-      : flagged > 0
-        ? ` of ${rows.length} additive${plural} need a look`
-        : ` additive${plural} found, none flagged for you`;
-  const headline = `${count ?? ''}${tail}`;
-  const mood: FlagLevel = avoid > 0 ? 'avoid' : check > 0 ? 'check' : 'none';
-
-  /** Draw a line from a tapped word to its additive's card, and bring the card into view. */
-  function pick(code: string, from: HTMLElement) {
-    const to = document.getElementById(`add-${code}`);
-    if (!to) return;
-    const r = to.getBoundingClientRect();
-    if (r.top < 80 || r.bottom > window.innerHeight - 90) {
-      to.scrollIntoView({
-        block: 'center',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      });
-    }
-    setTrace({ code, from, to });
-  }
-
-  const rowVariants: Variants = {
-    hidden: { opacity: 0, y: 22, scale: 0.97 },
-    // Only the first arrival is staggered; changing back from a lift is immediate.
-    show: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { ...SPRING.pop, delay: Date.now() - openedAt < 1500 ? i * STAGGER : 0 },
-    }),
-    lift: { opacity: 1, y: -5, scale: 1.02, transition: SPRING.snap },
-  };
+  if (!index || !explained) return <div className="center">Loading additive data…</div>;
 
   const say = (m: string) => {
     setToast(m);
     setTimeout(() => setToast(null), 2500);
   };
+  const open = (id: string) => setSearch({ item: id });
+  const close = () => setSearch({}, { replace: true });
   function edit() {
     setDraft(scan);
     navigate('/check');
+  }
+  function answer(q: Question, yes: boolean) {
+    if (!scan) return;
+    setScan({
+      ...scan,
+      savedId: undefined,
+      ...(yes ? { text: applyAnswer(scan.text, q) } : { kept: [...(scan.kept ?? []), q.printed] }),
+    });
   }
   async function save() {
     if (!scan || scan.savedId) return;
@@ -149,162 +136,310 @@ export function ResultsPage() {
         text: scan.text,
         nutrition: scan.nutrition,
         pack: scan.pack,
+        kept: scan.kept,
       });
       setScan({ ...scan, savedId: id });
-      say('Saved to history');
+      say('Saved');
     } catch {
       say("Couldn't save: storage is blocked in this browser");
     }
   }
+  /** Draw a line from a tapped word to its additive's card, and bring the card into view. */
+  function pick(code: string, from: HTMLElement) {
+    const to = document.getElementById(`add-${code}`);
+    // The card is not on screen in the other sections, so the panel opens instead.
+    if (!to) return open(code);
+    const r = to.getBoundingClientRect();
+    if (r.top < 80 || r.bottom > window.innerHeight - 90) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      to.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    }
+    setTrace({ code, from, to });
+  }
 
-  return (
-    <div className={`split${open ? ' has-detail' : ''}`}>
-      <section className="split-list" aria-label="Scan results">
-        <div className="head">
-          <div className="bar-row">
-            <button className="iconbtn" onClick={() => navigate(-1)} aria-label="Back">
-              <BackIcon />
-            </button>
-            <span>{scan.source === 'sample' ? 'Made-up example' : SOURCE_LABEL[scan.source]}</span>
-            <button className="iconbtn" onClick={() => setSharing(new Date())} aria-label="Share result">
-              <ShareIcon size={22} />
-            </button>
-          </div>
-          <h1 className={`verdict lvl-${mood}`} aria-label={headline}>
-            {count !== null && (
-              <span className="verdict-n" aria-hidden="true">
-                <CountUp to={count} />
-              </span>
-            )}
-            <span className="verdict-t" aria-hidden="true">
-              {count !== null ? tail.trimStart() : tail}
-            </span>
-          </h1>
-          {scan.title !== SOURCE_LABEL[scan.source] && (
-            <div style={{ fontSize: 14, color: 'var(--muted)' }}>{scan.title}</div>
-          )}
-          {(avoid > 0 || check > 0 || allergens.length > 0) && (
-            <div className="chips">
-              {avoid > 0 && (
-                <span className="tag avoid">
-                  <CloseIcon size={14} /> {avoid} on your avoid list or not halal
-                </span>
-              )}
-              {check > 0 && (
-                <span className="tag check">
-                  <AlertIcon size={14} /> {check} to check
-                </span>
-              )}
-              {allergens.length > 0 && (
-                <span className="tag check">
-                  <AlertIcon size={14} /> Mentions {allergens.map((a) => a.label.toLowerCase()).join(', ')}
-                </span>
-              )}
-            </div>
-          )}
+  const row = (e: Entry, opts: { id?: boolean; why?: string } = {}) => {
+    const id = panelId(e);
+    const code = e.kind === 'additive' ? e.additive.code : null;
+    const body = (
+      <>
+        {code && <span className="code">{code}</span>}
+        <span className="grow">
+          <span className="name">{nameOf(e)}</span>
+          {(opts.why ?? lineOf(e)) && <span className="sub">{opts.why ?? lineOf(e)}</span>}
+        </span>
+        {e.percent !== null && <span className="note">{e.percent}%</span>}
+      </>
+    );
+    const avoided = e.kind === 'additive' && e.flag.level === 'avoid';
+    if (!id) {
+      return (
+        <div key={e.key} className="row slim">
+          {body}
         </div>
+      );
+    }
+    return (
+      <motion.button
+        key={e.key}
+        id={opts.id && code ? `add-${code}` : undefined}
+        className={`row slim${avoided ? ' lvl-avoid' : ''}${opts.id && trace?.code === code ? ' traced' : ''}`}
+        animate={opts.id && trace?.code === code ? { y: -4, scale: 1.02 } : { y: 0, scale: 1 }}
+        transition={SPRING.snap}
+        onClick={() => open(id)}
+      >
+        {body}
+      </motion.button>
+    );
+  };
 
-        <div className="body">
-          {scan.text && (
-            <section>
-              <h2 className="h2 hue-teal" style={{ marginBottom: 8 }}>
-                Ingredient text
-              </h2>
-              <div className="card">
-                <p className="label-text">
-                  <Highlighted text={scan.text} matches={result.matches} onPick={pick} active={trace?.code ?? null} />
-                </p>
-              </div>
-              {result.matches.length > 0 && <p className="note hint">Tap a highlighted word to find its additive.</p>}
-            </section>
-          )}
+  const additives = entriesOf(entries, 'additive');
+  const mine = additives.filter((e) => e.flag.level === 'avoid');
+  const others = additives.filter((e) => e.flag.level !== 'avoid');
+  const words = entriesOf(entries, 'word');
+  const yours = entriesOf(entries, 'yours');
+  const asked = new Set(questions.map((q) => q.printed));
+  const unknown = entriesOf(entries, 'unknown').filter((e) => !asked.has(e.printed));
+  const named = scan.title !== SOURCE_LABEL[scan.source] ? scan.title : '';
+  const unchecked =
+    additives.some((e) => e.additive.india?.about && !aboutChecked(e.additive.code, e.additive.india.about.text)) ||
+    words.some((e) => !wordChecked(e.word.id, e.word.text));
+  const lesson = lessons.find((l) =>
+    section === 'nutrition'
+      ? ['serving-vs-100g', 'salt-vs-sodium'].includes(l.id)
+      : section === 'claims'
+        ? l.id === 'front-of-pack-claims'
+        : ['ingredient-order', 'sugar-names', 'types-of-fat'].includes(l.id),
+  );
 
-          {scan.text && <h2 className={`h2 mood-${mood}`}>Additives</h2>}
-          {rows.some(({ additive: a }) => a.india?.about && !aboutChecked(a.code, a.india.about.text)) && (
-            <p className="note">Short descriptions come from FSSAI, EU and FAO documents. {UNCHECKED}</p>
-          )}
-          {scan.text && rows.length === 0 && (
-            <p className="empty card">
-              {scan.source === 'label'
-                ? 'No known additives were recognised in this reading, which may have missed or misread some words. Check the text below, or search a code by hand.'
-                : 'No known additives were found in this text. Check the text below, or search a code by hand.'}
-            </p>
-          )}
-          <div className="rows">
-            {rows.map(({ additive: a, flag }, i) => (
-              <MotionLink
-                key={a.code}
-                id={`add-${a.code}`}
-                to={`/results/${a.code}`}
-                className={`row lvl-${flag.level}${trace?.code === a.code ? ' traced' : ''}`}
-                variants={rowVariants}
-                custom={Math.min(i, 8)}
-                initial="hidden"
-                animate={trace?.code === a.code ? 'lift' : 'show'}
-              >
-                <span className="code">{a.code}</span>
-                <span className="grow">
-                  <span className="name">{a.name}</span>
-                  <span className="sub">
-                    {[a.india ? jobsOf(a) : 'Not checked yet', flag.reasons[0]].filter(Boolean).join(' · ')}
-                  </span>
-                  {a.india?.about && <span className="say">{a.india.about.text}</span>}
-                </span>
-                {flag.level !== 'none' && <Tag level={flag.level} />}
-              </MotionLink>
+  const labelText = scan.text && (
+    <>
+      <div className="card">
+        <p className="label-text">
+          <Highlighted
+            text={scan.text}
+            matches={explained.matches.matches}
+            onPick={pick}
+            active={trace?.code ?? item ?? null}
+          />
+        </p>
+      </div>
+      {additives.length > 0 && <p className="note hint">Tap a highlighted word to find its additive.</p>}
+    </>
+  );
+
+  const ingredients = !scan.text ? (
+    <div className="card empty">
+      <p>No ingredients yet.</p>
+      <button className="btn" onClick={edit}>
+        Add the ingredients
+      </button>
+    </div>
+  ) : (
+    <>
+      {(mine.length > 0 || allergens.length > 0) && (
+        <section className="stack">
+          <h2 className="h2 mood-avoid">On your list</h2>
+          {allergens.map((a) => (
+            <div key={a.id} className="row slim lvl-avoid">
+              <AlertIcon size={20} />
+              <span className="grow">
+                <span className="name">{a.label}</span>
+                <span className="sub">The label says “{a.word}”</span>
+              </span>
+            </div>
+          ))}
+          {mine.map((e) => row(e, { id: true, why: 'On your avoid list' }))}
+        </section>
+      )}
+      {profile.allergens.length > 0 && allergens.length < profile.allergens.length && (
+        <p className="note">
+          Not found in what we read:{' '}
+          {profile.allergens
+            .filter((id) => !allergens.some((a) => a.id === id))
+            .map((id) => ALLERGENS[id].label.toLowerCase())
+            .join(', ')}
+          . We may have missed a word, so check the pack.
+        </p>
+      )}
+      {questions.map((q) => (
+        <DidYouMean key={q.printed} {...q} onYes={() => answer(q, true)} onNo={() => answer(q, false)} />
+      ))}
+      {unknown.length > 0 && (
+        <section className="stack">
+          <h2 className="h2">We don’t know {unknown.length === 1 ? 'this one' : 'these'} yet</h2>
+          <div className="card">
+            {unknown.map((e) => (
+              <UnknownItem key={e.key} name={e.printed} />
             ))}
           </div>
+        </section>
+      )}
+      {yours.length > 0 && (
+        <section className="stack">
+          <h2 className="h2">Your notes</h2>
+          <div className="card">
+            {yours.map((e) => (
+              <YourItem key={e.key} addition={e.addition} />
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="stack">
+        <h2 className="h2 hue-teal">Additives</h2>
+        {additives.length === 0 ? (
+          <p className="empty card">
+            No known additives in{' '}
+            {scan.source === 'label' ? 'this reading, which may have missed some words' : 'this text'}.
+          </p>
+        ) : (
+          others.map((e) => row(e, { id: true }))
+        )}
+        {others.length === 0 && mine.length > 0 && <p className="note">Only the ones on your list, above.</p>}
+      </section>
+      {words.length > 0 && (
+        <section className="stack">
+          <h2 className="h2 hue-coral">Ingredients explained</h2>
+          {words.map((e) => row(e))}
+        </section>
+      )}
+      <details className="card fold">
+        <summary>{entries.length === 1 ? 'The one item' : `All ${entries.length} items`} in label order</summary>
+        <ol className="order">
+          {entries.map((e) => (
+            <li key={e.key}>
+              {panelId(e) ? (
+                <button className="textbtn" onClick={() => open(panelId(e)!)}>
+                  {nameOf(e)}
+                </button>
+              ) : (
+                nameOf(e)
+              )}
+              <span className="note">
+                {[
+                  e.percent === null ? '' : `${e.percent}%`,
+                  e.group ? `in ${e.group}` : '',
+                  e.kind === 'food' ? 'everyday food' : e.kind === 'unknown' ? 'not known yet' : '',
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </details>
+      {unchecked && <p className="note">Short descriptions come from FSSAI, EU, US and FAO documents. {UNCHECKED}</p>}
+    </>
+  );
 
-          {nutrition && <NutritionSection summary={nutrition} />}
-          {!nutrition && (
-            <p className="note">
-              No nutrition table yet.{' '}
-              <button className="textbtn" onClick={edit}>
-                Add it
-              </button>{' '}
-              to see the sugar, salt and fat.
-            </p>
-          )}
+  return (
+    <div className={`results${item ? ' has-panel' : ''}`}>
+      <div className="results-top">
+        <div className="bar-row">
+          <button className="iconbtn" onClick={() => navigate('/')} aria-label="New scan">
+            <BackIcon />
+          </button>
+          <span className="note">{scan.source === 'sample' ? 'Made-up example' : SOURCE_LABEL[scan.source]}</span>
+          <button className="iconbtn" onClick={() => setSharing(new Date())} aria-label="Share result">
+            <ShareIcon size={22} />
+          </button>
+        </div>
+        <h1 className="title">{named || 'What is in it'}</h1>
+        {points.length > 0 && (
+          <div className="points">
+            {points.map((p) => (
+              <Link key={p.id} to={`/results/${p.section}`} replace className={`point tone-${p.tone}`}>
+                <b>{p.title}</b>
+                <span>{p.why}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
 
-          <ClaimCheck scan={scan} />
-          {lessons.length > 0 && (
+      <div className="results-cols">
+        <div className="label-col">{labelText || <p className="note">No ingredient text in this scan.</p>}</div>
+        {item && <IngredientPanel id={item} onClose={close} />}
+        <div className="section-col">
+          <nav className="seg" aria-label="Results sections">
+            {SECTIONS.map((s) => (
+              <Link key={s} to={`/results/${s}`} replace aria-current={s === section ? 'page' : undefined}>
+                {SECTION_NAME[s]}
+              </Link>
+            ))}
+          </nav>
+          {section === 'ingredients' && (
             <>
-              <h2 className="h2 hue-violet">Learn what this label shows</h2>
-              <LessonRows lessons={lessons.slice(0, LESSONS_SHOWN)} />
-              {lessons.length > LESSONS_SHOWN && (
-                <details className="morelessons">
-                  <summary>More lessons for this label ({lessons.length - LESSONS_SHOWN})</summary>
-                  <LessonRows lessons={lessons.slice(LESSONS_SHOWN)} />
+              {scan.text && (
+                <details className="card fold phone-only">
+                  <summary>The label as we read it</summary>
+                  {labelText}
                 </details>
               )}
+              {ingredients}
             </>
           )}
-          {pair && (
-            <Link className="btn ghost" to={`/compare/${pair.id}`}>
-              See how this pack differs in {pair.india.country === 'India' ? pair.abroad.country : pair.india.country}
+          {section === 'nutrition' &&
+            (nutrition ? (
+              <>
+                {portions.length > 1 && (
+                  <div className="stack">
+                    <h2 className="h2">How much will you eat?</h2>
+                    <div className="chips" role="group" aria-label="Portion">
+                      {portions.map((p) => {
+                        const on = (portion ?? portions[0]) === p;
+                        return (
+                          <button
+                            key={p}
+                            className={`chip${on ? ' on' : ''}`}
+                            aria-pressed={on}
+                            onClick={() => setPortion(p)}
+                          >
+                            {p === 'pack' ? 'Whole pack' : p === 'serving' ? 'One serving' : 'Per 100'}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                <NutritionSection summary={nutrition} />
+                <p className="note">Daily amounts are for an average adult, not a child.</p>
+              </>
+            ) : (
+              <div className="card empty">
+                <p>No nutrition table yet. Add it to see the sugar, salt and fat.</p>
+                <button className="btn" onClick={edit}>
+                  Add the nutrition table
+                </button>
+              </div>
+            ))}
+          {section === 'claims' && <ClaimCheck scan={scan} />}
+
+          {lesson && (
+            <Link to={`/lessons/${lesson.id}`} className="row slim">
+              <span className="grow">
+                <span className="name">{lesson.title}</span>
+                <span className="sub">Lesson, about {lesson.minutes} minutes</span>
+              </span>
             </Link>
           )}
-          {result.unknownCodes.length > 0 && (
-            <p className="note">
-              Not in our data yet: {result.unknownCodes.join(', ')}. Check the spelling or search for it.
-            </p>
+          {pair && (
+            <Link className="row slim" to={`/compare/${pair.id}`}>
+              <span className="grow">
+                <span className="name">Sold abroad too</span>
+                <span className="sub">
+                  See how it differs in {pair.india.country === 'India' ? pair.abroad.country : pair.india.country}
+                </span>
+              </span>
+            </Link>
           )}
-          {allergens.length > 0 && (
-            <p className="note">
-              Allergen words found on the label: {allergens.map((a) => `${a.label} (“${a.word}”)`).join(', ')}. This is
-              a keyword search of the scanned text, so always read the label yourself.
-            </p>
-          )}
-
-          {words.length > 0 && (
-            <section>
-              <h2 className="h2 hue-coral" style={{ marginBottom: 8 }}>
-                Other words on this label
-              </h2>
-              <WordFacts words={words} />
-            </section>
-          )}
-
+          <div className="btnrow">
+            <button className="btn ghost" onClick={edit}>
+              Edit
+            </button>
+            <button className="btn" onClick={() => void save()} disabled={Boolean(scan.savedId)}>
+              {scan.savedId ? 'Saved' : 'Save'}
+            </button>
+          </div>
           {scan.source === 'barcode' && (
             <p className="note">
               Product details from{' '}
@@ -319,7 +454,7 @@ export function ResultsPage() {
             </p>
           )}
           <p className="note">
-            Information, not medical advice. Tap an additive to see more and its sources.{' '}
+            Information, not medical advice.{' '}
             <a
               href={reportUrl({
                 kind: 'result',
@@ -330,37 +465,26 @@ export function ResultsPage() {
               rel="noopener noreferrer"
             >
               Report a mistake
-            </a>{' '}
-            · <Link to="/privacy">Privacy</Link>
+            </a>
           </p>
         </div>
+      </div>
 
-        <div className="actions">
-          <button className="btn ghost" onClick={edit}>
-            Edit the reading
-          </button>
-          <button className="btn" onClick={() => void save()} disabled={Boolean(scan.savedId)}>
-            {scan.savedId ? 'Saved to history' : 'Save to history'}
-          </button>
-        </div>
-      </section>
-
-      <section className="split-detail">
-        {open ? <Outlet /> : <div className="placeholder">Select an additive to see its details</div>}
-      </section>
       {sharing && (
         <ShareDialog
           onClose={() => setSharing(null)}
           input={{
-            name: scan.title && scan.title !== SOURCE_LABEL[scan.source] ? scan.title : null,
+            name: named || null,
             madeUp: scan.source === 'sample',
             fromOpenFoodFacts: scan.source === 'barcode',
             date: sharing,
             site: publicSite(window.location),
-            nutrition,
+            nutrition: overall,
             // In the order of the label: the order on this page depends on the person's profile.
-            additives: scan.text ? result.additives.map((a) => ({ code: a.code, name: a.name, job: jobsOf(a) })) : null,
-            unknownCodes: result.unknownCodes,
+            additives: scan.text
+              ? explained.matches.additives.map((a) => ({ code: a.code, name: a.name, job: jobsOf(a) }))
+              : null,
+            unknownCodes: explained.matches.unknownCodes,
           }}
         />
       )}

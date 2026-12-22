@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { explain } from '../explain/explain';
+import { applyAnswer, questionsFor } from '../explain/questions';
 import { findProblems } from '../nutrition/checks';
 import { fromForm, toForm, type NutritionForm } from '../nutrition/form';
 import { NUTRIENT_NAME, NUTRIENT_UNIT, problemText } from '../nutrition/summary';
 import { NUTRIENTS } from '../nutrition/types';
 import { SOURCE_LABEL, blankScan, useApp, type CurrentScan } from '../state/context';
+import { DidYouMean } from '../ui/DidYouMean';
 import { BackIcon } from '../ui/icons';
 import type { ScanState } from './ScanPage';
 
@@ -18,13 +21,21 @@ const INTRO: Record<CurrentScan['source'], string> = {
 
 /** The step between reading a label and explaining it: the person confirms what the pack says. */
 export function CheckPage() {
-  const { draft, setDraft, setScan } = useApp();
+  const { draft, setDraft, setScan, index, profile, additions } = useApp();
   const navigate = useNavigate();
   const [start] = useState(() => draft ?? blankScan('typed'));
   const [title, setTitle] = useState(start.title);
   const [text, setText] = useState(start.text);
   const [form, setForm] = useState(() => toForm(start.nutrition, start.pack));
+  const [kept, setKept] = useState(start.kept ?? []);
   const [tried, setTried] = useState(false);
+
+  // Ask only about names that look misread. Typing stays quick because this follows a moment behind.
+  const settled = useDeferredValue(text);
+  const questions = useMemo(
+    () => (index ? questionsFor(explain(settled, index, profile, additions).entries, index, kept) : []),
+    [settled, index, profile, additions, kept],
+  );
 
   const { reading, pack, invalid, needsBasis } = fromForm(form);
   const problems = reading ? findProblems(reading) : [];
@@ -42,6 +53,7 @@ export function CheckPage() {
     savedId: undefined,
     title: title.trim() || SOURCE_LABEL[start.source],
     text: text.trim(),
+    kept,
     nutrition: reading,
     pack,
   });
@@ -56,7 +68,7 @@ export function CheckPage() {
     const scan = current();
     setDraft(scan);
     setScan(scan);
-    navigate('/results');
+    navigate('/results/ingredients');
   }
 
   const unit = form.basis === '100ml' || (form.basis === 'serving' && form.kind === 'drink') ? 'ml' : 'g';
@@ -109,6 +121,14 @@ export function CheckPage() {
           placeholder="For example: Refined wheat flour (maida), sugar, emulsifier (322)…"
           onChange={(e) => setText(e.target.value)}
         />
+        {questions.map((q) => (
+          <DidYouMean
+            key={q.printed}
+            {...q}
+            onYes={() => setText((t) => applyAnswer(t, q))}
+            onNo={() => setKept((k) => [...k, q.printed])}
+          />
+        ))}
         <button className="btn ghost" onClick={() => addPhoto('label')}>
           {text ? 'Scan the ingredients again' : 'Scan the ingredients'}
         </button>
@@ -181,6 +201,12 @@ export function CheckPage() {
       {tried && blocker && (
         <p className="banner check" role="alert">
           {blocker}
+        </p>
+      )}
+      {questions.length > 0 && (
+        <p className="note">
+          {questions.length} name{questions.length === 1 ? '' : 's'} left to confirm. You can go on: until you say yes,
+          they are shown as not known and flag nothing.
         </p>
       )}
       <button className="btn" onClick={finish}>

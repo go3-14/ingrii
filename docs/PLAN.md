@@ -16,9 +16,9 @@ This replaces the seven-phase plan. The work lives in GitHub issues, which still
 
 Each step is one or more pull requests. Design and animation come last.
 
-1. **Names (#4).** Match the FSSAI names, sub-code names and everyday names. *Done when all 107 test names are recognised.*
-2. **One substance list (#4).** It replaces the two additive files and the word list, and adds uncoded ingredients such as flavourings, starches and oils. Unknown items are always listed, and a person can add their own note, kept on their device. An optional send button (#11) shows exactly what is sent. *Done when 95% of named ingredients on the test packs are explained.*
-3. **Tabs and results (#15).** Four tabs, and results in three sections. See below.
+1. **Names (#4).** Match the FSSAI names, sub-code names and everyday names. *Built: 103 of the 107 are recognised. Monoglycerides, inulin, taurine and edible gum wait for a source that defines them.*
+2. **One substance list (#4).** It replaces the two additive files and the word list, and adds uncoded ingredients such as flavourings, starches and oils. Unknown items are always listed, and a person can add their own note, kept on their device. An optional send button (#11) shows exactly what is sent. *Partly built: 98.7% of ingredients on the test packs are recognised, 58% with an explanation and the rest as everyday foods. The additive files and word list are still separate files behind one `explain()` step.*
+3. **Tabs and results (#15).** Four tabs, and results in three sections. See below. *Built.*
 4. **Reading (#3, #13).** Warn about blur and glare before reading, join several photos, ask "Did you mean Lecithin (322)?" for near matches, and highlight doubtful numbers. *Done when scores beat today's and no guess is used without a Yes.*
 5. **Claims (#8).** Add whole wheat, fruit juice, no preservatives, no artificial colours or flavours, natural, zero trans fat and high fibre. *Done when each quotes its rule and has tests for agrees, does not match and cannot tell.*
 6. **Nutrition by portion (#5).** Lead with the amount a person will eat. Add sourced facts per substance: FSSAI limits, daily intake, required warnings, restrictions elsewhere.

@@ -1,28 +1,17 @@
 import type { Additive } from '../data/types';
 import { ALLERGEN_IDS, type AllergenId, type Profile } from './profile';
 
-export type FlagLevel = 'avoid' | 'check' | 'none';
+export type FlagLevel = 'avoid' | 'none';
 export interface Flag {
   level: FlagLevel;
   reasons: string[];
 }
 
-/**
- * Compares one additive with the user's profile. Only facts the dataset holds are used:
- * the avoid list and the halal field. Vegetarian/vegan are not evaluated until the data has those fields.
- */
+/** Compares one additive with the person's own avoid list. Nothing else raises a flag: we hold no sourced ratings. */
 export function flagAdditive(a: Additive, p: Profile): Flag {
-  const reasons: string[] = [];
-  let level: FlagLevel = 'none';
-  const rank: Record<FlagLevel, number> = { none: 0, check: 1, avoid: 2 };
-  const raise = (to: FlagLevel, why: string) => {
-    reasons.push(why);
-    if (rank[to] > rank[level]) level = to;
-  };
-  if (p.avoid.includes(a.code)) raise('avoid', 'On your avoid list');
-  if (p.diet.halal && a.halal === 'not-halal') raise('avoid', 'Not halal');
-  if (p.diet.halal && a.halal === 'doubtful') raise('check', 'Halal status doubtful');
-  return { level, reasons };
+  return p.avoid.includes(a.code)
+    ? { level: 'avoid', reasons: ['On your avoid list'] }
+    : { level: 'none', reasons: [] };
 }
 
 export const ALLERGENS: Record<AllergenId, { label: string; words: string[] }> = {

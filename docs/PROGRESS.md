@@ -3,16 +3,16 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 22 December 2026, after the dark themes and the new plan.
+**Last updated:** 22 December 2026, after the names fix, the four tabs and the new results page.
 
-**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. None has started. The table below still uses the old phases, as the issues do.
+**The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names) and 3 (tabs and results) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
 
 ## Where each phase stands
 
 | Phase | Built | Still missing |
 | --- | --- | --- |
 | 1. Scan test (#13) | Test set, scorer, PaddleOCR in the app | Scores on our own phone photos. Pack answers not checked by a person |
-| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 22 word lines, recording each in `web/src/data/reviews.ts` |
+| 2. Label logic (#14) | Code matching, nutrition facts, sourced additives and words | A person checks the 55 additive lines and 35 word lines, recording each in `web/src/data/reviews.ts` |
 | 3. Website (#15) | Check step, nutrition results, typing a label in, examples | Real phones. Five people try it |
 | 4. Lessons (#16) | Six lessons and the sample pack | Wording review. Five readers try it |
 | 5. India vs abroad (#17) | Comparison screen with made-up pairs. Candidate pairs from Open Food Facts in `docs/research/india-abroad-candidates.md` | A person checks the candidates against real packs; then add them to `CHECKED_PAIRS` |
@@ -20,6 +20,14 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 | 7. Public launch (#19) | Privacy page (draft), "Report a mistake" on results, additives and lessons, Open Food Facts credit on barcode results | Legal review, food expert review, cheap Android phones |
 
 ## Known problems
+
+**Names** (`web/src/data/names.ts`, `web/src/data/words.ts`)
+
+- 103 of 107 names picked as common on labels are recognised, up from 54. Missing, for want of an official definition: monoglycerides, inulin, taurine and edible gum.
+- `explain()` recognises 98.7% of the 466 ingredients on our typed-out packs: 58% with an explanation, the rest as everyday foods. The everyday list was partly built from these packs, so new packs will score lower.
+- The additive files and the word list are still separate files. Merging them into one list is the rest of step 2.
+- "Did you mean" is tested on made-up misspellings, not on real misread photos.
+- 13 of the ingredient word lines are new and nobody has checked them yet.
 
 **Claim check** (`web/src/claims/`)
 
@@ -55,12 +63,12 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 **Look and feel** (`web/src/styles.css`)
 
-- Four themes, picked in Profile and kept on the device: Teal & Coral (dark, the default), Plum & Peach, Ink & Sky, and Light. Colours are tokens in `styles.css`; the list is in `web/src/theme/themes.ts`, and `contrast.test.ts` checks text contrast in every theme.
+- Four themes, picked in Me and kept on the device: Teal & Coral (dark, the default), Plum & Peach, Ink & Sky, and Light. Colours are tokens in `styles.css`; the list is in `web/src/theme/themes.ts`, and `contrast.test.ts` checks text contrast in every theme.
 - Animations use the `motion` package with shared timings in `web/src/motion/config.ts`, and are off under reduced motion. Only seen in a headless browser and on a laptop, not on a real phone.
-- Design work is paused until step 8 of the plan. Only the Results, Profile and shell screens had close attention in the dark themes.
-- Additive rows and the additive page header take a mood from the person's own profile (avoid or not halal, check, nothing flagged), never from a rating of the additive: the data has no sourced harm ratings.
-- There is a fourth tab, Learn, which explains the last scan; the Profile page no longer shows the unused vegetarian and vegan switches.
-- Still green: the PNG app icons (`icon-192`, `icon-512`, `apple-touch-icon`). Not yet looked at closely after the restyle: History with entries, Check, Compare, lessons and the share picture. The planned guide character is not built.
+- Design work is paused until step 8 of the plan. The new screens are plain on purpose.
+- Only the person's own avoid list and allergens turn a row red. The data has no sourced harm ratings, and halal results are hidden for the same reason.
+- The Scan page now shows the camera in a card, not full screen. Its new frame has not been tried on a real phone.
+- Still green: the PNG app icons (`icon-192`, `icon-512`, `apple-touch-icon`). The planned guide character is not built.
 
 **Online test version** (https://gopi.is-a.dev/ingrii/)
 
@@ -89,9 +97,9 @@ For a person:
 5. Check the additive and word explanations against their sources. Record each one in `web/src/data/reviews.ts` (the file says how); until then the app marks it "Not yet checked by a person".
 6. Check the India vs abroad candidates against real packs or recent photos. Strongest leads: Sprite, Fanta, KitKat, Doritos, Lay's, Coca-Cola, Coke Zero, Horlicks, Corn Flakes. Check KitKat India's saturated fat, which looks mistyped.
 
-For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what to change, before step 1 starts. Then the issues are updated to match.
+For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what to change. Then the issues are updated to match.
 
 For Claude:
 
-1. Step 1 of the plan: make the matcher recognise the FSSAI, sub-code and everyday names (baking soda, MSG, TBHQ).
+1. Step 5 of the plan: more claims, such as whole wheat against maida, each quoting its FSSAI rule. Then the photo checks of step 4.
 2. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.

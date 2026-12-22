@@ -9,7 +9,7 @@ export interface IngredientWord {
   id: string;
   /** How the word is shown. */
   term: string;
-  kind: 'flour and starch' | 'sugar' | 'fat' | 'milk and cocoa' | 'flavouring' | 'protein';
+  kind: 'flour and starch' | 'sugar' | 'fat' | 'milk and cocoa' | 'flavouring' | 'protein' | 'nutrient' | 'other';
   /** Spellings found on packs. Matched whole, ignoring case. */
   pattern: string;
   text: string;
@@ -40,6 +40,18 @@ export const WORD_SOURCES = {
     title: `${REGULATIONS}, Chapter 3, version 4 (1 August 2025)`,
     url: `${FSSAI}/Chapter%203_Substances%20added%20to%20food(1).pdf`,
     checked,
+  },
+  dairy: {
+    short: 'FSSAI',
+    title: `${REGULATIONS}, Chapter 2.1, version 3 (7 May 2025)`,
+    url: `${FSSAI}/Chapter%202_1_Dairy_products_and_analogues.pdf`,
+    checked: '2026-12-22',
+  },
+  otherFoods: {
+    short: 'FSSAI',
+    title: `${REGULATIONS}, Chapter 2.11`,
+    url: `${FSSAI}/12_%20Chapter%202_11%20(Other%20food%20product%20and%20%20ingredients).pdf`,
+    checked: '2026-12-22',
   },
   labelling: {
     short: 'FSSAI',
@@ -87,6 +99,27 @@ export const WORDS: IngredientWord[] = [
     source: 'cereals',
     ref: 'Wheat Flour (Atta)',
     evidence: 'the product obtained exclusively by milling or grinding of clean wheat',
+  },
+  {
+    // After atta, so that "Whole wheat flour (atta)" is read as one name.
+    id: 'whole-wheat-flour',
+    term: 'Whole wheat flour',
+    kind: 'flour and starch',
+    pattern: 'whole ?wheat flour',
+    text: 'Wheat ground into flour with all its natural parts kept in the same proportions.',
+    source: 'usFoodCode',
+    ref: '21 CFR 137.200',
+    evidence: 'The proportions of the natural constituents of such wheat, other than moisture, remain unaltered',
+  },
+  {
+    id: 'modified-starch',
+    term: 'Modified starch',
+    kind: 'flour and starch',
+    pattern: '(?:modified (?:food |maize |corn |potato |tapioca )?starch(?:es)?|food starch[ -]modified)',
+    text: 'Starch that has been treated, for example with an acid, to change how it behaves in food.',
+    source: 'usFoodCode',
+    ref: '21 CFR 172.892',
+    evidence: 'to accomplish the intended physical or technical effect',
   },
   {
     id: 'maize-starch',
@@ -243,7 +276,8 @@ export const WORDS: IngredientWord[] = [
     id: 'nature-identical-flavour',
     term: 'Nature-identical flavouring',
     kind: 'flavouring',
-    pattern: 'nature[ -]identical(?: flavou?r(?:ing)?s?(?: substances?)?)?',
+    // Some packs print "natural identical".
+    pattern: 'natur(?:e|al)[ -]identical(?: flavou?r(?:ing)?s?(?: substances?)?)?',
     text: 'Flavouring made or separated by a chemical process, but chemically the same as one found in nature.',
     source: 'flavourings',
     ref: '3.3.1 (1)(ii)',
@@ -261,6 +295,118 @@ export const WORDS: IngredientWord[] = [
     evidence: 'those substances which have not been identified in natural products',
   },
   {
+    id: 'vanillin',
+    term: 'Vanillin',
+    kind: 'flavouring',
+    pattern: '(?:ethyl )?vanillin',
+    text: 'A flavouring substance. US food law lists vanillin and ethyl vanillin among synthetic flavourings.',
+    source: 'usFoodCode',
+    ref: '21 CFR 182.60',
+    evidence: 'Synthetic flavoring substances and adjuvants',
+  },
+  {
+    id: 'whey',
+    term: 'Whey (whey powder)',
+    kind: 'milk and cocoa',
+    pattern: 'whey(?: powder| solids?)?(?! protein)',
+    text: 'The liquid left when milk is curdled to make cheese. Whey powder is that liquid, dried.',
+    source: 'usFoodCode',
+    ref: '21 CFR 184.1979',
+    evidence: 'the liquid substance obtained by separating the coagulum from milk, cream, or skim milk in cheesemaking',
+  },
+  {
+    id: 'caseinate',
+    term: 'Caseinate (such as sodium caseinate)',
+    kind: 'milk and cocoa',
+    pattern: '(?:(?:sodium|calcium|potassium|ammonium) )?caseinates?',
+    text: 'A dry product made from casein, a milk protein, treated with a neutralising agent.',
+    source: 'dairy',
+    ref: 'Edible Caseinate',
+    evidence:
+      'the dry product obtained by reaction of edible casein or casein curd coagulum with food grade neutralising agents',
+  },
+  {
+    id: 'soy-protein',
+    term: 'Soy protein (isolate or concentrate)',
+    kind: 'protein',
+    pattern: '(?:soya?|soybean) protein(?: (?:isolates?|concentrates?))?|isolated soya? protein',
+    text: 'Soybeans with most of the oil, water and carbohydrate taken out. An isolate is over 90% protein when dry.',
+    source: 'cereals',
+    ref: '2.4.20',
+    evidence:
+      'the reduction or removal from soybeans of the major non-protein constituents (water, oil, carbohydrates)',
+  },
+  {
+    id: 'niacin',
+    term: 'Niacin',
+    kind: 'nutrient',
+    pattern: 'niacin',
+    text: 'Also called nicotinic acid. It is added as a nutrient.',
+    source: 'usFoodCode',
+    ref: '21 CFR 184.1530',
+    evidence: 'The ingredient is used as a nutrient supplement',
+  },
+  {
+    id: 'ferrous-fumarate',
+    term: 'Ferrous fumarate',
+    kind: 'nutrient',
+    pattern: 'ferrous fumarate',
+    text: 'A compound of iron, added as a nutrient.',
+    source: 'usFoodCode',
+    ref: '21 CFR 184.1307d',
+    evidence: 'the ingredient is used in food as a nutrient supplement',
+  },
+  {
+    id: 'baking-powder',
+    term: 'Baking powder',
+    kind: 'other',
+    pattern: 'baking powder',
+    text: 'A mix of baking soda (500), an acid and a filler such as starch. It gives off gas when baked, so dough rises.',
+    source: 'otherFoods',
+    ref: '2.11.1',
+    evidence: 'a combination capable, under conditions of baking, of yielding carbon dioxide',
+  },
+  {
+    id: 'iodised-salt',
+    term: 'Iodised salt',
+    kind: 'nutrient',
+    pattern: 'iodi[sz]ed (?:table )?salt',
+    text: 'Salt with iodine added.',
+    source: 'usFoodCode',
+    ref: '21 CFR 100.155',
+    evidence: 'the name of salt for human food use to which iodide has been added',
+  },
+  {
+    id: 'caffeine',
+    term: 'Caffeine',
+    kind: 'other',
+    pattern: 'caffeine',
+    text: 'When a maker adds caffeine, the pack must say "CONTAINS CAFFEINE".',
+    source: 'labelling',
+    ref: 'Declarations, added caffeine',
+    evidence: 'CONTAINS CAFFEINE',
+  },
+  {
+    id: 'stevia',
+    term: 'Stevia',
+    kind: 'other',
+    pattern: 'stevia(?: (?:leaf|leaves|extract))*',
+    text: 'A plant. The sweetener called steviol glycosides (960) is taken from its leaves.',
+    source: 'flavourings',
+    ref: 'Steviol glycosides from Stevia rebaudiana Bertoni',
+    evidence: 'The product is obtained from the leaves of Stevia rebaudiana Bertoni',
+  },
+  {
+    id: 'caramel-colour',
+    term: 'Caramel colour',
+    kind: 'other',
+    pattern: 'caramel colou?rs?',
+    text: 'A brown colour made by heating carbohydrates such as sugars. There are four types, and the code says which.',
+    source: 'flavourings',
+    ref: 'Caramel',
+    evidence: 'It shall be of four types',
+  },
+  {
     id: 'wheat-gluten',
     term: 'Wheat gluten',
     kind: 'protein',
@@ -274,7 +420,7 @@ export const WORDS: IngredientWord[] = [
     id: 'hydrolysed-vegetable-protein',
     term: 'Hydrolysed vegetable protein',
     kind: 'protein',
-    pattern: 'hydroly[sz]ed (?:vegetable|plant) proteins?|HVP',
+    pattern: 'hydroly[sz]ed (?:vegetable|plant|groundnut|peanut|soya?|wheat|maize|corn) proteins?|HVP',
     text: 'Plant protein that has been broken down. The name does not say which plant it came from.',
     source: 'usFoodCode',
     ref: '21 CFR 102.22',
@@ -291,6 +437,9 @@ export const WORDS: IngredientWord[] = [
     evidence: 'concentration of the solubles of mechanically ruptured cells of a selected strain of yeast',
   },
 ];
+
+const BY_ID = new Map(WORDS.map((w) => [w.id, w]));
+export const wordById = (id: string): IngredientWord | undefined => BY_ID.get(id);
 
 export interface WordMatch {
   word: IngredientWord;

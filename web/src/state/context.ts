@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react';
 import type { Profile } from '../analysis/profile';
 import type { AdditiveIndex } from '../data/index';
 import type { PackDetails } from '../nutrition/facts';
+import type { Addition } from './additions';
 import type { NutritionReading } from '../nutrition/types';
 
 export type ScanSource = 'label' | 'barcode' | 'typed' | 'sample';
@@ -22,6 +23,8 @@ export interface CurrentScan {
   pack: PackDetails;
   /** Photos shown beside the reading. In memory only: never save these. */
   photos: string[];
+  /** Names that look misread but that the person said to keep as printed. */
+  kept?: string[];
   /** Set once saved, or when opened from history. */
   savedId?: string;
 }
@@ -31,6 +34,9 @@ interface AppState {
   dataError: string | null;
   profile: Profile;
   setProfile: (next: Profile | ((p: Profile) => Profile)) => void;
+  /** The person's own notes about ingredients we do not know. */
+  additions: Addition[];
+  setAdditions: (next: Addition[] | ((l: Addition[]) => Addition[])) => void;
   scan: CurrentScan | null;
   setScan: (s: CurrentScan | null) => void;
   /** The reading being checked, before it becomes the scan. */

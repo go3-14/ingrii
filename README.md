@@ -61,7 +61,7 @@ The matcher is the core and is the best-tested part (`web/src/matcher/matcher.te
 
 - 27 codes appear more than once, with conflicting entries (the first is shown).
 - Risk notes are missing for 369 entries and ban lists for 412.
-- Halal is "doubtful" for 391 of 588 entries, so turning on the halal profile flags most additives for "check".
+- Halal is "doubtful" for 391 of 588 entries with no source, so the app does not show or use it.
 - No entry records a source.
 
 The app reads data through `web/src/data/index.ts`, so the dataset can be replaced without touching the screens.
