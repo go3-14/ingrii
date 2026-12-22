@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 21 December 2026, after searching Open Food Facts for India vs abroad pairs.
+**Last updated:** 22 December 2026, after the teal and coral redesign and the scan-aware Learn tab.
 
 ## Where each phase stands
 
@@ -50,6 +50,13 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 
 - Not tried on a real phone or in a WhatsApp chat yet.
 - It prints the site address only on a public https site, such as GitHub Pages.
+
+**Look and feel** (`web/src/styles.css`)
+
+- The app was restyled in teal and coral with Baloo 2 headings (self-hosted), rounded cards, entrance and press animations (all off under reduced motion) and a gradient background with grain. Only seen in a headless browser, not on a real phone.
+- Additive rows and the additive page header take a mood from the person's own profile (avoid or not halal, check, nothing flagged), never from a rating of the additive: the data has no sourced harm ratings.
+- There is a fourth tab, Learn, which explains the last scan; the Profile page no longer shows the unused vegetarian and vegan switches.
+- Still green: the PNG app icons (`icon-192`, `icon-512`, `apple-touch-icon`). Not yet looked at closely after the restyle: History with entries, Check, Compare, lessons and the share picture. The planned guide character is not built.
 
 **Online test version** (https://gopi.is-a.dev/ingrii/)
 
