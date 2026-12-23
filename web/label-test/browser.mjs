@@ -55,7 +55,7 @@ export async function createBrowserReader({ parseNutrition }) {
         const { fileToCanvas } = await import('/src/ocr/image.ts');
         const { recognise } = await import('/src/ocr/recognise.ts');
         const canvas = await fileToCanvas(await (await fetch('${url}')).blob());
-        return await recognise(canvas, '${of}');
+        return (await recognise(canvas, '${of}')).text;
       })()`;
       const { result } = await call('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true });
       if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? 'failed');

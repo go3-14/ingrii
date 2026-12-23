@@ -1,13 +1,14 @@
 import * as ort from 'onnxruntime-web';
 import engineUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import { PaddleOcrService } from 'ppu-paddle-ocr/web';
+import type { Read } from './quality';
 
 /**
  * Runs PaddleOCR (PP-OCRv6 tiny) off the main thread. Every file comes from this app (see
  * scripts/prepare-ocr-assets.mjs): the library would otherwise fetch its models and engine from other servers.
  */
 export type ToWorker = { id: number; type: 'start'; base: string } | { id: number; type: 'read'; image: ImageBitmap };
-export type FromWorker = { id: number; text?: string; error?: string };
+export type FromWorker = { id: number; read?: Read; error?: string };
 
 let service: Promise<PaddleOcrService> | null = null;
 
@@ -42,8 +43,9 @@ self.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
     const canvas = new OffscreenCanvas(data.image.width, data.image.height);
     canvas.getContext('2d')?.drawImage(data.image, 0, 0);
     data.image.close();
-    const { text } = await (await service).recognize(canvas);
-    reply({ id: data.id, text });
+    const { text, lines } = await (await service).recognize(canvas);
+    const parts = lines.flat().map((p) => ({ text: p.text, confidence: p.confidence }));
+    reply({ id: data.id, read: { text, parts } });
   } catch (e) {
     if (data.type === 'start') service = null;
     reply({ id: data.id, error: e instanceof Error ? e.message : String(e) });

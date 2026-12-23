@@ -1142,6 +1142,13 @@ textarea {
   font-size: 16px;
   text-overflow: ellipsis;
 }
+.field.doubt input {
+  border-color: var(--check-fg);
+}
+.field.doubt .why {
+  display: block;
+  color: var(--check-fg);
+}
 .field input[aria-invalid='true'] {
   border-color: var(--avoid-fg);
   background: var(--avoid-bg);

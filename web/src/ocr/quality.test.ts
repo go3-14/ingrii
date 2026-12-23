@@ -17,20 +17,20 @@ describe('found', () => {
 describe('readAnyWayUp', () => {
   const reader = (texts: Record<number, string>) => {
     const tried: number[] = [];
-    return { tried, read: async (d: number) => (tried.push(d), texts[d] ?? '') };
+    return { tried, read: async (d: number) => (tried.push(d), { text: texts[d] ?? '', parts: [] }) };
   };
   it('reads once when the photo is the right way up', async () => {
     const r = reader({ 0: LABEL });
-    expect(await readAnyWayUp(r.read, 'label')).toBe(LABEL);
+    expect((await readAnyWayUp(r.read, 'label')).text).toBe(LABEL);
     expect(r.tried).toEqual([0]);
   });
   it('turns a sideways photo and stops when it finds enough', async () => {
     const r = reader({ 0: 'ragus', 90: LABEL });
-    expect(await readAnyWayUp(r.read, 'label')).toBe(LABEL);
+    expect((await readAnyWayUp(r.read, 'label')).text).toBe(LABEL);
     expect(r.tried).toEqual([0, 90]);
   });
   it('keeps the best reading when none has enough, and the first when all are equal', async () => {
-    expect(await readAnyWayUp(reader({ 0: 'x', 270: 'sugar, salt' }).read, 'label')).toBe('sugar, salt');
-    expect(await readAnyWayUp(reader({ 0: 'first', 90: 'second' }).read, 'label')).toBe('first');
+    expect((await readAnyWayUp(reader({ 0: 'x', 270: 'sugar, salt' }).read, 'label')).text).toBe('sugar, salt');
+    expect((await readAnyWayUp(reader({ 0: 'first', 90: 'second' }).read, 'label')).text).toBe('first');
   });
 });

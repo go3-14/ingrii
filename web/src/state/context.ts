@@ -4,6 +4,7 @@ import type { ClaimId } from '../claims/claims';
 import type { AdditiveIndex } from '../data/index';
 import type { PackDetails } from '../nutrition/facts';
 import type { Addition } from './additions';
+import type { Doubts } from '../nutrition/doubts';
 import type { NutritionReading } from '../nutrition/types';
 
 export type ScanSource = 'label' | 'barcode' | 'typed' | 'sample';
@@ -22,6 +23,8 @@ export interface CurrentScan {
   /** `null` when there is no nutrition table. */
   nutrition: NutritionReading | null;
   pack: PackDetails;
+  /** Numbers from a photo that still need comparing with the pack. For the check page only: never saved. */
+  doubts?: Doubts;
   /** Photos shown beside the reading. In memory only: never save these. */
   photos: string[];
   /** Names that look misread but that the person said to keep as printed. */

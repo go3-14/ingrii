@@ -40,6 +40,21 @@ Limits of this test:
 - These are strangers' photos: many are tilted, blurred or cropped. Photos taken with guidance in the app may do better. That is untested.
 - Speeds are from a laptop, not a phone.
 
+## Doubtful numbers (23 December 2026, 37 packs)
+
+The check page marks numbers to compare with the pack (`src/nutrition/doubts.ts`): those the reader scored below 0.88, and those that do not fit with the energy. Nutrition photos only, read in Chromium:
+
+|                           | Right numbers | Wrong numbers |
+| ------------------------- | ------------- | ------------- |
+| In total                  | 164           | 9             |
+| Marked for low confidence | 9             | 6             |
+| Marked for not fitting    | 2             | 1             |
+| **Marked for either**     | **11**        | **7**         |
+
+There were 12 wrong numbers before. Three were our own mistake: two columns read as one number ("47.44.6") gave 44.6. They are now left blank. Of 132 numbers not read, 43 are on a row whose name was read, and say "we could not read it". The other 89 say "Not found", as does anything the label does not list.
+
+The two wrong numbers not marked are energy taken from the wrong column (3.4 for 454, 8.97 for 564). The limit was chosen on these same photos.
+
 ## Blur and glare warning (23 December 2026)
 
 `src/ocr/photo.ts` warns before reading. Its limits were set on the 74 photos here, and on 8 well-read nutrition photos that were blurred, shaken and overexposed with ffmpeg, then read by the app in Chromium:
