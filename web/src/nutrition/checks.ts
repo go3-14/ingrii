@@ -66,6 +66,13 @@ export function findProblems({ basis, values: v }: NutritionReading): Problem[] 
         problems.push({ kind: 'energy-mismatch', nutrients: ['energy', 'protein', 'carbohydrate', 'fat'] });
       }
     }
+  } else if (energy !== null) {
+    // With one of them missing, the others still cannot give more than the energy printed.
+    const known = (['protein', 'carbohydrate', 'fat'] as const).filter((n) => v[n] !== null);
+    const least = known.reduce((sum, n) => sum + (v[n] ?? 0) * (n === 'fat' ? 9 : 4), 0);
+    if (least - energy > Math.max(20, least * 0.2)) {
+      problems.push({ kind: 'energy-mismatch', nutrients: ['energy', ...known] });
+    }
   }
   return problems;
 }

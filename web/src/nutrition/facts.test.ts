@@ -109,6 +109,7 @@ describe('values that cannot be true', () => {
     ],
     ['added sugars above carbohydrate', reading('100g', { carbohydrate: 10, addedSugars: 20 }), 'part-above-whole'],
     ['more than 100 g in total', reading('100g', { protein: 30, carbohydrate: 60, fat: 30 }), 'total-above-100'],
+    ['energy too low for the carbohydrate alone', reading('100g', { energy: 28, carbohydrate: 79 }), 'energy-mismatch'],
     ['energy far off', reading('100g', { energy: 50, protein: 10, carbohydrate: 60, fat: 20 }), 'energy-mismatch'],
   ])('finds %s', (_, r, kind) => {
     expect(findProblems(r).map((p) => p.kind)).toEqual([kind]);

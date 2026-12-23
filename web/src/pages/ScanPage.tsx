@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createBarcodeReader } from '../barcode/scan';
 import { lookupBarcode } from '../barcode/lookup';
 import { useCamera } from '../camera/useCamera';
-import { parseNutrition } from '../nutrition/parse';
+import { doubtsIn } from '../nutrition/doubts';
+import { findNutrition } from '../nutrition/parse';
 import { NUTRIENTS } from '../nutrition/types';
 import { fileToCanvas, guideInVideo, toCanvas, toGrey, toPreview, type Rect } from '../ocr/image';
 import { problemIn, type PhotoProblem } from '../ocr/photo';
@@ -96,16 +97,19 @@ export function ScanPage() {
     setMessage(null);
     setBusy({ text: 'Getting ready…' });
     try {
-      const text = (
-        await recognise(canvas, mode === 'nutrition' ? 'nutrition' : 'label', () => setBusy({ text: 'Reading label…' }))
-      ).trim();
+      const read = await recognise(canvas, mode === 'nutrition' ? 'nutrition' : 'label', () =>
+        setBusy({ text: 'Reading label…' }),
+      );
+      const text = read.text.trim();
       if (!text) {
         setMessage('No text found. Move closer, add light and hold steady.');
         return;
       }
       const base = add && draft ? draft : blankScan('label');
-      const found = parseNutrition(text);
-      const nutrition = NUTRIENTS.some((n) => found.values[n] !== null) ? found : null;
+      const found = findNutrition(read.text);
+      const nutrition = NUTRIENTS.some((n) => found.reading.values[n] !== null) ? found.reading : null;
+      // An ingredients photo does not replace a table that is already there.
+      const useTable = nutrition !== null && (mode === 'nutrition' || !base.nutrition);
       if (mode === 'nutrition' && !nutrition) {
         setMessage('No nutrition values could be read. Move closer, or type them in.');
         return;
@@ -113,7 +117,8 @@ export function ScanPage() {
       setDraft({
         ...base,
         // A photo of the ingredients often has the table in it too.
-        ...(mode === 'nutrition' ? { nutrition } : { text, nutrition: base.nutrition ?? nutrition }),
+        ...(mode === 'nutrition' ? {} : { text }),
+        ...(useTable ? { nutrition, doubts: doubtsIn(found, read) } : {}),
         photos: [...base.photos, toPreview(canvas)],
       });
       navigate('/check');

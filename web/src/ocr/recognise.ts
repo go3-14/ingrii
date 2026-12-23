@@ -1,10 +1,10 @@
 import type { FromWorker, ToWorker } from './paddle.worker';
-import { readAnyWayUp, type PhotoOf } from './quality';
+import { readAnyWayUp, type PhotoOf, type Read } from './quality';
 
 type Message = ToWorker extends infer T ? (T extends { id: number } ? Omit<T, 'id'> : never) : never;
 
 interface Engine {
-  send: (message: Message, transfer?: Transferable[]) => Promise<string>;
+  send: (message: Message, transfer?: Transferable[]) => Promise<Read>;
   stop: () => void;
 }
 
@@ -14,7 +14,7 @@ let idleTimer: ReturnType<typeof setTimeout> | undefined;
 
 async function startEngine(): Promise<Engine> {
   const worker = new Worker(new URL('./paddle.worker.ts', import.meta.url), { type: 'module' });
-  const waiting = new Map<number, { resolve: (text: string) => void; reject: (e: Error) => void }>();
+  const waiting = new Map<number, { resolve: (read: Read) => void; reject: (e: Error) => void }>();
   let lastId = 0;
   const failAll = (reason: string) => {
     for (const w of waiting.values()) w.reject(new Error(reason));
@@ -24,7 +24,7 @@ async function startEngine(): Promise<Engine> {
     const w = waiting.get(data.id);
     waiting.delete(data.id);
     if (data.error !== undefined) w?.reject(new Error(data.error));
-    else w?.resolve(data.text ?? '');
+    else w?.resolve(data.read ?? { text: '', parts: [] });
   };
   worker.onerror = (e) => {
     engine = null;
@@ -79,7 +79,7 @@ export async function warmUpOcr(): Promise<void> {
 }
 
 /** Reads the text in a photo, on this device. `onReading` is called once the engine is ready. */
-export async function recognise(image: HTMLCanvasElement, of: PhotoOf, onReading?: () => void): Promise<string> {
+export async function recognise(image: HTMLCanvasElement, of: PhotoOf, onReading?: () => void): Promise<Read> {
   clearTimeout(idleTimer);
   try {
     const { send } = await getEngine();

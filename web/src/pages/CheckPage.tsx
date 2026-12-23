@@ -6,7 +6,7 @@ import { applyAnswer, questionsFor } from '../explain/questions';
 import { findProblems } from '../nutrition/checks';
 import { fromForm, parseAmount, toForm, type NutritionForm } from '../nutrition/form';
 import { NUTRIENT_NAME, NUTRIENT_UNIT, problemText } from '../nutrition/summary';
-import { NUTRIENTS } from '../nutrition/types';
+import { NUTRIENTS, type Nutrient } from '../nutrition/types';
 import { SOURCE_LABEL, blankScan, useApp, type CurrentScan } from '../state/context';
 import { ClaimPicker } from '../ui/ClaimPicker';
 import { DidYouMean } from '../ui/DidYouMean';
@@ -21,6 +21,12 @@ const INTRO: Record<CurrentScan['source'], string> = {
   sample: 'This is a made-up example. Change anything to see what happens.',
 };
 
+const DOUBT = {
+  unsure: 'We may have misread this',
+  unread: 'On the label, but we could not read it',
+  misfit: 'Does not fit with the others',
+} as const;
+
 /** The step between reading a label and explaining it: the person confirms what the pack says. */
 export function CheckPage() {
   const { draft, setDraft, setScan, index, profile, additions } = useApp();
@@ -33,6 +39,7 @@ export function CheckPage() {
   /** `null` until the person changes it: then we go by the words in the text. */
   const [ticked, setTicked] = useState(start.claims ?? null);
   const [fibre, setFibre] = useState(start.fibre == null ? '' : String(start.fibre));
+  const [doubts, setDoubts] = useState(start.doubts ?? { unsure: [], unread: [] });
   const [tried, setTried] = useState(false);
 
   // Ask only about names that look misread. Typing stays quick because this follows a moment behind.
@@ -67,7 +74,13 @@ export function CheckPage() {
     fibre: fibreAmount ?? null,
     nutrition: reading,
     pack,
+    doubts,
   });
+  /** The person changed a number or said it is right. */
+  const settle = (n: Nutrient) =>
+    setDoubts((d) => ({ unsure: d.unsure.filter((x) => x !== n), unread: d.unread.filter((x) => x !== n) }));
+  // Numbers that do not fit together are marked for as long as they do not fit.
+  const misfits = new Set(problems.flatMap((p) => p.nutrients));
   const set = (change: Partial<NutritionForm>) => setForm((f) => ({ ...f, ...change }));
 
   function addPhoto(add: NonNullable<ScanState['add']>) {
@@ -83,22 +96,26 @@ export function CheckPage() {
   }
 
   const unit = form.basis === '100ml' || (form.basis === 'serving' && form.kind === 'drink') ? 'ml' : 'g';
+  // After a photo, an empty box may only mean that we missed the number.
+  const blank = start.doubts ? 'Not found' : 'Not listed';
   const number = (
     key: (typeof invalid)[number] | 'fibre',
     label: string,
     u: string,
     value: string,
     change: (v: string) => void,
+    doubt?: 'unsure' | 'unread' | 'misfit',
   ) => (
-    <label key={key} className="field">
+    <label key={key} className={`field${doubt ? ' doubt' : ''}`}>
       <span>
         {label} <small>({u})</small>
+        {doubt && <small className="why">{DOUBT[doubt]}</small>}
       </span>
       <input
         inputMode="decimal"
         autoComplete="off"
         value={value}
-        placeholder="Not listed"
+        placeholder={doubt === 'unread' ? 'Not read' : blank}
         aria-invalid={key === 'fibre' ? fibreAmount === undefined : invalid.includes(key)}
         onChange={(e) => change(e.target.value)}
       />
@@ -181,11 +198,30 @@ export function CheckPage() {
         )}
         <div className="card">
           {NUTRIENTS.map((n) =>
-            number(n, NUTRIENT_NAME[n], NUTRIENT_UNIT[n], form.values[n], (v) =>
-              set({ values: { ...form.values, [n]: v } }),
+            number(
+              n,
+              NUTRIENT_NAME[n],
+              NUTRIENT_UNIT[n],
+              form.values[n],
+              (v) => {
+                settle(n);
+                set({ values: { ...form.values, [n]: v } });
+              },
+              doubts.unsure.includes(n)
+                ? 'unsure'
+                : doubts.unread.includes(n)
+                  ? 'unread'
+                  : misfits.has(n)
+                    ? 'misfit'
+                    : undefined,
             ),
           )}
         </div>
+        {doubts.unsure.length > 0 && (
+          <button className="btn ghost" onClick={() => setDoubts((d) => ({ ...d, unsure: [] }))}>
+            The marked numbers match my pack
+          </button>
+        )}
         {problems.map((p) => (
           <p key={p.kind + p.nutrients.join()} className="banner check">
             {problemText(p.kind, p.nutrients)}
@@ -227,6 +263,13 @@ export function CheckPage() {
         <p className="note">
           {questions.length} name{questions.length === 1 ? '' : 's'} left to confirm. You can go on: until you say yes,
           they are shown as not known and flag nothing.
+        </p>
+      )}
+      {doubts.unsure.length + doubts.unread.length > 0 && (
+        <p className="note">
+          {doubts.unsure.length + doubts.unread.length} nutrition value
+          {doubts.unsure.length + doubts.unread.length === 1 ? '' : 's'} left to compare with your pack. You can go on,
+          but the results use what is in the boxes.
         </p>
       )}
       <button className="btn" onClick={finish}>
