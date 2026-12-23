@@ -1,3 +1,5 @@
+import type { Grey } from './photo';
+
 export interface Rect {
   x: number;
   y: number;
@@ -43,6 +45,19 @@ export async function fileToCanvas(file: Blob): Promise<HTMLCanvasElement> {
   } finally {
     bitmap.close();
   }
+}
+
+/** The brightness of each pixel, for checking the photo before it is read. */
+export function toGrey(canvas: HTMLCanvasElement): Grey {
+  const { width, height } = canvas;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) throw new Error('Canvas is not available in this browser');
+  const colours = ctx.getImageData(0, 0, width, height).data;
+  const data = new Uint8Array(width * height);
+  for (let i = 0, c = 0; i < data.length; i++, c += 4) {
+    data[i] = 0.299 * colours[c] + 0.587 * colours[c + 1] + 0.114 * colours[c + 2];
+  }
+  return { width, height, data };
 }
 
 /** A small copy to show beside the reading. Held in memory only, never saved. */

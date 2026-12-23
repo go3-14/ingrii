@@ -5,7 +5,8 @@ import { lookupBarcode } from '../barcode/lookup';
 import { useCamera } from '../camera/useCamera';
 import { parseNutrition } from '../nutrition/parse';
 import { NUTRIENTS } from '../nutrition/types';
-import { fileToCanvas, guideInVideo, toCanvas, toPreview, type Rect } from '../ocr/image';
+import { fileToCanvas, guideInVideo, toCanvas, toGrey, toPreview, type Rect } from '../ocr/image';
+import { problemIn, type PhotoProblem } from '../ocr/photo';
 import { recognise, warmUpOcr } from '../ocr/recognise';
 import { blankScan, useApp } from '../state/context';
 import { SAMPLES } from '../state/samples';
@@ -21,6 +22,27 @@ export interface ScanState {
 interface Busy {
   text: string;
 }
+
+/** A photo that may not read well, kept until the person decides. In memory only. */
+interface Doubtful {
+  canvas: HTMLCanvasElement;
+  preview: string;
+  problem: PhotoProblem;
+}
+
+/** On a phone the buttons would otherwise start below the screen. */
+const showWhole = (card: HTMLElement | null) => card?.scrollIntoView({ block: 'center' });
+
+const PROBLEM: Record<PhotoProblem, { title: string; tip: string }> = {
+  blurry: {
+    title: 'This photo looks blurry',
+    tip: 'Some words or numbers may be read wrong. Hold still, and move back a little if the print will not go sharp.',
+  },
+  glare: {
+    title: 'Light is hiding part of this photo',
+    tip: 'Anything under the bright patch cannot be read. Tilt the pack, or turn away from the light.',
+  },
+};
 
 // Must match the .guide CSS (percentages of the preview box).
 const GUIDE: Record<Mode, Rect> = {
@@ -50,6 +72,7 @@ export function ScanPage() {
   const [mode, setMode] = useState<Mode>(add ?? 'label');
   const [busy, setBusy] = useState<Busy | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [doubtful, setDoubtful] = useState<Doubtful | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const rejectedCode = useRef<string | null>(null);
@@ -60,7 +83,16 @@ export function ScanPage() {
     return () => clearTimeout(id);
   }, []);
 
+  /** Asks first when the photo is likely to read badly. */
+  async function checkThenRead(canvas: HTMLCanvasElement) {
+    const problem = problemIn(toGrey(canvas));
+    setDoubtful(problem && { canvas, preview: toPreview(canvas, 700), problem });
+    setMessage(null);
+    if (!problem) await readLabel(canvas);
+  }
+
   async function readLabel(canvas: HTMLCanvasElement) {
+    setDoubtful(null);
     setMessage(null);
     setBusy({ text: 'Getting ready…' });
     try {
@@ -168,7 +200,7 @@ export function ScanPage() {
       { w: box.clientWidth, h: box.clientHeight },
       GUIDE[mode],
     );
-    await readLabel(toCanvas(video, video.videoWidth, video.videoHeight, crop));
+    await checkThenRead(toCanvas(video, video.videoWidth, video.videoHeight, crop));
   }
 
   function onFile(e: ChangeEvent<HTMLInputElement>) {
@@ -179,7 +211,7 @@ export function ScanPage() {
   async function readFile(file: File) {
     try {
       if (mode !== 'barcode') {
-        await readLabel(await fileToCanvas(file));
+        await checkThenRead(await fileToCanvas(file));
       } else {
         const code = await (await createBarcodeReader())(await fileToCanvas(file));
         if (code) await handleBarcode(code);
@@ -192,6 +224,7 @@ export function ScanPage() {
 
   function switchMode(next: Mode) {
     rejectedCode.current = null;
+    setDoubtful(null);
     setMessage(null);
     setMode(next);
   }
@@ -260,7 +293,25 @@ export function ScanPage() {
               </button>
             ))}
           </div>
-          {mode !== 'barcode' && ready && (
+          {doubtful && (
+            <div className="card doubtful" role="alert" ref={showWhole}>
+              <img src={doubtful.preview} alt="Your photo" />
+              <h2>{PROBLEM[doubtful.problem].title}</h2>
+              <p>
+                {PROBLEM[doubtful.problem].tip}
+                {doubtful.problem === 'glare' && cam.torchOn && ' The torch is on, so try turning it off.'}
+              </p>
+              <div className="btnrow">
+                <button className="btn ghost" onClick={() => void readLabel(doubtful.canvas)}>
+                  Use it anyway
+                </button>
+                <button className="btn" onClick={() => setDoubtful(null)}>
+                  Try another photo
+                </button>
+              </div>
+            </div>
+          )}
+          {!doubtful && mode !== 'barcode' && ready && (
             <button className="btn" onClick={() => void capture()} disabled={busy !== null}>
               {mode === 'nutrition' ? 'Read the nutrition table' : 'Read the ingredients'}
             </button>

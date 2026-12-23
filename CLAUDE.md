@@ -132,6 +132,7 @@ Plain explanations of words such as maida, palmolein and "nature identical", wit
 
 - Vitest only picks up `*.test.ts` (not `.tsx`) under `src/` and `label-test/` and runs in the `node` environment, so there are no component tests.
 - A label photo and a nutrition photo use the same guide frame. `GUIDE` in `ScanPage.tsx` must match the `.guide` percentages in `styles.css`; it decides which part of the video is sent to OCR.
+- `ocr/photo.ts` warns about blur and glare before a photo is read. It never blocks: the person can use the photo anyway. Its limits come from the test in `label-test/README.md`, so measure again before changing them.
 - The OCR engine is excluded from the PWA precache and cached on first use (`vite.config.ts`). The worker is a module-level singleton that shuts down after 2 minutes idle. A photo with too little found is read again turned (`ocr/quality.ts`).
 - `web/test-fixtures/` has a synthetic label and barcode for manual testing through the Scan screen's gallery button; its README lists the expected results.
 
