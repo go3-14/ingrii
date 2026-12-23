@@ -40,6 +40,22 @@ Limits of this test:
 - These are strangers' photos: many are tilted, blurred or cropped. Photos taken with guidance in the app may do better. That is untested.
 - Speeds are from a laptop, not a phone.
 
+## Blur and glare warning (23 December 2026)
+
+`src/ocr/photo.ts` warns before reading. Its limits were set on the 74 photos here, and on 8 well-read nutrition photos that were blurred, shaken and overexposed with ffmpeg, then read by the app in Chromium:
+
+| Change to the photo         | Numbers right | Warned          |
+| --------------------------- | ------------- | --------------- |
+| None                        | 97%           | 0 of 8          |
+| Blur, 5 px                  | 90%           | 1 of 8          |
+| Blur, 7 px                  | 77%           | 6 of 8          |
+| Shaken sideways, 13 px      | 81%           | 3 of 8          |
+| Shaken sideways, 23 px      | 19%           | 8 of 8          |
+| Bright spot, small          | 72%           | 1 of 8          |
+| Bright spot, medium / large | 55% / 33%     | 8 of 8 / 8 of 8 |
+
+Of the 74 real photos it warns on two: the one that is blurred (Knorr soup), and a studio picture of a pack front. The limits were chosen on these same photos, and the glare is drawn, not real, so both need checking on photos from real phones.
+
 ## Found along the way
 
 - Some packs print two saturated fat values, depending on the oil used in the batch (Lay's, Bingo).

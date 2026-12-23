@@ -689,6 +689,23 @@ textarea::placeholder {
 .point.tone-avoid b {
   color: var(--avoid-fg);
 }
+.doubtful {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.doubtful img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--input-bg);
+}
+.doubtful h2 {
+  font-size: 19px;
+  color: var(--check-fg);
+}
 .answer {
   display: flex;
   flex-direction: column;

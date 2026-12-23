@@ -3,7 +3,7 @@
 Where the project stands now, for whoever works on it next. Claude Code loads this file through `CLAUDE.md`.
 Keep it short and rewrite it rather than adding to the end: history is in git, details are in the issues.
 
-**Last updated:** 23 December 2026, after the plain answer on results.
+**Last updated:** 23 December 2026, after the blur and glare warning.
 
 **The plan changed:** [PLAN.md](PLAN.md) now has eight steps in a new order. Steps 1 (names), 3 (tabs and results) and 5 (claims) are built, and step 2 (one substance list) and step 4 (reading) in part. The table below still uses the old phases, as the issues do.
 
@@ -65,6 +65,7 @@ Keep it short and rewrite it rather than adding to the end: history is in git, d
 **Reading photos**
 
 - The reader in the app is PaddleOCR (PP-OCRv6 tiny). On our test photos it gets 54% of nutrition numbers right, with 12 wrong. The old one got 17%, with 33 wrong. The target is about 95%, so the check step still matters. See `web/label-test/README.md`.
+- The app warns about a blurry photo or glare before reading, and the person can use it anyway. The limits come from strangers' photos and drawn glare, so they need checking on real phone photos. A small bright spot is missed.
 - Not tried on a real phone yet: speed, memory and the live camera are unknown. The first use downloads about 10 MB.
 
 **Privacy and reports** (`web/src/pages/PrivacyPage.tsx`, `web/src/report/`)
@@ -117,5 +118,5 @@ For both maintainers: read the new [PLAN.md](PLAN.md) and agree it, or say what 
 
 For Claude:
 
-1. The photo checks of step 4 of the plan, once there are phone photos to test on. Then the rest of step 2 (one substance list).
+1. The rest of step 4 of the plan: highlight doubtful numbers, and check the blur and glare limits once there are phone photos. Then the rest of step 2 (one substance list).
 2. Before launch: an email link for mistake reports, once the maintainers choose the address. It must carry the same details as the GitHub link and no label text.
